@@ -248,7 +248,7 @@ def render(town: Town, data: dict, schools: dict, places: dict, extra: str = "")
 </div>
 
 <section>
-<h2>Ako pribúdajú byty</h2>
+<h2>Ako sa mení počet bytov</h2>
 <p>V roku {FIRST} bolo {town.inside} {num(flats[FIRST])} bytov, o desať rokov neskôr <strong>{num(flats[LAST])}</strong>. Na jeden byt pripadalo v roku {FIRST} v priemere {dec(census[FIRST] / flats[FIRST], 2)} obyvateľa, v roku {LAST} už {dec(census[LAST] / flats[LAST], 2)}.</p>
 {stock_chart(stock)}
 {flats_table}
@@ -262,7 +262,7 @@ def render(town: Town, data: dict, schools: dict, places: dict, extra: str = "")
 <p>V rokoch {decade[0]["year"]} až {last["year"]} {"zomrelo" if natural < 0 else "sa narodilo"} o {num(abs(natural))} obyvateľov viac, ako {"sa narodilo" if natural < 0 else "zomrelo"}. {"Odsťahovalo" if moved < 0 else "Prisťahovalo"} sa o {num(abs(moved))} ľudí viac, ako sa {"prisťahovalo" if moved < 0 else "odsťahovalo"}.</p>
 <p class="key"><span class="b">narodení mínus zomrelí</span><span class="a">prisťahovaní mínus odsťahovaní</span></p>
 {movement_chart(people)}
-<p class="note">Stĺpec pod čiarou znamená úbytok obyvateľov. V rokoch 2011 a 2021 sa počet obyvateľov zmenil aj preto, že ho štatistici spresnili podľa sčítania. Zdroj: Štatistický úrad SR, STATdata.</p>
+<p class="note">Stĺpec pod čiarou znamená úbytok obyvateľov. V rokoch 2001, 2011 a 2021 sa počet obyvateľov zmenil aj preto, že ho štatistici spresnili podľa sčítania. Zdroj: Štatistický úrad SR, STATdata.</p>
 {people_table}
 </section>
 

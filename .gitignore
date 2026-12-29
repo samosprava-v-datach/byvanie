@@ -1,0 +1,7 @@
+# The building office export of Trnava contains names of investors. Never commit or publish it.
+data/raw/
+__pycache__/
+# written by build.py
+site/index.html
+site/*/index.html
+site/*/mc/

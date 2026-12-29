@@ -1,0 +1,350 @@
+{
+ "year": 2026,
+ "series": [
+  {
+   "year": 2018,
+   "capacity": 2841,
+   "children": 2586,
+   "applied": null,
+   "refused": 263
+  },
+  {
+   "year": 2019,
+   "capacity": 2854,
+   "children": 2623,
+   "applied": null,
+   "refused": 271
+  },
+  {
+   "year": 2020,
+   "capacity": 2904,
+   "children": 2659,
+   "applied": null,
+   "refused": 432
+  },
+  {
+   "year": 2021,
+   "capacity": 2985,
+   "children": 2702,
+   "applied": 1577,
+   "refused": 389
+  },
+  {
+   "year": 2022,
+   "capacity": 2973,
+   "children": 2761,
+   "applied": 1478,
+   "refused": 342
+  },
+  {
+   "year": 2023,
+   "capacity": 3094,
+   "children": 2751,
+   "applied": 1570,
+   "refused": 218
+  },
+  {
+   "year": 2024,
+   "capacity": 3061,
+   "children": 2673,
+   "applied": 1286,
+   "refused": 201
+  },
+  {
+   "year": 2025,
+   "capacity": 3036,
+   "children": 2603,
+   "applied": 1141,
+   "refused": 114
+  }
+ ],
+ "kindergartens": [
+  {
+   "address": "Nová 2",
+   "founder": "mestská",
+   "children": 118
+  },
+  {
+   "address": "Karpatská 3",
+   "founder": "mestská",
+   "children": 114
+  },
+  {
+   "address": "Šalgotarjánska 5",
+   "founder": "mestská",
+   "children": 113
+  },
+  {
+   "address": "Strážovská 3",
+   "founder": "mestská",
+   "children": 110
+  },
+  {
+   "address": "Tatranská 63",
+   "founder": "mestská",
+   "children": 108
+  },
+  {
+   "address": "Mládežnícka 51",
+   "founder": "súkromná",
+   "children": 107
+  },
+  {
+   "address": "Družby 3",
+   "founder": "mestská",
+   "children": 106
+  },
+  {
+   "address": "Radvanská 28",
+   "founder": "mestská",
+   "children": 103
+  },
+  {
+   "address": "Na Lúčkach 2",
+   "founder": "mestská",
+   "children": 95
+  },
+  {
+   "address": "Ul.29.augusta 14",
+   "founder": "mestská",
+   "children": 93
+  },
+  {
+   "address": "Ul.prof.Sáru 3",
+   "founder": "mestská",
+   "children": 88
+  },
+  {
+   "address": "9. mája 26",
+   "founder": "mestská",
+   "children": 80
+  },
+  {
+   "address": "Petra Jilemnického 8",
+   "founder": "mestská",
+   "children": 77
+  },
+  {
+   "address": "Cesta k nemocnici 37",
+   "founder": "mestská",
+   "children": 75
+  },
+  {
+   "address": "Lazovná 32",
+   "founder": "mestská",
+   "children": 74
+  },
+  {
+   "address": "Sásovská cesta 21",
+   "founder": "mestská",
+   "children": 72
+  },
+  {
+   "address": "Magurská 14",
+   "founder": "mestská",
+   "children": 69
+  },
+  {
+   "address": "Na Starej tehelni 7",
+   "founder": "mestská",
+   "children": 68
+  },
+  {
+   "address": "Tulská 25",
+   "founder": "mestská",
+   "children": 66
+  },
+  {
+   "address": "Radvanská 26",
+   "founder": "mestská",
+   "children": 59
+  },
+  {
+   "address": "Tajovského 5",
+   "founder": "súkromná",
+   "children": 59
+  },
+  {
+   "address": "Radvanská 1",
+   "founder": "mestská",
+   "children": 56
+  },
+  {
+   "address": "Nad plážou 7",
+   "founder": "súkromná",
+   "children": 53
+  },
+  {
+   "address": "Lazovná 6",
+   "founder": "súkromná",
+   "children": 47
+  },
+  {
+   "address": "Horná 22",
+   "founder": "mestská",
+   "children": 44
+  },
+  {
+   "address": "Bakossova 5",
+   "founder": "mestská",
+   "children": 43
+  },
+  {
+   "address": "Tatranská 10",
+   "founder": "súkromná",
+   "children": 42
+  },
+  {
+   "address": "Tibora Andrašovana 44",
+   "founder": "cirkevná",
+   "children": 42
+  },
+  {
+   "address": "Janka Kráľa 11",
+   "founder": "súkromná",
+   "children": 41
+  },
+  {
+   "address": "Rakytovská cesta 6389",
+   "founder": "súkromná",
+   "children": 36
+  },
+  {
+   "address": "Námestie L. Svobodu 1",
+   "founder": "súkromná",
+   "children": 34
+  },
+  {
+   "address": "Jakubská cesta 77",
+   "founder": "mestská",
+   "children": 29
+  },
+  {
+   "address": "Nám. Š. Moysesa 42/14",
+   "founder": "súkromná",
+   "children": 29
+  },
+  {
+   "address": "Kremnička 22",
+   "founder": "mestská",
+   "children": 21
+  },
+  {
+   "address": "Odbojárov 9",
+   "founder": "mestská",
+   "children": 20
+  },
+  {
+   "address": "Senická cesta 82",
+   "founder": "mestská",
+   "children": 18
+  },
+  {
+   "address": "Buková 22",
+   "founder": "mestská",
+   "children": 15
+  },
+  {
+   "address": "Severná 5",
+   "founder": "súkromná",
+   "children": 15
+  },
+  {
+   "address": "Trieda SNP 77",
+   "founder": "mestská",
+   "children": 15
+  }
+ ],
+ "primary": [
+  {
+   "address": "Spojová 14",
+   "founder": "mestská",
+   "children": 782
+  },
+  {
+   "address": "Radvanská 1",
+   "founder": "mestská",
+   "children": 721
+  },
+  {
+   "address": "Golianova 8",
+   "founder": "mestská",
+   "children": 691
+  },
+  {
+   "address": "Ďumbierska 17",
+   "founder": "mestská",
+   "children": 634
+  },
+  {
+   "address": "Sitnianska 32",
+   "founder": "mestská",
+   "children": 604
+  },
+  {
+   "address": "Moskovská 2",
+   "founder": "mestská",
+   "children": 575
+  },
+  {
+   "address": "Trieda SNP 20",
+   "founder": "mestská",
+   "children": 555
+  },
+  {
+   "address": "Bakossova 5",
+   "founder": "mestská",
+   "children": 436
+  },
+  {
+   "address": "Okružná 2",
+   "founder": "cirkevná",
+   "children": 427
+  },
+  {
+   "address": "Gaštanová 12",
+   "founder": "mestská",
+   "children": 363
+  },
+  {
+   "address": "Pieninská 27",
+   "founder": "mestská",
+   "children": 320
+  },
+  {
+   "address": "Nám.Štefana Moysesa 23",
+   "founder": "cirkevná",
+   "children": 284
+  },
+  {
+   "address": "Ružová 14",
+   "founder": "súkromná",
+   "children": 236
+  },
+  {
+   "address": "Mládežnícka 51",
+   "founder": "súkromná",
+   "children": 231
+  },
+  {
+   "address": "Skuteckého 8",
+   "founder": "mestská",
+   "children": 170
+  },
+  {
+   "address": "Lazovná  6",
+   "founder": "súkromná",
+   "children": 138
+  },
+  {
+   "address": "Ružová 15574/15B",
+   "founder": "súkromná",
+   "children": 98
+  },
+  {
+   "address": "Kuzmányho 15068/19",
+   "founder": "súkromná",
+   "children": 37
+  }
+ ]
+}

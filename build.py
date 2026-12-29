@@ -17,12 +17,14 @@ SITE = ROOT / "site"
 HOME = "https://samosprava-v-datach.github.io/"
 ISSUES = "https://github.com/samosprava-v-datach/byvanie/issues/new?template=chyba.yml"
 CONTACT = "samosprava.data.opravy@gmail.com"  # public address for reported mistakes
-OTHER_SITES = [
-    ("municipal-tracker", "Hlasovania v mestách a krajoch"),
-    ("rozpocty", "Rozpočty a dlhy miest"),
-    ("bratislava-crzp", "Výdavky mesta Bratislava"),
-    ("trnava-crzp", "Výdavky mesta Trnava"),
+TOPICS = [
+    (f"{HOME}municipal-tracker/", "Hlasovania v mestách a krajoch"),
+    (f"{HOME}rozpocty/", "Rozpočty a dlhy miest"),
+    (HOME, "Všetky témy"),
 ]
+# Pages of our other sites about one city, by its slug
+BUDGETS = {"banska-bystrica", "bratislava", "kosice", "nitra", "presov", "trencin", "trnava", "zilina"}
+SPENDING = {"bratislava", "trnava"}
 SCHOOLS = "https://skoly-obce.cvtisr.sk/data/materske-skoly/"
 
 
@@ -31,11 +33,21 @@ def city_modules() -> dict:
     return {path.parent: import_module(f"cities.{path.parent.name}.page") for path in sorted((ROOT / "cities").glob("*/page.py"))}
 
 
-def frame(page: Page, site_name: str, site_url: str, root: str, sources: str, links: list[tuple[str, str]], styles: tuple[str, ...], owner: str) -> str:
+def footer_links(root: str, city: City | None = None) -> str:
+    """Links by group. The footer names topics and never lists cities, so it stays as long as it is when a city is added."""
+    groups = [("Byty a obyvatelia", [(root or "./", "Všetky mestá"), (f"{root}{COMPARISON}", "Porovnanie krajských miest")]), ("Ďalšie témy", TOPICS)]
+    if city:
+        about = [(f"{HOME}rozpocty/{city.slug}/", "Rozpočet a dlh", BUDGETS), (f"{HOME}{city.slug}-crzp/", "Výdavky mesta", SPENDING)]
+        if own := [(url, name) for url, name, slugs in about if city.slug in slugs]:
+            groups.insert(0, (f"{city.name}: ďalšie údaje", own))
+    return '<nav class="foot-links" aria-label="Ďalšie stránky">' + "".join(
+        f'<div><b>{heading}</b><ul>{"".join(f"""<li><a href="{url}">{name}</a></li>""" for url, name in links)}</ul></div>' for heading, links in groups) + "</nav>"
+
+
+def frame(page: Page, site_name: str, site_url: str, root: str, sources: str, styles: tuple[str, ...], owner: str, city: City | None = None) -> str:
     """Head, header and footer. root is the way from the page to site/."""
     sheets = "".join(f'<link rel="stylesheet" href="{root}{name}">\n' for name in ("samosprava.css", "style.css", *styles))
     scripts = "".join(f'<script src="{root}{name}"></script>\n' for name in page.scripts)
-    items = "".join(f'<li><a href="{url}">{name}</a></li>' for url, name in [*links, *((f"{HOME}{path}/", name) for path, name in OTHER_SITES)])
     return f"""<!doctype html>
 <html lang="sk">
 <head>
@@ -56,7 +68,7 @@ def frame(page: Page, site_name: str, site_url: str, root: str, sources: str, li
 <footer class="site-foot" id="zdroje"><div class="wrap">
 <b>Samospráva v dátach</b>
 <p class="note">Toto nie je oficiálna stránka {owner}. Zdroj: {sources}. Údaje sme spočítali a upravili. Stiahnuté {day(page.updated)}.</p>
-<ul>{items}</ul>
+{footer_links(root, city)}
 <p>Našli ste chybu? Napíšte na <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
 </div></footer>
 {scripts}</body>
@@ -68,14 +80,13 @@ def city_name(city: City) -> str:
     return f"Byty a obyvatelia {city.genitive}"
 
 
-def render_city(city: City, pages: dict[str, Page], cities: list[City]) -> dict[str, str]:
+def render_city(city: City, pages: dict[str, Page]) -> dict[str, str]:
     """HTML by the path of the page inside the city."""
     found = {}
     for path, page in pages.items():
         own = "../" * path.count("/")
         root = own + "../"
-        links = [(root, "Byty a obyvatelia miest"), (f"{root}{COMPARISON}", "Porovnanie krajských miest"), *((f"{root}{c.slug}/", city_name(c)) for c in cities if c != city)]
-        found[path] = frame(page, city_name(city), own or "./", root, city.sources, links, (f"{city.slug}/style.css",), "mesta")
+        found[path] = frame(page, city_name(city), own or "./", root, city.sources, (f"{city.slug}/style.css",), "mesta", city)
     return found
 
 
@@ -119,7 +130,7 @@ def main() -> None:
     shown, updated, compared = [], [], []
     for folder, module in modules.items():
         pages = module.pages(folder)
-        for path, html in render_city(module.CITY, pages, cities).items():
+        for path, html in render_city(module.CITY, pages).items():
             out = SITE / module.CITY.slug / path
             out.mkdir(parents=True, exist_ok=True)
             (out / "index.html").write_text(html, encoding="utf-8", newline="\n")
@@ -127,15 +138,13 @@ def main() -> None:
         compared.append((module.CITY, json.loads((folder / "homes.json").read_text("utf-8"))))
         updated.append(pages[""].updated)
     page = overview(shown, max(updated))
-    links = [(COMPARISON, "Porovnanie krajských miest"), *((f"{c.slug}/", city_name(c)) for c in cities)]
     sources = f'otvorené dáta miest a <a href="{SCHOOLS}">CVTI SR</a>'
-    (SITE / "index.html").write_text(frame(page, page.title, "./", "", sources, links, (), "miest"), encoding="utf-8", newline="\n")
+    (SITE / "index.html").write_text(frame(page, page.title, "./", "", sources, (), "miest"), encoding="utf-8", newline="\n")
     comparison = compare_page(compared)
     out = SITE / COMPARISON
     out.mkdir(exist_ok=True)
-    links = [("../", page.title), *((f"../{c.slug}/", city_name(c)) for c in cities)]
     (out / "index.html").write_text(
-        frame(comparison, page.title, "../", "../", f"{homes.STATDATA} a {homes.CENSUS}", links, (), "miest"), encoding="utf-8", newline="\n")
+        frame(comparison, page.title, "../", "../", f"{homes.STATDATA} a {homes.CENSUS}", (), "miest"), encoding="utf-8", newline="\n")
     print(f"Wrote site/index.html, the comparison and the pages of {', '.join(c.slug for c in cities)}")
 
 

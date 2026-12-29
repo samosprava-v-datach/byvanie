@@ -329,7 +329,7 @@ def render(data: dict, schools: dict, places: dict) -> str:
 <tbody id="zoznam">{"".join(district_rows)}</tbody>
 </table>
 </div>
-<p class="note">Kliknutím na názov otvoríte stránku mestskej časti. Počty obyvateľov a bytov a priemerný vek sú zo sčítaní v rokoch 2011 a 2021. Počty detí v materských a základných školách sú za školský rok {schools["year"]}/{str(schools["year"] + 1)[2:]} z CVTI SR.</p>
+<p class="note">Kliknutím na názov otvoríte stránku mestskej časti. Počty obyvateľov a bytov sú zo sčítaní v rokoch 2011 a 2021, priemerný vek zo štatistiky obyvateľstva za rok 2021. Počty detí v materských a základných školách sú za školský rok {schools["year"]}/{str(schools["year"] + 1)[2:]} z CVTI SR.</p>
 </section>
 
 <section id="metodika" class="text">

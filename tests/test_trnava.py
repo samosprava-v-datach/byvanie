@@ -90,6 +90,21 @@ class Permits(unittest.TestCase):
             update.permits([self.PERMIT, self.PART], self.review())
 
 
+class Counts(unittest.TestCase):
+    ROWS = [{"Konanie": k, "Počet bytov": n, "Dátum rozhod.": "28.03.2025"} for k, n in (("approval", ""), ("permit", "67"), ("change", "-6"), ("other", ""))]
+    REVIEW = {"counts": {"approval": {"name": "Dom", "permits": ["permit", "change"]}}}
+
+    def test_missing_number_is_taken_from_the_permits(self):
+        found, notes = update.with_counts(self.ROWS, self.REVIEW)
+        self.assertEqual([r["Počet bytov"] for r in found], ["61", "67", "-6", ""])
+        self.assertEqual(notes, [{"name": "Dom", "year": 2025, "flats": 61, "permits": [67, -6]}])
+
+    def test_a_number_from_the_city_or_a_lost_permit_stops_the_update(self):
+        for rows in ([self.ROWS[0] | {"Počet bytov": "61"}, *self.ROWS[1:]], self.ROWS[:2]):
+            with self.assertRaises(update.Rejected):
+                update.with_counts(rows, self.REVIEW)
+
+
 class Sites(unittest.TestCase):
     ROWS = [building("60", key="A"), building("40", key="B")]
     LEFT = [{"name": "Dom", "flats": 100, "finished": 30}]
@@ -138,7 +153,7 @@ class Page(unittest.TestCase):
     def test_headline_uses_ten_finished_years_and_escapes_names(self):
         people = [{"year": y, "residents": 1000 - y + 2015, "born": 1, "died": 2, "arrived": 3, "left": 3} for y in range(2015, 2027)]
         flats = update.flats([building("100", name="Dom <b>"), building("50", day="01.02.2026"), building("70", day="01.02.2015")], TODAY)
-        data = {"updated": "2026-12-24", "flats": flats, "population": people,
+        data = {"updated": "2026-12-24", "flats": flats, "counted": [{"name": "Dom", "year": 2025, "flats": 61, "permits": [67, -6]}], "population": people,
                 "builders": {"total": 100, "large": [{"name": n, "flats": 30, "supplier": s} for n, s in (("A & B", "45715653"), ("C", None), ("D", None))]},
                 "permits": update.permits([Permits.PERMIT, Permits.PART, Permits.LONGER], Permits().review()), "ages": [1] * 90,
                 "streets": {"listed": [["Hlavná", 100, 10, 25, 100]], "small": {"streets": 2}, "without_address": 5}}
@@ -153,6 +168,8 @@ class Page(unittest.TestCase):
         self.assertIn('data-text="Hlavná: 100 obyvateľov, deti 10 %, seniori 25 %" data-k="0" data-s="2"', text)
         self.assertIn("Miesto &lt;i&gt;: od roku 2016 dokončených 100 bytov, povolených a nedokončených 70", text)
         self.assertIn("zamietli 40 žiadostí", text)
+        self.assertIn("Započítali sme 61 bytov podľa stavebného povolenia (67) a jeho neskoršej zmeny (−6).", text)
+        self.assertIn("v rokoch 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 a 2026 (po 1)", text)
         self.assertIn("Hlavná 2, cirkevná základná škola: 90 žiakov", text)
         self.assertIn('dodavatel/45715653/">A &amp; B</a>', text)
         self.assertIn("dokončených 40 z 100", text)

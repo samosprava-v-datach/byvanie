@@ -1,5 +1,5 @@
 {
- "about": "Checked by hand. `finished` are approvals for use that belong to the permit, `extended` are extensions of its validity. `complete` says that nothing is left to build. `reviewed` are other decisions that belong to no permit in the list.",
+ "about": "Checked by hand. `finished` are approvals for use that belong to the permit, `extended` are extensions of its validity. `complete` says that nothing is left to build. `reviewed` are other decisions that belong to no permit in the list. `counts` are approvals without the number of flats and the permits whose numbers add up to it.",
  "projects": [
   {
    "name": "Nová Trnava, budova SO 101",
@@ -346,5 +346,6 @@
   "OSaŽP/61610-147593/2026/Ivá",
   "OSaŽP/63081-152566/2026/Bj",
   "OSaŽP/62363-157620/2026/Šm"
- ]
+ ],
+ "counts": {"OSaŽP/2470-17706/2025/Ká": {"name": "Cukrovar II", "permits": ["OSaŽP/309-83710/2023/Ká", "OSaŽP/43584-115234/2024/Ká"]}}
 }

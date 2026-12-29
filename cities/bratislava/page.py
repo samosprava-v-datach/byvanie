@@ -123,7 +123,7 @@ def map_section(data: dict, schools: dict, places: dict) -> str:
 {legend_html("pop", "Rast počtu obyvateľov od roku 2011 do roku 2021", " %")}
 {legend_html("age", "Priemerný vek v roku 2021", " r.")}
 {legend_html("schools", "Deti v škôlkach a školách", "")}
-<p class="note">Hranice 17 mestských častí: <a href="{CATALOGUE}">Open Data Bratislava</a> (CC BY 4.0). Počty bytov a obyvateľov a priemerný vek sú zo sčítaní v rokoch 2011 a 2021. Počty detí v školách sú z CVTI SR k 15. septembru {schools["year"]}.</p>
+<p class="note">Hranice 17 mestských častí: <a href="{CATALOGUE}">Open Data Bratislava</a> (CC BY 4.0). Počty bytov a obyvateľov sú zo sčítaní v rokoch 2011 a 2021, priemerný vek zo štatistiky obyvateľstva za rok 2021. Počty detí v školách sú z CVTI SR k 15. septembru {schools["year"]}.</p>
 </section>"""
 
 
@@ -168,10 +168,10 @@ def children_section(ages: list[int], schools: dict, slug_by_name: dict[str, str
     )
     return f"""<section id="deti">
 <h2>Deti, škôlky a školy</h2>
-<p>V roku 2021 malo v Bratislave trvalý pobyt {num(middle)} detí vo veku 3 až 5 rokov a {num(small)} mladších.</p>
+<p>V polovici roka 2021 malo v Bratislave trvalý pobyt {num(middle)} detí vo veku 3 až 5 rokov a {num(small)} mladších.</p>
 <p class="key"><span class="b">deti mladšie ako 3 roky</span><span class="a">deti od 3 do 14 rokov</span></p>
 {young_chart(ages, "Počet obyvateľov Bratislavy vo veku 0 až 14 rokov v roku 2021")}
-<p class="note">Počty detí podľa veku v roku 2021. Zdroj: Open Data Bratislava.</p>
+<p class="note">Počty detí podľa veku v polovici roka 2021. Zdroj: Open Data Bratislava.</p>
 <h3>Miesta v materských školách</h3>
 <p>Na jeseň {last["year"]} mali bratislavské škôlky spolu <strong>{num(last["capacity"])} miest</strong> a chodilo do nich {num(last["children"])} detí. Za predchádzajúci školský rok pritom pre nedostatok miesta zamietli <strong>{num(last["refused"])} žiadostí</strong>. Detí bez škôlky mohlo byť menej, lebo rodičia môžu podať žiadosť do viacerých škôlok. Voľné miesta navyše nemusia byť v mestskej časti, kde rodina býva.</p>
 <p class="key"><span class="b">miesta</span><span class="a">deti</span></p>
@@ -291,7 +291,7 @@ def render(data: dict, schools: dict, places: dict) -> str:
 
 <section>
 <h2>Ako sa mení počet obyvateľov</h2>
-<p>V rokoch 2011 až 2021 sa do Bratislavy prisťahovalo o <strong>{num(total_moved)} ľudí</strong> viac, ako sa z nej odsťahovalo. Počet obyvateľov sa výrazne zmenil v rokoch 2011 a 2021, najmä preto, že ho štatistici spresnili podľa sčítania.</p>
+<p>V rokoch 2011 až 2021 sa do Bratislavy prisťahovalo o <strong>{num(total_moved)} ľudí</strong> viac, ako sa z nej odsťahovalo. Počet obyvateľov sa výrazne zmenil v rokoch 2002, 2011 a 2021, najmä preto, že ho štatistici spresnili podľa sčítania. Pokles medzi rokmi 2001 a 2002 vyplýva zo sčítania v roku 2001: mesto pri roku 2001 uvádza ešte počet pred spresnením.</p>
 <p class="key"><span class="a">prisťahovaní mínus odsťahovaní</span></p>
 {migration_chart(people)}
 <p class="note">Stĺpec pod čiarou znamená, že sa viac ľudí odsťahovalo, ako prisťahovalo. Zdroj: Open Data Bratislava, roky 2000 až 2021.</p>
@@ -300,7 +300,7 @@ def render(data: dict, schools: dict, places: dict) -> str:
 
 <section>
 <h2>Koľko rokov majú Bratislavčania</h2>
-<p>V roku 2021 žilo v Bratislave {num(sum(ages[:18]))} ľudí mladších ako 18 rokov. Obyvateľov vo veku 65 a viac rokov bolo {num(sum(ages[65:]))}, teda {share(sum(ages[65:]), sum(ages))}\u00a0%. Najnižší priemerný vek mala mestská časť {escape(youngest["name"])} ({dec(youngest["mean_age_2021"])} roka), najvyšší {escape(oldest["name"])} ({dec(oldest["mean_age_2021"])} roka).</p>
+<p>V polovici roka 2021 žilo v Bratislave {num(sum(ages[:18]))} ľudí mladších ako 18 rokov. Obyvateľov vo veku 65 a viac rokov bolo {num(sum(ages[65:]))}, teda {share(sum(ages[65:]), sum(ages))}\u00a0%. Najnižší priemerný vek mala mestská časť {escape(youngest["name"])} ({dec(youngest["mean_age_2021"])} roka), najvyšší {escape(oldest["name"])} ({dec(oldest["mean_age_2021"])} roka).</p>
 {ages_chart(ages)}
 </section>
 
@@ -471,6 +471,7 @@ def render_district(d: dict, data: dict, schools: dict, places: dict) -> str:
 <p>Počet bytov sa za desať rokov zvýšil z {num(d["flats_2011"])} na <strong>{num(d["flats_2021"])}</strong>, čiže o {f_pct}\u00a0%. V celej Bratislave ich pribudlo {city_f_pct}\u00a0%. Na jeden byt tu v roku 2021 pripadalo v priemere <strong>{dec(per_flat, 2)} obyvateľa</strong>, v celom meste {dec(city_per_flat, 2)}.</p>
 {stock_chart(flats_series, f"Počet bytov v mestskej časti {d['name']} podľa sčítaní.")}
 {flats_table}
+<p class="note">Rozdiel medzi sčítaniami nie je počet dokončených bytov. <a href="../../#metodika">Ako údaje čítať</a></p>
 </section>
 
 <section>

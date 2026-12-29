@@ -71,6 +71,8 @@ with other data:
   names in the export differ. `collect.py` stops when it finds a decision that is not in the file.
   Read it, then add it to a project or to `reviewed`. Without this check a finished building could
   be shown as unfinished.
+- `counts` in `permits.json` has approvals without the number of flats and the permits that give it:
+  now Cukrovar II, 61 flats. `collect.py` stops when the city adds the number itself.
 - `rentals.json` is copied from the monthly PDF of the city. `build.py` checks that the rows add
   up to the city's totals.
 - A permit of 2017 for 114 flats (Trnavské automobilové závody, Zelenečská) is older than the list
@@ -96,7 +98,8 @@ residents are not listed.
   no location in the export, so their number is for both. Flats of 2006 and 2007 are left out,
   because large buildings in Zavar were finished then.
 - **Bratislava.** The city does not publish residents by street, and its 17 building offices have
-  no common export of permits. Flats, residents and mean age are from the censuses.
+  no common export of permits. Flats and residents are from the censuses, mean age and ages are
+  yearly statistics of 2021.
 - **New flats.** Trnava has approvals for use, the other cities the difference between two censuses.
   These seven count all flats, empty ones too, and can be compared with each other. Do not use the
   flats from Open Data Bratislava: until 2011 they are only the occupied ones, in 2021 all of them.

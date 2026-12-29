@@ -20,6 +20,8 @@ class Helpers(unittest.TestCase):
     def test_mojibake_fix_restores_slovak_diacritics(self):
         self.assertEqual(update.fix_mojibake("Hany Melièkovej 11/A,B,C"), "Hany Meličkovej 11/A,B,C")
         self.assertEqual(update.fix_mojibake("Kopèianska 88"), "Kopčianska 88")
+        self.assertEqual(update.fix_mojibake("Ulica Ondreja Štefanka è.5"), "Ulica Ondreja Štefanka č.5")
+        self.assertEqual(update.fix_mojibake("Èeská 4, ¼.Fullu"), "Česká 4, Ľ.Fullu")
         self.assertEqual(update.fix_mojibake("Rezedova 3"), "Rezedova 3")
 
     def test_slugify_generates_url_safe_district_slugs(self):
@@ -35,7 +37,7 @@ class Aggregation(unittest.TestCase):
             {"POHLAVIE": "ženy", "VEK": "0", "POCET_OBYVATELOV": "95,5"},
             {"POHLAVIE": "muži", "VEK": "1", "POCET_OBYVATELOV": "-50"},
         ]
-        self.assertEqual(update.ages_2021(rows), [196, 50])
+        self.assertEqual(update.ages_2021(rows), [195.5, 50])
 
     def test_city_owned_flats_skips_summary_row(self):
         rows = [

@@ -146,6 +146,21 @@ def sites(buildings: list[dict], places: dict, unfinished: list[dict]) -> list[d
     } for s in places["sites"]]
 
 
+def with_counts(buildings: list[dict], review: dict) -> tuple[list[dict], list[dict]]:
+    """Fill in the flats of approvals that have no number, from their permits. Stops when the city has added a number."""
+    rows = {row["Konanie"]: row for row in buildings}
+    filled, notes = {}, []
+    for key, entry in review["counts"].items():
+        if missing := {key, *entry["permits"]} - set(rows):
+            raise Rejected(f"decisions in `counts` of permits.json are not in the export: {', '.join(sorted(missing))}")
+        if number(rows[key]["Počet bytov"]):
+            raise Rejected(f"the export now has the number of flats of {key}, remove it from `counts` in permits.json")
+        parts = [number(rows[i]["Počet bytov"]) for i in entry["permits"]]
+        filled[key] = str(sum(parts))
+        notes.append({"name": entry["name"], "year": decided(rows[key]).year, "flats": sum(parts), "permits": parts})
+    return [row | {"Počet bytov": filled[row["Konanie"]]} if row["Konanie"] in filled else row for row in buildings], notes
+
+
 def flats(buildings: list[dict], today: date) -> dict:
     """New flats per year of decision, and the large projects among the finished ones."""
     years = {y: {"year": y, "bd": 0, "rd": 0, "permits": 0, "unknown": 0} for y in range(FIRST_YEAR, today.year + 1)}
@@ -186,13 +201,14 @@ def summarise(source: dict[str, list[dict]], today: date, review: dict, places: 
     ages = Counter()
     for r in source["ages"]:
         ages[number(r["Vek"])] += number(r["Počet občanov v danom veku"])
-    built = builders(source["buildings"], today)
+    buildings, counted = with_counts(source["buildings"], review)
+    built = builders(buildings, today)
     for group in built["large"]:  # link one company to its page about city money
         group["supplier"] = group["icos"][0] if len(group["icos"]) == 1 and group["icos"][0] in suppliers else None
-    unfinished = permits(source["buildings"], review)
+    unfinished = permits(buildings, review)
     return {
-        "updated": today.isoformat(), "flats": flats(source["buildings"], today),
-        "builders": built, "permits": unfinished, "sites": sites(source["buildings"], places, unfinished), "population": population(source["population"]),
+        "updated": today.isoformat(), "flats": flats(buildings, today), "counted": counted,
+        "builders": built, "permits": unfinished, "sites": sites(buildings, places, unfinished), "population": population(source["population"]),
         "ages": [ages[a] for a in range(max(ages) + 1)], "streets": streets(source["streets"]),
         "rows": {name: len(found) for name, found in source.items()},
     }

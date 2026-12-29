@@ -81,14 +81,13 @@ def decimal(value) -> float:
     return float(str(value).strip().replace("\xa0", "").replace(" ", "").replace(",", "."))
 
 
+# Letters of Windows-1250 that one city export shows as Latin-1. None of the wrong ones is used in Slovak.
+_WRONG = "èÈòÒïÏ¾¼àÀåÅìøù"
+_LETTERS = str.maketrans(_WRONG, _WRONG.encode("latin-1").decode("cp1250"))
+
+
 def fix_mojibake(text: str) -> str:
-    """Fix Windows-1250 Slovak text mistakenly decoded as Latin-1 in one city export."""
-    if not any(ch in text for ch in "èòì¾¹øù»"):
-        return text
-    try:
-        return text.encode("latin-1").decode("cp1250")
-    except (UnicodeEncodeError, UnicodeDecodeError):
-        return text
+    return text.translate(_LETTERS)
 
 
 def slugify(name: str) -> str:
@@ -160,8 +159,12 @@ def district_code(row: dict) -> str:
     return f"SK0{number(row['OKRES'])}{number(row['ZUJ'])}"
 
 
-def ages_2021(rows: list[dict]) -> list[int]:
-    """Single-year age counts (0..100+) for Bratislava in 2021. Men are negative in the source pyramid."""
+def ages_2021(rows: list[dict]) -> list[float]:
+    """Single-year age counts (0..100+) for Bratislava in 2021. Men are negative in the source pyramid.
+
+    It is the state in the middle of the year, an average of two ends of a year, so there are halves of a person.
+    Rounding them here would spoil the sums.
+    """
     counts: dict[int, float] = defaultdict(float)
     for row in rows:
         raw_age = str(row["VEK"]).strip()
@@ -172,7 +175,7 @@ def ages_2021(rows: list[dict]) -> list[int]:
         counts[age] += abs(decimal(row["POCET_OBYVATELOV"]))
     if not counts:
         raise Rejected("ages_2021: no age rows")
-    return [round(counts.get(a, 0.0)) for a in range(max(counts) + 1)]
+    return [counts.get(a, 0.0) for a in range(max(counts) + 1)]
 
 
 def district_summary(

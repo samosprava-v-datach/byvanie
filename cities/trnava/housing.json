@@ -123,10 +123,10 @@
    },
    {
     "year": 2025,
-    "bd": 310,
+    "bd": 371,
     "rd": 45,
     "permits": 194,
-    "unknown": 3
+    "unknown": 2
    },
    {
     "year": 2026,
@@ -161,6 +161,11 @@
     "year": 2025,
     "name": "Obytný súbor Zátvor II., Ulica Veterná, Trnava - Bytový dom B09.2 - sekcia C",
     "flats": 70
+   },
+   {
+    "year": 2025,
+    "name": "Obytná zóna Trnava - Cukrovar II.etapa",
+    "flats": 61
    },
    {
     "year": 2024,
@@ -310,8 +315,19 @@
   ],
   "elsewhere": 5
  },
+ "counted": [
+  {
+   "name": "Cukrovar II",
+   "year": 2025,
+   "flats": 61,
+   "permits": [
+    67,
+    -6
+   ]
+  }
+ ],
  "builders": {
-  "total": 3058,
+  "total": 3119,
   "large": [
    {
     "name": "Arboria",
@@ -394,6 +410,14 @@
     ],
     "flats": 61,
     "supplier": "44053134"
+   },
+   {
+    "name": "Pri Kalvárii II, s.r.o.",
+    "icos": [
+     "53597877"
+    ],
+    "flats": 61,
+    "supplier": "53597877"
    },
    {
     "name": "Medipront, s.r.o.",
@@ -619,7 +643,7 @@
   },
   {
    "name": "Cukrová ulica a bývalý cukrovar",
-   "finished": 283,
+   "finished": 344,
    "left": 235
   },
   {

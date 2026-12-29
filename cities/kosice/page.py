@@ -420,6 +420,7 @@ def render_district(d: dict, data: dict, schools: dict, places: dict) -> str:
 <p>Počet bytov {moved_by(*stock, "za desať rokov ")}, z {num(stock[0])} na <strong>{num(stock[1])}</strong>. V celom meste {moved_by(*city_stock)}. Na jeden byt tu v roku {LAST} pripadalo v priemere <strong>{dec(census[1] / stock[1], 2)} obyvateľa</strong> s trvalým pobytom, v celom meste {dec(city_census[1] / city_stock[1], 2)}. Počet ľudí s trvalým pobytom sa môže líšiť od počtu ľudí, ktorí tu naozaj bývajú.</p>
 {census_chart(d["flats"], "flats", "bytov", f"Počet bytov v mestskej časti {d['name']} podľa sčítaní.")}
 {census_table(d["flats"], "flats", "Byty")}
+<p class="note">Rozdiel medzi sčítaniami nie je počet dokončených bytov. <a href="../../#metodika">Ako údaje čítať</a></p>
 </section>
 
 <section>

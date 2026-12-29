@@ -25,6 +25,11 @@ LABELS = [("Zátvor", 672, 120), ("Kopánka", 535, 137), ("Centrum", 512, 385), 
           ("Tulipán", 476, 586), ("Modranka", 762, 846), ("Prúdy", 806, 420)]
 
 
+def joined(words: list[str]) -> str:
+    """2016, 2017 a 2019"""
+    return " a ".join(filter(None, (", ".join(words[:-1]), words[-1])))
+
+
 def finished_chart(years: list[dict], running: int) -> str:
     rows = [{"year": y["year"], "title": f"{y['year']}: {y['bd']} v bytových a {y['rd']} v rodinných domoch",
              "parts": [("a", 0, y["bd"]), ("b", y["bd"], y["bd"] + y["rd"])]} for y in years]
@@ -195,7 +200,13 @@ def render(data: dict, rentals: dict, schools: dict, places: dict) -> str:
     unknown = sum(y["unknown"] for y in years)
     large = sorted((p for p in data["flats"]["large"] if p["year"] >= first), key=lambda p: (-p["flats"], -p["year"]))[:LARGEST]
     streets = data["streets"]
-    peak = max((p for p in people), key=lambda p: p["born"])
+    most = max(p["born"] for p in people)
+    peaks = [str(p["year"]) for p in people if p["born"] == most]
+    kids, seniors, everyone = (sum(row[i] for row in streets["listed"]) for i in (2, 3, 4))
+    counted = " ".join(
+        f"Pri stavbe {escape(c['name'])} z roku {c['year']} úrad počet bytov neuviedol. Započítali sme {num(c['flats'])} bytov podľa stavebného povolenia ({num(c['permits'][0])})"
+        f" a jeho neskoršej zmeny ({', '.join(signed(n) for n in c['permits'][1:])})."
+        for c in data["counted"])
     note = f"Šrafovaný rok {running} ešte nie je úplný. Údaje máme do {day(updated)}."
 
     flats_table = table(
@@ -215,7 +226,7 @@ def render(data: dict, rentals: dict, schools: dict, places: dict) -> str:
 <dl class="figures">
   <div><dt>nových bytov v bytových domoch v rokoch {first} až {last}</dt><dd>{num(finished)}</dd></div>
   <div><dt>prihlásených obyvateľov k {day(updated)}</dt><dd>{num(people[-1]["residents"])}</dd></div>
-  <div><dt>narodených detí v roku {last}, najviac ich bolo v roku {peak["year"]} ({num(peak["born"])})</dt><dd>{num(by_year[last]["born"])}</dd></div>
+  <div><dt>narodených detí v roku {last}, najviac ich bolo v {"rokoch" if len(peaks) > 1 else "roku"} {joined(peaks)} ({"po " if len(peaks) > 1 else ""}{num(most)})</dt><dd>{num(by_year[last]["born"])}</dd></div>
 </dl>
 <p class="note">Príčiny z týchto údajov nevyčítate. Nový byt môže byť prázdny alebo prenajatý a ľudia, ktorí v Trnave bývajú bez trvalého pobytu, v počte obyvateľov chýbajú.</p>
 </div>
@@ -225,7 +236,7 @@ def render(data: dict, rentals: dict, schools: dict, places: dict) -> str:
 <p class="key"><span class="a">v bytových domoch</span><span class="b">v rodinných domoch v Trnave a v Zavare</span></p>
 {finished_chart(years, running)}
 <p>V rokoch {first} až {last} pribudlo aj {num(houses)} bytov v rodinných domoch. Časť z nich môže stáť v obci Zavar, ktorá má s Trnavou spoločný stavebný úrad. Pri väčšine rodinných domov totiž úrad neuvádza, kde stoja.</p>
-<p class="note">Byt počítame v roku, keď úrad povolil stavbu užívať. {note}</p>
+<p class="note">Byt počítame v roku, keď úrad povolil stavbu užívať. {counted} {note}</p>
 {flats_table}
 </section>
 
@@ -242,7 +253,7 @@ def render(data: dict, rentals: dict, schools: dict, places: dict) -> str:
 
 <section>
 <h2>Ako sa mení počet obyvateľov</h2>
-<p>V rokoch {first} až {last} {"zomrelo" if natural < 0 else "sa narodilo"} o {num(abs(natural))} obyvateľov viac, ako {"sa narodilo" if natural < 0 else "zomrelo"}. {"Odsťahovalo" if moved < 0 else "Prisťahovalo"} sa o {num(abs(moved))} ľudí viac, ako sa {"prisťahovalo" if moved < 0 else "odsťahovalo"}. {f"Od roku {people[0]['year']} sťahovaním obyvateľov pribudlo iba v rokoch {', '.join(map(str, gained[:-1]))} a {gained[-1]}." if len(gained) > 1 else ""}</p>
+<p>V rokoch {first} až {last} {"zomrelo" if natural < 0 else "sa narodilo"} o {num(abs(natural))} obyvateľov viac, ako {"sa narodilo" if natural < 0 else "zomrelo"}. {"Odsťahovalo" if moved < 0 else "Prisťahovalo"} sa o {num(abs(moved))} ľudí viac, ako sa {"prisťahovalo" if moved < 0 else "odsťahovalo"}. {f"V rokoch {people[0]['year']} až {last} sťahovaním obyvateľov pribudlo iba v rokoch {', '.join(map(str, gained[:-1]))} a {gained[-1]}." if len(gained) > 1 else ""}</p>
 <p class="key"><span class="b">narodení mínus zomrelí</span><span class="a">prisťahovaní mínus odsťahovaní</span></p>
 {movement_chart(people, running)}
 <p class="note">Stĺpec pod čiarou znamená úbytok obyvateľov. {note}</p>
@@ -268,7 +279,7 @@ def render(data: dict, rentals: dict, schools: dict, places: dict) -> str:
 <p id="pocet" aria-live="polite">{plural(len(streets["listed"]), "ulica", "ulice", "ulíc")}</p>
 <table class="streets"><thead><tr><th>Ulica</th><th>Obyvatelia</th><th>Deti</th><th>Seniori</th></tr></thead><tbody id="zoznam">{street_rows}</tbody></table>
 <p class="more"><button type="button" id="viac" hidden>Zobraziť všetky ulice</button></p>
-<p class="note">Za deti považujeme obyvateľov v predproduktívnom veku, za seniorov obyvateľov v poproduktívnom veku. Presné vekové hranice mesto pri týchto údajoch neuvádza. V stĺpci Obyvatelia sú len ľudia s trvalým pobytom, podiely zahŕňajú aj prechodný pobyt. Do zoznamu sme nezaradili {plural(streets["small"].get("streets", 0), "ulicu", "ulice", "ulíc")} s menej ako 50 obyvateľmi, aby sa nedali spoznať jednotlivé domácnosti. Ďalších {num(streets["without_address"])} ľudí má trvalý pobyt v Trnave bez uvedenej ulice.</p>
+<p class="note">Za deti považujeme obyvateľov v predproduktívnom veku, za seniorov obyvateľov v poproduktívnom veku. Presné vekové hranice mesto pri týchto údajoch neuvádza, preto podiel seniorov neporovnávajte s podielom ľudí vo veku 65 a viac rokov za celé mesto. V celom zozname tvoria deti {share(kids, everyone)}\u00a0% a seniori {share(seniors, everyone)}\u00a0%. V stĺpci Obyvatelia sú len ľudia s trvalým pobytom, podiely zahŕňajú aj prechodný pobyt. Do zoznamu sme nezaradili {plural(streets["small"].get("streets", 0), "ulicu", "ulice", "ulíc")} s menej ako 50 obyvateľmi, aby sa nedali spoznať jednotlivé domácnosti. Ďalších {num(streets["without_address"])} ľudí má trvalý pobyt v Trnave bez uvedenej ulice.</p>
 </section>
 
 <section id="metodika" class="text">

@@ -5,8 +5,8 @@ from decimal import ROUND_HALF_UP, Decimal
 from html import escape
 
 
-def num(value: int) -> str:
-    return f"{value:,}".replace(",", "\u00a0")
+def num(value: float) -> str:
+    return f"{int(rounded(value)):,}".replace(",", "\u00a0")
 
 
 def signed(value: int) -> str:

@@ -19,4 +19,5 @@
 .legend .round { border-radius: 50%; }
 @media (max-width: 760px) {
   .map { --mark: 2; } .map text { font-size: calc(34px / var(--zoom)); stroke-width: calc(8px / var(--zoom)); } .street { stroke-width: 3px; }
+  .zoom { position: static; display: flex; justify-content: flex-end; padding: 8px; border-top: 1px solid var(--line); } /* over a small map they would cover a part of the city */
 }

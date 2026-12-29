@@ -43,7 +43,7 @@ def compare_page(cities: list[tuple[City, dict]]) -> Page:
 <h1>Porovnanie krajských miest</h1>
 <p class="lead">Každý údaj je pre všetky mestá z rovnakého zdroja a z rovnakého obdobia. Dokončené byty sú však pri šiestich mestách známe len za celý okres.</p>
 {table(head, rows, open_by_default=True)}
-<p class="note">Obyvatelia sú ľudia s trvalým pobytom. Zmeny a počet obyvateľov na byt sú zo sčítaní. Zdroj: {h.STATDATA}.</p>
+<p class="note">Obyvatelia sú ľudia s trvalým pobytom. Zmeny a počet obyvateľov na byt sú zo sčítaní. Počet obyvateľov na konci roka je zo štatistického úradu a môže sa líšiť od evidencie mesta, ktorú uvádza napríklad stránka Trnavy. Zdroj: {h.STATDATA}.</p>
 </div>
 
 {sections}<section class="text">

@@ -302,7 +302,7 @@ def render(data: dict, schools: dict, places: dict, extra: str = "") -> str:
 <p>V rokoch {decade[0]["year"]} až {last["year"]} {"zomrelo" if natural < 0 else "sa narodilo"} o <strong>{num(abs(natural))} ľudí</strong> viac, ako {"sa narodilo" if natural < 0 else "zomrelo"}. {"Odsťahovalo" if moved < 0 else "Prisťahovalo"} sa o <strong>{num(abs(moved))} ľudí</strong> viac, ako sa {"prisťahovalo" if moved < 0 else "odsťahovalo"}.{f" Medzi sčítaniami v rokoch {FIRST} a {LAST} obyvateľov ubudlo v {len(shrinking)} z {len(districts)} mestských častí, najviac v mestskej časti {escape(shrinking[0]['name'])} ({signed(difference(residents(shrinking[0])))})." if shrinking else ""}</p>
 <p class="key"><span class="b">narodení mínus zomrelí</span><span class="a">prisťahovaní mínus odsťahovaní</span></p>
 {movement_chart(people)}
-<p class="note">Stĺpec pod čiarou znamená úbytok obyvateľov. V rokoch 2001, 2011 a 2021 sa počet obyvateľov zmenil aj preto, že ho štatistici spresnili podľa sčítania. Zdroj: {STATISTICS}, roky {people[0]["year"]} až {last["year"]}.</p>
+<p class="note">Stĺpec pod čiarou znamená úbytok obyvateľov. V rokoch 2001, 2011 a 2021 sa počet obyvateľov zmenil aj preto, že ho štatistici spresnili podľa sčítania. Medzi narodenými sú do roku 2011 aj deti, ktoré sa v zahraničí narodili matkám s trvalým pobytom na Slovensku, od roku 2012 už nie. Zdroj: {STATISTICS}, roky {people[0]["year"]} až {last["year"]}.</p>
 {people_table}
 </section>
 

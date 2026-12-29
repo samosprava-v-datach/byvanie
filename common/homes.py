@@ -13,7 +13,7 @@ LABELS = {
     "buildings": ("V akých domoch sú", {"apartment": "bytový dom (4 a viac bytov)", "family": "rodinný dom (najviac 3 byty)", "other": "iná budova alebo nezistené"}),
     "rooms": ("Koľko majú izieb", {"1": "1 izba", "2": "2 izby", "3": "3 izby", "4": "4 izby", "5": "5 a viac izieb", "unknown": "nezistené"}),
     "area": ("Aké sú veľké", {"0": "menej ako 40 m²", "40": "40 až 60 m²", "60": "60 až 80 m²", "80": "80 až 100 m²", "100": "100 m² a viac", "unknown": "nezistené"}),
-    "owners": ("Komu patria", {"flat": "vlastný byt v bytovom dome", "house": "byt vo vlastnom rodinnom dome", "city": "obecný byt", "cooperative": "družstevný byt",
+    "owners": ("Komu patria", {"flat": "vlastný byt (nie rodinný dom)", "house": "byt vo vlastnom rodinnom dome", "city": "obecný byt", "cooperative": "družstevný byt",
                                "rented": "byt v nájme", "other": "iná forma užívania", "unknown": "nezistené"}),
 }
 
@@ -43,10 +43,10 @@ def finished_section(homes: dict, area: str) -> str:
                     "Dokončené byty podľa roku. Čísla sú v tabuľke pod grafom.", NEW_REGISTER)
     return f"""<section id="dokoncene">
 <h2>Koľko bytov sa dokončilo</h2>
-<p>V rokoch {last[0]["year"]} až {last[-1]["year"]} sa dokončilo <strong>{num(total)} bytov</strong>, v priemere {num(total / len(last))} ročne. Najviac ich bolo v roku {best["year"]} ({num(best["flats"])}). {area}</p>
+<p>V rokoch {last[0]["year"]} až {last[-1]["year"]} sa dokončilo <strong>{num(total)} bytov</strong>, v priemere {num(total / len(last))} ročne. V tomto období ich bolo najviac v roku {best["year"]} ({num(best["flats"])}). {area}</p>
 {chart}
 {table(["Rok", "Dokončené byty"], [[str(r["year"]), num(r["flats"])] for r in reversed(rows)])}
-<p class="note">Od tretieho štvrťroka {NEW_REGISTER} berie štatistický úrad údaje z nového registra. Šrafovaný rok {NEW_REGISTER} preto s predchádzajúcimi neporovnávajte. Zdroj: {STATDATA}.</p>
+<p class="note">Od tretieho štvrťroka {NEW_REGISTER} berie štatistický úrad údaje z nového registra. Údaje za druhý polrok {NEW_REGISTER} ešte spresní. Šrafovaný rok {NEW_REGISTER} preto s predchádzajúcimi neporovnávajte. Zdroj: {STATDATA}.</p>
 </section>"""
 
 
@@ -61,8 +61,11 @@ def kinds(found: dict) -> str:
 
 
 def kinds_note(found: dict) -> str:
-    return (f'<p class="note">Do počtu izieb patria len obytné miestnosti. Veľkosť je celková podlahová plocha bytu. Koľko bytov sa súkromne prenajíma, zo sčítania nezistíte: '
-            f'ako byt v nájme ich uvádza len {num(found["owners"]["rented"])}, ďalšie môžu byť zarátané inde. Zdroj: {STATDATA}, sčítanie k 1. januáru 2021.</p>')
+    rented = found["owners"]["rented"]
+    listed = f"ako byt v nájme ich uvádza len {num(rented)}, ďalšie môžu byť zarátané inde" if rented else "neuvádza tu žiadny byt v nájme, môžu však byť zarátané inde"
+    return ("<p class=\"note\">Za izbu sa počíta obytná miestnosť s plochou aspoň 8 m². Veľkosť je celková podlahová plocha bytu, bez balkóna, terasy a pivnice. "
+            f"Koľko bytov sa súkromne prenajíma, zo sčítania nezistíte: {listed}. Počet obecných bytov sa môže líšiť od evidencie mesta. "
+            f"Zdroj: {STATDATA}, sčítanie k 1. januáru 2021.</p>")
 
 
 def registered_text(found: dict, inside: str) -> str:

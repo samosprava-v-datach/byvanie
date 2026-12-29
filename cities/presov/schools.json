@@ -1,0 +1,355 @@
+{
+ "year": 2026,
+ "series": [
+  {
+   "year": 2018,
+   "capacity": 3507,
+   "children": 3451,
+   "applied": null,
+   "refused": 205
+  },
+  {
+   "year": 2019,
+   "capacity": 3518,
+   "children": 3400,
+   "applied": null,
+   "refused": 128
+  },
+  {
+   "year": 2020,
+   "capacity": 3578,
+   "children": 3409,
+   "applied": null,
+   "refused": 388
+  },
+  {
+   "year": 2021,
+   "capacity": 3634,
+   "children": 3512,
+   "applied": 2052,
+   "refused": 563
+  },
+  {
+   "year": 2022,
+   "capacity": 3577,
+   "children": 3521,
+   "applied": 2222,
+   "refused": 644
+  },
+  {
+   "year": 2023,
+   "capacity": 3539,
+   "children": 3438,
+   "applied": 1986,
+   "refused": 559
+  },
+  {
+   "year": 2024,
+   "capacity": 3574,
+   "children": 3450,
+   "applied": 1892,
+   "refused": 562
+  },
+  {
+   "year": 2025,
+   "capacity": 3607,
+   "children": 3430,
+   "applied": 1786,
+   "refused": 464
+  }
+ ],
+ "kindergartens": [
+  {
+   "address": "Jurkovičova 17",
+   "founder": "mestská",
+   "children": 217
+  },
+  {
+   "address": "Važecká 18",
+   "founder": "mestská",
+   "children": 208
+  },
+  {
+   "address": "Smetanova 2",
+   "founder": "súkromná",
+   "children": 178
+  },
+  {
+   "address": "Čapajevova 17",
+   "founder": "mestská",
+   "children": 166
+  },
+  {
+   "address": "Mirka Nešpora 22",
+   "founder": "mestská",
+   "children": 150
+  },
+  {
+   "address": "Československej armády 20",
+   "founder": "mestská",
+   "children": 143
+  },
+  {
+   "address": "Zemplínska 2",
+   "founder": "mestská",
+   "children": 141
+  },
+  {
+   "address": "Bajkalská 31",
+   "founder": "mestská",
+   "children": 139
+  },
+  {
+   "address": "Mukačevská 27",
+   "founder": "cirkevná",
+   "children": 139
+  },
+  {
+   "address": "Antona Prídavka 1",
+   "founder": "mestská",
+   "children": 127
+  },
+  {
+   "address": "Sabinovská 22A",
+   "founder": "mestská",
+   "children": 121
+  },
+  {
+   "address": "Bernolákova 19",
+   "founder": "mestská",
+   "children": 113
+  },
+  {
+   "address": "Budovateľská 8",
+   "founder": "mestská",
+   "children": 111
+  },
+  {
+   "address": "Čergovská 14",
+   "founder": "mestská",
+   "children": 109
+  },
+  {
+   "address": "Bernolákova 21",
+   "founder": "cirkevná",
+   "children": 101
+  },
+  {
+   "address": "Bratislavská 3",
+   "founder": "mestská",
+   "children": 100
+  },
+  {
+   "address": "Fraňa Kráľa 11",
+   "founder": "mestská",
+   "children": 99
+  },
+  {
+   "address": "Solivarská 51",
+   "founder": "mestská",
+   "children": 85
+  },
+  {
+   "address": "Mukačevská 1",
+   "founder": "súkromná",
+   "children": 72
+  },
+  {
+   "address": "Solivarská 60",
+   "founder": "súkromná",
+   "children": 68
+  },
+  {
+   "address": "Mukačevská 27",
+   "founder": "mestská",
+   "children": 63
+  },
+  {
+   "address": "Volgogradská 48",
+   "founder": "mestská",
+   "children": 61
+  },
+  {
+   "address": "Námestie legionárov 3",
+   "founder": "cirkevná",
+   "children": 60
+  },
+  {
+   "address": "Námestie Kráľovnej pokoja",
+   "founder": "mestská",
+   "children": 59
+  },
+  {
+   "address": "Haburská 15",
+   "founder": "súkromná",
+   "children": 56
+  },
+  {
+   "address": "Haburská 9",
+   "founder": "mestská",
+   "children": 46
+  },
+  {
+   "address": "Solivarská 49",
+   "founder": "cirkevná",
+   "children": 43
+  },
+  {
+   "address": "Sládkovičova 3",
+   "founder": "mestská",
+   "children": 41
+  },
+  {
+   "address": "Čapajevova 11",
+   "founder": "súkromná",
+   "children": 36
+  },
+  {
+   "address": "Pavlovičovo námestie 3",
+   "founder": "mestská",
+   "children": 34
+  },
+  {
+   "address": "Budovateľská 3628/59",
+   "founder": "súkromná",
+   "children": 33
+  },
+  {
+   "address": "Sabinovská 145",
+   "founder": "súkromná",
+   "children": 30
+  },
+  {
+   "address": "Solivarská 68",
+   "founder": "súkromná",
+   "children": 27
+  },
+  {
+   "address": "Hviezdoslavova 10",
+   "founder": "mestská",
+   "children": 24
+  },
+  {
+   "address": "Severná 13",
+   "founder": "súkromná",
+   "children": 21
+  },
+  {
+   "address": "Bernolákova 17",
+   "founder": "súkromná",
+   "children": 10
+  }
+ ],
+ "primary": [
+  {
+   "address": "Československej armády 22",
+   "founder": "mestská",
+   "children": 988
+  },
+  {
+   "address": "Májové námestie 1",
+   "founder": "mestská",
+   "children": 905
+  },
+  {
+   "address": "Šrobárova 20",
+   "founder": "mestská",
+   "children": 885
+  },
+  {
+   "address": "Važecká 11",
+   "founder": "mestská",
+   "children": 812
+  },
+  {
+   "address": "Kúpeľná 2",
+   "founder": "mestská",
+   "children": 774
+  },
+  {
+   "address": "Šmeralova 25",
+   "founder": "mestská",
+   "children": 680
+  },
+  {
+   "address": "Mirka Nešpora 2",
+   "founder": "mestská",
+   "children": 572
+  },
+  {
+   "address": "Duklianska 16",
+   "founder": "cirkevná",
+   "children": 533
+  },
+  {
+   "address": "Prostějovská 38",
+   "founder": "mestská",
+   "children": 530
+  },
+  {
+   "address": "Sibírska 42",
+   "founder": "mestská",
+   "children": 478
+  },
+  {
+   "address": "Mukačevská 1",
+   "founder": "súkromná",
+   "children": 352
+  },
+  {
+   "address": "Bajkalská 29",
+   "founder": "mestská",
+   "children": 348
+  },
+  {
+   "address": "Lesnícka 1",
+   "founder": "mestská",
+   "children": 324
+  },
+  {
+   "address": "Bernolákova 21",
+   "founder": "cirkevná",
+   "children": 321
+  },
+  {
+   "address": "Námestie legionárov 3",
+   "founder": "cirkevná",
+   "children": 283
+  },
+  {
+   "address": "Solivarská 49",
+   "founder": "cirkevná",
+   "children": 273
+  },
+  {
+   "address": "Námestie Kráľovnej pokoja",
+   "founder": "mestská",
+   "children": 244
+  },
+  {
+   "address": "Solivarská 28",
+   "founder": "súkromná",
+   "children": 229
+  },
+  {
+   "address": "Sládkovičova 4",
+   "founder": "mestská",
+   "children": 190
+  },
+  {
+   "address": "Volgogradská 3",
+   "founder": "súkromná",
+   "children": 176
+  },
+  {
+   "address": "Budovateľská 59",
+   "founder": "súkromná",
+   "children": 87
+  },
+  {
+   "address": "Solivarská 16176/45B",
+   "founder": "cirkevná",
+   "children": 38
+  }
+ ]
+}

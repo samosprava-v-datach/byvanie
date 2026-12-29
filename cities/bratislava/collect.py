@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from common import statdata  # noqa: E402
 from common.checks import Rejected, check_rows, fold  # noqa: E402
-from common.city import SchoolArea  # noqa: E402
+from common.city import HomeArea, SchoolArea  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parent
 RAW = FOLDER.parents[1] / "data" / "raw" / "bratislava"
@@ -38,6 +38,7 @@ SOURCES = {
 }
 CENSUS_YEARS = (1980, 1991, 2001, 2011, 2021)
 CITY = "SK_CAP"  # Bratislava in STATdata
+HOMES = HomeArea(code="SK_CAP", districts=("SK0101", "SK0102", "SK0103", "SK0104", "SK0105"))
 SCHOOLS = SchoolArea(
     search="Bratislava",
     codes={

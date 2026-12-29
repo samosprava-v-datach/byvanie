@@ -5,6 +5,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+from common import homes
 from common.charts import ages_chart, bars, columns, day, dec, num, pct_growth, places_chart, plural, share, signed, table, young_chart
 from common.checks import fold
 from common.city import City, Page
@@ -240,7 +241,8 @@ def falls(districts: list[dict]) -> str:
     return f" Bytov ubudlo {where} {listed}."
 
 
-def render(data: dict, schools: dict, places: dict) -> str:
+def render(data: dict, schools: dict, places: dict, extra: str = "") -> str:
+    """extra are the sections about finished flats and what the flats are like."""
     districts, people, ages, owned = data["districts"], data["people"], data["ages"], data["city_flats"]
     stock, census = flats(data), residents(data)
     last, decade, last_school = people[-1], people[-10:], schools["series"][-1]
@@ -285,6 +287,8 @@ def render(data: dict, schools: dict, places: dict) -> str:
 {bars(flat_bars)}
 <p class="note">Mestské časti, kde bytov ubudlo, majú prázdny pruh. Počítame všetky byty, aj neobývané. Zdroj: {STATISTICS}, sčítania z rokov {data["flats"][0]["year"]} až {LAST}.</p>
 </section>
+
+{extra}
 
 <section>
 <h2>Koľko bytov vlastní mesto</h2>
@@ -386,7 +390,7 @@ def age_change(first: float, last: float) -> str:
     return f"o {dec(abs(delta))} roka {'vyšší' if delta > 0 else 'nižší'} ako v roku {AGE_FIRST}"
 
 
-def render_district(d: dict, data: dict, schools: dict, places: dict) -> str:
+def render_district(d: dict, data: dict, schools: dict, places: dict, extra: str = "") -> str:
     districts, name = data["districts"], escape(d["name"])
     stock, census = flats(d), residents(d)
     city_stock, city_census = flats(data), residents(data)
@@ -423,6 +427,8 @@ def render_district(d: dict, data: dict, schools: dict, places: dict) -> str:
 <p class="note">Rozdiel medzi sčítaniami nie je počet dokončených bytov. <a href="../../#metodika">Ako údaje čítať</a></p>
 </section>
 
+{extra}
+
 <section>
 <h2>Obyvatelia a vek</h2>
 <p>Medzi sčítaniami v rokoch {FIRST} a {LAST} tu {strong_change(*census, RESIDENTS)} ({pct(*census)}). V celom meste {moved_by(*city_census, "počet obyvateľov ")}. Priemerný vek bol v roku {LAST} <strong>{dec(d["mean_age_last"])} roka</strong>, {age_change(d["mean_age_first"], d["mean_age_last"])}. V poradí od najmladšej mestskej časti po najstaršiu je na {rank(lambda x: x["mean_age_last"])}. mieste.</p>
@@ -458,12 +464,14 @@ def summary(folder: Path) -> tuple[str, int]:
 
 
 def pages(folder: Path) -> dict[str, Page]:
-    data, schools, places = (json.loads((folder / f"{name}.json").read_text("utf-8")) for name in ("housing", "schools", "map"))
+    data, schools, places, found_homes = (json.loads((folder / f"{name}.json").read_text("utf-8")) for name in ("housing", "schools", "map", "homes"))
     updated = date.fromisoformat(data["updated"])
+    links = {d["name"]: f"mc/{d['slug']}/" for d in data["districts"]}
+    extra = homes.city_sections(found_homes, "v Košiciach", "Údaj je súčtom okresov Košice I až IV, teda za celé mesto.", links)
     found = {"": Page(
         title="Byty a obyvatelia Košíc",
         description=f"Ako sa zmenil počet bytov a obyvateľov v {len(data['districts'])} mestských častiach Košíc a koľko detí chodí do škôlok a škôl.",
-        body=render(data, schools, places),
+        body=render(data, schools, places, extra),
         updated=updated,
         scripts=("table.js", "map.js"),
     )}
@@ -471,7 +479,7 @@ def pages(folder: Path) -> dict[str, Page]:
         found[f"mc/{d['slug']}/"] = Page(
             title=f"{d['name']}: byty a obyvatelia",
             description=f"Byty, obyvatelia, priemerný vek a školy v košickej mestskej časti {d['name']}.",
-            body=render_district(d, data, schools, places),
+            body=render_district(d, data, schools, places, homes.borough_section(found_homes, d["name"])),
             updated=updated,
         )
     return found

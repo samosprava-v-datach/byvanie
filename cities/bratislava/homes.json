@@ -1,0 +1,893 @@
+{
+ "updated": "2026-12-29",
+ "finished": [
+  {
+   "year": 2001,
+   "flats": 1362
+  },
+  {
+   "year": 2002,
+   "flats": 2048
+  },
+  {
+   "year": 2003,
+   "flats": 1284
+  },
+  {
+   "year": 2004,
+   "flats": 1987
+  },
+  {
+   "year": 2005,
+   "flats": 3211
+  },
+  {
+   "year": 2006,
+   "flats": 2521
+  },
+  {
+   "year": 2007,
+   "flats": 3992
+  },
+  {
+   "year": 2008,
+   "flats": 3013
+  },
+  {
+   "year": 2009,
+   "flats": 3741
+  },
+  {
+   "year": 2010,
+   "flats": 3242
+  },
+  {
+   "year": 2011,
+   "flats": 1768
+  },
+  {
+   "year": 2012,
+   "flats": 2916
+  },
+  {
+   "year": 2013,
+   "flats": 1569
+  },
+  {
+   "year": 2014,
+   "flats": 1686
+  },
+  {
+   "year": 2015,
+   "flats": 2394
+  },
+  {
+   "year": 2016,
+   "flats": 1952
+  },
+  {
+   "year": 2017,
+   "flats": 2794
+  },
+  {
+   "year": 2018,
+   "flats": 2771
+  },
+  {
+   "year": 2019,
+   "flats": 2838
+  },
+  {
+   "year": 2020,
+   "flats": 2793
+  },
+  {
+   "year": 2021,
+   "flats": 1910
+  },
+  {
+   "year": 2022,
+   "flats": 1964
+  },
+  {
+   "year": 2023,
+   "flats": 3375
+  },
+  {
+   "year": 2024,
+   "flats": 2067
+  },
+  {
+   "year": 2025,
+   "flats": 742
+  }
+ ],
+ "around": [
+  {
+   "year": 1996,
+   "residents": 452288
+  },
+  {
+   "year": 1997,
+   "residents": 451395
+  },
+  {
+   "year": 1998,
+   "residents": 449547
+  },
+  {
+   "year": 1999,
+   "residents": 448292
+  },
+  {
+   "year": 2000,
+   "residents": 447345
+  },
+  {
+   "year": 2001,
+   "residents": 428094
+  },
+  {
+   "year": 2002,
+   "residents": 427049
+  },
+  {
+   "year": 2003,
+   "residents": 425533
+  },
+  {
+   "year": 2004,
+   "residents": 425155
+  },
+  {
+   "year": 2005,
+   "residents": 425459
+  },
+  {
+   "year": 2006,
+   "residents": 426091
+  },
+  {
+   "year": 2007,
+   "residents": 426927
+  },
+  {
+   "year": 2008,
+   "residents": 428791
+  },
+  {
+   "year": 2009,
+   "residents": 431061
+  },
+  {
+   "year": 2010,
+   "residents": 432801
+  },
+  {
+   "year": 2011,
+   "residents": 413192
+  },
+  {
+   "year": 2012,
+   "residents": 415589
+  },
+  {
+   "year": 2013,
+   "residents": 417389
+  },
+  {
+   "year": 2014,
+   "residents": 419678
+  },
+  {
+   "year": 2015,
+   "residents": 422932
+  },
+  {
+   "year": 2016,
+   "residents": 425923
+  },
+  {
+   "year": 2017,
+   "residents": 429564
+  },
+  {
+   "year": 2018,
+   "residents": 432864
+  },
+  {
+   "year": 2019,
+   "residents": 437726
+  },
+  {
+   "year": 2020,
+   "residents": 440948
+  },
+  {
+   "year": 2021,
+   "residents": 475577
+  },
+  {
+   "year": 2022,
+   "residents": 476922
+  },
+  {
+   "year": 2023,
+   "residents": 478040
+  },
+  {
+   "year": 2024,
+   "residents": 479389
+  },
+  {
+   "year": 2025,
+   "residents": 480902
+  }
+ ],
+ "flats": {
+  "2011": 204168,
+  "2021": 248199
+ },
+ "census": {
+  "2011": 411228,
+  "2021": 475503
+ },
+ "residents": {
+  "year": 2025,
+  "count": 480902
+ },
+ "mean_age": {
+  "year": 2025,
+  "age": 43.7
+ },
+ "city": {
+  "buildings": {
+   "family": 25130,
+   "apartment": 202177,
+   "other": 20892
+  },
+  "rooms": {
+   "1": 40560,
+   "2": 56022,
+   "3": 91389,
+   "4": 34760,
+   "5": 13128,
+   "unknown": 12340
+  },
+  "area": {
+   "0": 31510,
+   "40": 51805,
+   "60": 91777,
+   "80": 33343,
+   "100": 30082,
+   "unknown": 9682
+  },
+  "owners": {
+   "flat": 207736,
+   "house": 24213,
+   "city": 1808,
+   "cooperative": 256,
+   "rented": 1407,
+   "other": 9491,
+   "unknown": 3288
+  },
+  "registered": {
+   "yes": 184906,
+   "no": 63293
+  }
+ },
+ "boroughs": {
+  "Staré Mesto": {
+   "buildings": {
+    "family": 2268,
+    "apartment": 23520,
+    "other": 2460
+   },
+   "rooms": {
+    "1": 4022,
+    "2": 7174,
+    "3": 8330,
+    "4": 3831,
+    "5": 1766,
+    "unknown": 3125
+   },
+   "area": {
+    "0": 2426,
+    "40": 5448,
+    "60": 6070,
+    "80": 5406,
+    "100": 7234,
+    "unknown": 1664
+   },
+   "owners": {
+    "flat": 22709,
+    "house": 2063,
+    "city": 90,
+    "cooperative": 7,
+    "rented": 591,
+    "other": 2118,
+    "unknown": 670
+   },
+   "registered": {
+    "yes": 17956,
+    "no": 10292
+   }
+  },
+  "Podunajské Biskupice": {
+   "buildings": {
+    "family": 2383,
+    "apartment": 7918,
+    "other": 1158
+   },
+   "rooms": {
+    "1": 1999,
+    "2": 2340,
+    "3": 4087,
+    "4": 1954,
+    "5": 992,
+    "unknown": 87
+   },
+   "area": {
+    "0": 1925,
+    "40": 2081,
+    "60": 4300,
+    "80": 1308,
+    "100": 1601,
+    "unknown": 244
+   },
+   "owners": {
+    "flat": 8455,
+    "house": 2307,
+    "city": 135,
+    "cooperative": 10,
+    "rented": 4,
+    "other": 385,
+    "unknown": 163
+   },
+   "registered": {
+    "yes": 8775,
+    "no": 2684
+   }
+  },
+  "Ružinov": {
+   "buildings": {
+    "family": 3254,
+    "apartment": 41247,
+    "other": 5380
+   },
+   "rooms": {
+    "1": 9069,
+    "2": 15451,
+    "3": 17331,
+    "4": 4310,
+    "5": 1178,
+    "unknown": 2542
+   },
+   "area": {
+    "0": 5724,
+    "40": 14428,
+    "60": 17825,
+    "80": 6209,
+    "100": 3715,
+    "unknown": 1980
+   },
+   "owners": {
+    "flat": 42777,
+    "house": 3066,
+    "city": 404,
+    "cooperative": 35,
+    "rented": 275,
+    "other": 2384,
+    "unknown": 940
+   },
+   "registered": {
+    "yes": 34707,
+    "no": 15174
+   }
+  },
+  "Vrakuňa": {
+   "buildings": {
+    "family": 1827,
+    "apartment": 7122,
+    "other": 478
+   },
+   "rooms": {
+    "1": 1893,
+    "2": 1358,
+    "3": 3432,
+    "4": 1909,
+    "5": 580,
+    "unknown": 255
+   },
+   "area": {
+    "0": 1102,
+    "40": 1969,
+    "60": 3842,
+    "80": 1096,
+    "100": 1085,
+    "unknown": 333
+   },
+   "owners": {
+    "flat": 7212,
+    "house": 1711,
+    "city": 42,
+    "cooperative": 12,
+    "rented": 3,
+    "other": 379,
+    "unknown": 68
+   },
+   "registered": {
+    "yes": 7688,
+    "no": 1739
+   }
+  },
+  "Nové Mesto": {
+   "buildings": {
+    "family": 2788,
+    "apartment": 21886,
+    "other": 2651
+   },
+   "rooms": {
+    "1": 4946,
+    "2": 7313,
+    "3": 7528,
+    "4": 2560,
+    "5": 1689,
+    "unknown": 3289
+   },
+   "area": {
+    "0": 2867,
+    "40": 7080,
+    "60": 7164,
+    "80": 3110,
+    "100": 3761,
+    "unknown": 3343
+   },
+   "owners": {
+    "flat": 22736,
+    "house": 2704,
+    "city": 304,
+    "cooperative": 9,
+    "rented": 128,
+    "other": 1109,
+    "unknown": 335
+   },
+   "registered": {
+    "yes": 18732,
+    "no": 8593
+   }
+  },
+  "Rača": {
+   "buildings": {
+    "family": 1816,
+    "apartment": 8921,
+    "other": 806
+   },
+   "rooms": {
+    "1": 2062,
+    "2": 3073,
+    "3": 3565,
+    "4": 1546,
+    "5": 1097,
+    "unknown": 200
+   },
+   "area": {
+    "0": 1366,
+    "40": 2915,
+    "60": 3746,
+    "80": 1372,
+    "100": 1910,
+    "unknown": 234
+   },
+   "owners": {
+    "flat": 9080,
+    "house": 1769,
+    "city": 38,
+    "cooperative": 5,
+    "rented": 46,
+    "other": 417,
+    "unknown": 188
+   },
+   "registered": {
+    "yes": 8990,
+    "no": 2553
+   }
+  },
+  "Vajnory": {
+   "buildings": {
+    "family": 1651,
+    "apartment": 933,
+    "other": 313
+   },
+   "rooms": {
+    "1": 556,
+    "2": 371,
+    "3": 934,
+    "4": 635,
+    "5": 377,
+    "unknown": 24
+   },
+   "area": {
+    "0": 583,
+    "40": 276,
+    "60": 418,
+    "80": 390,
+    "100": 1204,
+    "unknown": 26
+   },
+   "owners": {
+    "flat": 956,
+    "house": 1868,
+    "city": 1,
+    "cooperative": 0,
+    "rented": 24,
+    "other": 36,
+    "unknown": 12
+   },
+   "registered": {
+    "yes": 2080,
+    "no": 817
+   }
+  },
+  "Devínska Nová Ves": {
+   "buildings": {
+    "family": 1391,
+    "apartment": 5658,
+    "other": 628
+   },
+   "rooms": {
+    "1": 1144,
+    "2": 1168,
+    "3": 3238,
+    "4": 1222,
+    "5": 706,
+    "unknown": 199
+   },
+   "area": {
+    "0": 935,
+    "40": 1041,
+    "60": 3418,
+    "80": 1040,
+    "100": 1141,
+    "unknown": 102
+   },
+   "owners": {
+    "flat": 5650,
+    "house": 1417,
+    "city": 4,
+    "cooperative": 11,
+    "rented": 43,
+    "other": 531,
+    "unknown": 21
+   },
+   "registered": {
+    "yes": 5962,
+    "no": 1715
+   }
+  },
+  "Dúbravka": {
+   "buildings": {
+    "family": 660,
+    "apartment": 16723,
+    "other": 943
+   },
+   "rooms": {
+    "1": 3426,
+    "2": 3759,
+    "3": 6196,
+    "4": 3156,
+    "5": 581,
+    "unknown": 1208
+   },
+   "area": {
+    "0": 3485,
+    "40": 4056,
+    "60": 8125,
+    "80": 1258,
+    "100": 995,
+    "unknown": 407
+   },
+   "owners": {
+    "flat": 17088,
+    "house": 637,
+    "city": 9,
+    "cooperative": 5,
+    "rented": 40,
+    "other": 468,
+    "unknown": 79
+   },
+   "registered": {
+    "yes": 14657,
+    "no": 3669
+   }
+  },
+  "Karlova Ves": {
+   "buildings": {
+    "family": 962,
+    "apartment": 15308,
+    "other": 1295
+   },
+   "rooms": {
+    "1": 2281,
+    "2": 3191,
+    "3": 7977,
+    "4": 2722,
+    "5": 1223,
+    "unknown": 171
+   },
+   "area": {
+    "0": 1811,
+    "40": 2822,
+    "60": 7902,
+    "80": 2926,
+    "100": 1917,
+    "unknown": 187
+   },
+   "owners": {
+    "flat": 16035,
+    "house": 858,
+    "city": 195,
+    "cooperative": 26,
+    "rented": 111,
+    "other": 180,
+    "unknown": 160
+   },
+   "registered": {
+    "yes": 13944,
+    "no": 3621
+   }
+  },
+  "Devín": {
+   "buildings": {
+    "family": 656,
+    "apartment": 63,
+    "other": 391
+   },
+   "rooms": {
+    "1": 66,
+    "2": 276,
+    "3": 327,
+    "4": 234,
+    "5": 199,
+    "unknown": 8
+   },
+   "area": {
+    "0": 143,
+    "40": 125,
+    "60": 120,
+    "80": 199,
+    "100": 506,
+    "unknown": 17
+   },
+   "owners": {
+    "flat": 325,
+    "house": 600,
+    "city": 7,
+    "cooperative": 0,
+    "rented": 0,
+    "other": 165,
+    "unknown": 13
+   },
+   "registered": {
+    "yes": 615,
+    "no": 495
+   }
+  },
+  "Lamač": {
+   "buildings": {
+    "family": 796,
+    "apartment": 2812,
+    "other": 303
+   },
+   "rooms": {
+    "1": 783,
+    "2": 802,
+    "3": 1320,
+    "4": 342,
+    "5": 322,
+    "unknown": 342
+   },
+   "area": {
+    "0": 210,
+    "40": 1115,
+    "60": 1487,
+    "80": 375,
+    "100": 635,
+    "unknown": 89
+   },
+   "owners": {
+    "flat": 2924,
+    "house": 768,
+    "city": 18,
+    "cooperative": 1,
+    "rented": 53,
+    "other": 124,
+    "unknown": 23
+   },
+   "registered": {
+    "yes": 2967,
+    "no": 944
+   }
+  },
+  "Záhorská Bystrica": {
+   "buildings": {
+    "family": 1755,
+    "apartment": 966,
+    "other": 427
+   },
+   "rooms": {
+    "1": 164,
+    "2": 480,
+    "3": 891,
+    "4": 759,
+    "5": 778,
+    "unknown": 76
+   },
+   "area": {
+    "0": 100,
+    "40": 388,
+    "60": 423,
+    "80": 519,
+    "100": 1502,
+    "unknown": 216
+   },
+   "owners": {
+    "flat": 1003,
+    "house": 1760,
+    "city": 2,
+    "cooperative": 0,
+    "rented": 8,
+    "other": 343,
+    "unknown": 32
+   },
+   "registered": {
+    "yes": 2141,
+    "no": 1007
+   }
+  },
+  "Čunovo": {
+   "buildings": {
+    "family": 514,
+    "apartment": 10,
+    "other": 63
+   },
+   "rooms": {
+    "1": 1,
+    "2": 14,
+    "3": 88,
+    "4": 184,
+    "5": 265,
+    "unknown": 35
+   },
+   "area": {
+    "0": 2,
+    "40": 9,
+    "60": 27,
+    "80": 79,
+    "100": 436,
+    "unknown": 34
+   },
+   "owners": {
+    "flat": 24,
+    "house": 497,
+    "city": 0,
+    "cooperative": 0,
+    "rented": 0,
+    "other": 61,
+    "unknown": 5
+   },
+   "registered": {
+    "yes": 469,
+    "no": 118
+   }
+  },
+  "Jarovce": {
+   "buildings": {
+    "family": 854,
+    "apartment": 120,
+    "other": 49
+   },
+   "rooms": {
+    "1": 8,
+    "2": 15,
+    "3": 187,
+    "4": 253,
+    "5": 549,
+    "unknown": 11
+   },
+   "area": {
+    "0": 18,
+    "40": 28,
+    "60": 82,
+    "80": 146,
+    "100": 737,
+    "unknown": 12
+   },
+   "owners": {
+    "flat": 155,
+    "house": 784,
+    "city": 1,
+    "cooperative": 0,
+    "rented": 6,
+    "other": 66,
+    "unknown": 11
+   },
+   "registered": {
+    "yes": 799,
+    "no": 224
+   }
+  },
+  "Petržalka": {
+   "buildings": {
+    "family": 316,
+    "apartment": 48622,
+    "other": 3441
+   },
+   "rooms": {
+    "1": 8077,
+    "2": 9099,
+    "3": 25537,
+    "4": 8748,
+    "5": 244,
+    "unknown": 674
+   },
+   "area": {
+    "0": 8787,
+    "40": 7905,
+    "60": 26661,
+    "80": 7561,
+    "100": 746,
+    "unknown": 719
+   },
+   "owners": {
+    "flat": 50307,
+    "house": 208,
+    "city": 492,
+    "cooperative": 135,
+    "rented": 74,
+    "other": 617,
+    "unknown": 546
+   },
+   "registered": {
+    "yes": 43096,
+    "no": 9283
+   }
+  },
+  "Rusovce": {
+   "buildings": {
+    "family": 1239,
+    "apartment": 348,
+    "other": 106
+   },
+   "rooms": {
+    "1": 63,
+    "2": 138,
+    "3": 421,
+    "4": 395,
+    "5": 582,
+    "unknown": 94
+   },
+   "area": {
+    "0": 26,
+    "40": 119,
+    "60": 167,
+    "80": 349,
+    "100": 957,
+    "unknown": 75
+   },
+   "owners": {
+    "flat": 300,
+    "house": 1196,
+    "city": 66,
+    "cooperative": 0,
+    "rented": 1,
+    "other": 108,
+    "unknown": 22
+   },
+   "registered": {
+    "yes": 1328,
+    "no": 365
+   }
+  }
+ }
+}

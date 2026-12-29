@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from common.checks import Rejected, check_rows, fold  # noqa: E402
-from common.city import SchoolArea  # noqa: E402
+from common.city import HomeArea, SchoolArea  # noqa: E402
 from common.egov import STREET_COLUMNS, number, rows, streets  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parent
@@ -35,6 +35,7 @@ SOURCES = {
         "Typ správ. konania", "Druh správ. konania", "Konanie", "Investor (meno, IČO)", "Názov stav. objektu", "Charakter stav. objektu", "Počet bytov",
         "Dátum rozhod."}),
 }
+HOMES = HomeArea(code="SK0217506745", districts=("SK0217",))
 SCHOOLS = SchoolArea(search="Trnava", codes={506745: "Trnava"}, counties=frozenset({"207"}), minimum=10, town="Trnava")
 # Flats of 2006 and 2007 include parts of projects in the village of Zavar that do not name it.
 FIRST_YEAR = 2008

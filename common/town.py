@@ -12,7 +12,7 @@ from html import escape
 from pathlib import Path
 from statistics import quantiles
 
-from common import statdata
+from common import homes, statdata
 from common.charts import ages_chart, columns, day, dec, num, pct_growth, places_chart, plural, share, signed, table, young_chart
 from common.checks import Rejected, check_rows
 from common.city import City, Page
@@ -303,6 +303,8 @@ def summary(folder: Path) -> tuple[str, int]:
 def pages(town: Town, folder: Path, extra: str = "") -> dict[str, Page]:
     load = lambda name: json.loads((folder / f"{name}.json").read_text("utf-8"))
     data = load("housing")
+    around = f"Údaj je za celý okres {town.city.name}, teda aj za okolité obce."
+    extra = homes.city_sections(load("homes"), town.inside, around) + extra
     return {"": Page(
         title=f"Byty a obyvatelia {town.city.genitive}",
         description=f"Koľko bytov {town.inside} pribudlo, koľko ľudí tam býva a koľko detí chodí do škôlok a škôl.",

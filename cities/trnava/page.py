@@ -6,6 +6,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+from common import homes
 from common.charts import ages_chart, bars, columns, day, num, places_chart, plural, share, short, signed, table, young_chart
 from common.city import City, Page
 from common.egov import street_key
@@ -183,7 +184,8 @@ def rentals_section(rentals: dict) -> str:
 </section>"""
 
 
-def render(data: dict, rentals: dict, schools: dict, places: dict) -> str:
+def render(data: dict, rentals: dict, schools: dict, places: dict, extra: str = "") -> str:
+    """extra are the sections about what the flats are like."""
     updated = date.fromisoformat(data["updated"])
     running = updated.year
     years, people = data["flats"]["years"], data["population"]
@@ -249,6 +251,8 @@ def render(data: dict, rentals: dict, schools: dict, places: dict) -> str:
 
 {permits_section(data["permits"], updated)}
 
+{extra}
+
 {rentals_section(rentals)}
 
 <section>
@@ -313,7 +317,7 @@ def pages(folder: Path) -> dict[str, Page]:
     return {"": Page(
         title="Byty a obyvatelia Trnavy",
         description="Koľko bytov v Trnave pribudlo, koľko ľudí je v meste prihlásených a ako sa mesto mení.",
-        body=render(data, rentals, load("schools"), load("map")),
+        body=render(data, rentals, load("schools"), load("map"), homes.city_sections(load("homes"), "v Trnave", None)),
         updated=date.fromisoformat(data["updated"]),
         scripts=("table.js", "map.js"),
     )}

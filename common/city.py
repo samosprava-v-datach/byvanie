@@ -22,6 +22,14 @@ class Page:
 
 
 @dataclass(frozen=True)
+class HomeArea:
+    """Where to find the city in STATdata."""
+
+    code: str
+    districts: tuple[str, ...]  # finished flats are known only for whole districts
+
+
+@dataclass(frozen=True)
 class SchoolArea:
     """Where to find the city in the files of the state education centre (CVTI)."""
 

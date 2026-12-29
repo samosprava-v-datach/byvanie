@@ -7,9 +7,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from cities.presov.page import TOWN  # noqa: E402
 from common import egov, town  # noqa: E402
-from common.city import SchoolArea  # noqa: E402
+from common.city import HomeArea, SchoolArea  # noqa: E402
 
 PORTAL = "https://egov.presov.sk/"
+HOMES = HomeArea(code="SK0417524140", districts=("SK0417",))
 SCHOOLS = SchoolArea(search="Prešov", codes={524140: "Prešov"}, counties=frozenset({"707"}), minimum=18, town="Prešov")
 
 

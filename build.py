@@ -6,8 +6,10 @@ from html import escape
 from importlib import import_module
 from pathlib import Path
 
+from common import homes
 from common.charts import day, num, share, table
 from common.city import City, Page
+from common.compare import PATH as COMPARISON, compare_page
 from common.texts import PRIVACY_TEXT
 
 ROOT = Path(__file__).resolve().parent
@@ -72,7 +74,7 @@ def render_city(city: City, pages: dict[str, Page], cities: list[City]) -> dict[
     for path, page in pages.items():
         own = "../" * path.count("/")
         root = own + "../"
-        links = [(root, "Byty a obyvatelia miest"), *((f"{root}{c.slug}/", city_name(c)) for c in cities if c != city)]
+        links = [(root, "Byty a obyvatelia miest"), (f"{root}{COMPARISON}", "Porovnanie krajských miest"), *((f"{root}{c.slug}/", city_name(c)) for c in cities if c != city)]
         found[path] = frame(page, city_name(city), own or "./", root, city.sources, links, (f"{city.slug}/style.css",), "mesta")
     return found
 
@@ -92,7 +94,7 @@ def overview(cities: list[tuple[City, tuple[str, int], dict]], updated: date) ->
     head = ["Mesto", "Jeseň", "Miesta", "Deti", "Obsadené miesta", "Zamietnuté žiadosti", "Zamietnuté žiadosti na 100 miest"]
     body = f"""<div class="wrap intro">
 <h1>Byty a obyvatelia miest</h1>
-<p class="lead">Pozrite si, koľko bytov v meste pribudlo, kto v ňom býva a koľko detí tam chodí do škôlok a škôl. Každé mesto má vlastnú stránku.</p>
+<p class="lead">Pozrite si, koľko bytov v meste pribudlo, kto v ňom býva a koľko detí tam chodí do škôlok a škôl. Každé mesto má vlastnú stránku. Vedľa seba ich nájdete v <a href="{COMPARISON}">porovnaní krajských miest</a>.</p>
 <dl class="figures">{figures}</dl>
 <p class="note">Údaj za Trnavu s inými mestami neporovnávajte. V Trnave ide o nové byty v bytových domoch, ktoré stavebný úrad povolil užívať, v ostatných mestách o rozdiel medzi dvoma sčítaniami. Ten nie je počtom dokončených bytov.</p>
 </div>
@@ -114,7 +116,7 @@ def overview(cities: list[tuple[City, tuple[str, int], dict]], updated: date) ->
 def main() -> None:
     modules = city_modules()
     cities = [module.CITY for module in modules.values()]
-    shown, updated = [], []
+    shown, updated, compared = [], [], []
     for folder, module in modules.items():
         pages = module.pages(folder)
         for path, html in render_city(module.CITY, pages, cities).items():
@@ -122,12 +124,19 @@ def main() -> None:
             out.mkdir(parents=True, exist_ok=True)
             (out / "index.html").write_text(html, encoding="utf-8", newline="\n")
         shown.append((module.CITY, module.summary(folder), json.loads((folder / "schools.json").read_text("utf-8"))))
+        compared.append((module.CITY, json.loads((folder / "homes.json").read_text("utf-8"))))
         updated.append(pages[""].updated)
     page = overview(shown, max(updated))
-    links = [(f"{c.slug}/", city_name(c)) for c in cities]
+    links = [(COMPARISON, "Porovnanie krajských miest"), *((f"{c.slug}/", city_name(c)) for c in cities)]
     sources = f'otvorené dáta miest a <a href="{SCHOOLS}">CVTI SR</a>'
     (SITE / "index.html").write_text(frame(page, page.title, "./", "", sources, links, (), "miest"), encoding="utf-8", newline="\n")
-    print(f"Wrote site/index.html and the pages of {', '.join(c.slug for c in cities)}")
+    comparison = compare_page(compared)
+    out = SITE / COMPARISON
+    out.mkdir(exist_ok=True)
+    links = [("../", page.title), *((f"../{c.slug}/", city_name(c)) for c in cities)]
+    (out / "index.html").write_text(
+        frame(comparison, page.title, "../", "../", f"{homes.STATDATA} a {homes.CENSUS}", links, (), "miest"), encoding="utf-8", newline="\n")
+    print(f"Wrote site/index.html, the comparison and the pages of {', '.join(c.slug for c in cities)}")
 
 
 if __name__ == "__main__":

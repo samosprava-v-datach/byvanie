@@ -22,6 +22,7 @@ last valid `housing.json` stays and the other cities go on.
 About once a year:
 
 ```bash
+python homes.py                    # finished flats (a new year in spring) and what the flats are like
 uv run schools.py 2026             # December: new files of the state education centre (CVTI), all cities
 uv run cities/trnava/map.py        # new streets or schools
 uv run cities/bratislava/map.py    # new borders of boroughs, the same for the other cities
@@ -38,6 +39,8 @@ A push to `main` runs the tests, builds the pages and publishes `site/`.
 | `cities/<city>/page.py` | sections and sentences of the page |
 | `site/<city>/style.css` | colours and marks of the map, and what only this page has |
 | `schools.py` | kindergartens and schools, the same source for every city |
+| `homes.py`, `common/homes.py` | finished flats and what the flats are like, the same source for every city |
+| `common/compare.py` | the page that compares the cities |
 | `common/` | charts, tables, checks and shared texts |
 | `common/statdata.py` | flats, residents and ages of any municipality from the Statistical Office |
 | `common/town.py` | collector and page of a city without boroughs: Trenčín, Nitra, Žilina, Banská Bystrica, Prešov |
@@ -58,7 +61,8 @@ with other data:
 
 1. Create `cities/<city>/` with an empty `__init__.py`. Use `_` instead of `-` in the name.
 2. Write `collect.py`. It writes `housing.json` and has `SCHOOLS`, which says where to find the
-   city in the files of CVTI. Then run `uv run schools.py 2026 <city>`.
+   city in the files of CVTI, and `HOMES` with its codes in STATdata. Then run
+   `uv run schools.py 2026 <city>` and `python homes.py <city>`.
 3. Write `page.py` with `CITY`, `summary(folder)` for the overview and `pages(folder)`, which
    returns the pages by their path. The path of the main page is empty.
 4. Write `site/<city>/style.css`. It can be empty.
@@ -104,6 +108,12 @@ residents are not listed.
   These seven count all flats, empty ones too, and can be compared with each other. Do not use the
   flats from Open Data Bratislava: until 2011 they are only the occupied ones, in 2021 all of them.
   Kindergartens can be compared everywhere, their source is the same.
+- **Finished flats** are known only for whole districts. The districts of Bratislava and Košice make up
+  the city, the others include villages around it. Trnava has its own export instead. Since the third
+  quarter of 2025 the source is another register, so 2025 is left out of averages.
+- **Flats without registered residents** are not empty flats. Someone registered elsewhere can live
+  there. Rented flats cannot be told from the census either.
+- **Rooms and floor area** are shown only for 2021. The figures of 2011 do not connect with them.
 - **Košice.** Mean age is compared with 2001, because older values of the boroughs in STATdata do
   not connect with the later ones. Censuses of the boroughs start in 1991.
 - **Nitra.** The city publishes no residents by street, so the page has its 13 parts from the census

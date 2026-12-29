@@ -10,13 +10,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from cities.nitra.page import TOWN  # noqa: E402
 from common import town  # noqa: E402
 from common.checks import Rejected  # noqa: E402
-from common.city import SchoolArea  # noqa: E402
+from common.city import HomeArea, SchoolArea  # noqa: E402
 from common.egov import SMALL_STREET, number  # noqa: E402
 
 # The city publishes no residents by street, so the page shows the parts of the city from the census.
 LEXICON = "https://www.scitanie.sk/storage/app/media/dokumenty/SLO2021IV.csv"
 CENSUS_DAY = "2021-01-01"
 CODE = "500011"
+HOMES = HomeArea(code="SK0233500011", districts=("SK0233",))
 SCHOOLS = SchoolArea(search="Nitra", codes={500011: "Nitra"}, counties=frozenset({"403"}), minimum=18, town="Nitra")
 LEVEL, MUNICIPALITY, PART = "Typ územnej úrovne", "Kód ZÚJ (obec/mestská časť/vojenský obvod)", "Názov časti obce"
 RESIDENTS, *AGES = FIGURES = (

@@ -7,9 +7,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from cities.zilina.page import TOWN  # noqa: E402
 from common import egov, town  # noqa: E402
-from common.city import SchoolArea  # noqa: E402
+from common.city import HomeArea, SchoolArea  # noqa: E402
 
 PORTAL = "https://egov.zilina.sk/"
+HOMES = HomeArea(code="SK031B517402", districts=("SK031B",))
 SCHOOLS = SchoolArea(search="Žilina", codes={517402: "Žilina"}, counties=frozenset({"511"}), minimum=18, town="Žilina")
 
 

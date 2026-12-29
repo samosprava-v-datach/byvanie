@@ -66,6 +66,8 @@ with other data:
 3. Write `page.py` with `CITY`, `summary(folder)` for the overview and `pages(folder)`, which
    returns the pages by their path. The path of the main page is empty.
 4. Write `site/<city>/style.css`. It can be empty.
+5. When another of our sites has a page about the city, add it to `BUDGETS` or `SPENDING` in
+   `build.py`. The footer never lists cities, so nothing else changes there.
 
 ## Data of Trnava kept by hand
 

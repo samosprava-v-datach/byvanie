@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://skoly-obce.cvtisr.sk/"
 LISTS = {"kindergartens": "zoznam_materske_skoly.xls", "primary": "zoznam_zakladne-skoly.xls"}
 FIRST_YEAR = 2018  # capacity is known since then
-FOUNDERS = {"5": "súkromná", "6": "cirkevná"}
+FOUNDERS = {"1": "štátna", "2": "mestská", "3": "krajská", "5": "súkromná", "6": "cirkevná", "8": "štátna"}
 FIELDS = {"capacity": "kapacita_skol", "children": "deti", "applied": "ziadosti_o_prijatie", "refused": "zamietnute_ziadosti"}
 
 
@@ -70,12 +70,15 @@ def sheet_rows(body: bytes) -> list[dict[str, str]]:
 
 def listed(rows: list[dict], area: SchoolArea, year: int) -> list[dict]:
     names = list(area.codes.values())
+    rows = [r for r in rows if r["okres"] in area.counties and area.town in (None, r["miesto"]) and r["rok"] == str(year)]
+    if unknown := {r["zriadz"] for r in rows} - FOUNDERS.keys():
+        raise Rejected(f"unknown founders: {', '.join(sorted(unknown))}")
     found = [
         {
             **({"district": borough(r["miesto"], names)} if len(names) > 1 else {}),
-            "address": r["ulica"], "founder": FOUNDERS.get(r["zriadz"], "mestská"), "children": int(float(r["ziaci"])),
+            "address": r["ulica"], "founder": FOUNDERS[r["zriadz"]], "children": int(float(r["ziaci"])),
         }
-        for r in rows if r["okres"] in area.counties and area.town in (None, r["miesto"]) and r["rok"] == str(year)
+        for r in rows
     ]
     if len(found) < area.minimum:
         raise Rejected(f"only {len(found)} schools found, the format of the file has probably changed")

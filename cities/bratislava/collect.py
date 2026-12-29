@@ -1,6 +1,7 @@
 """Download Bratislava open data exports and write the totals to housing.json.
 
-Sources: Open Data Bratislava (data.bratislava.sk, CC BY 4.0) via ArcGIS FeatureServer.
+Sources: Open Data Bratislava (data.bratislava.sk, CC BY 4.0) via ArcGIS FeatureServer, and STATdata of the
+Statistical Office for flats. The city has flats too, but only occupied ones until 2011 and all of them in 2021.
 """
 
 import argparse
@@ -16,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from common import statdata  # noqa: E402
 from common.checks import Rejected, check_rows, fold  # noqa: E402
 from common.city import SchoolArea  # noqa: E402
 
@@ -29,13 +31,13 @@ SOURCES = {
     "district_pop": ("Vývoj_počtu_obyvateľov_v_obciach_BSK_rokoch_1991_–_2051", "OBEC LIKE '%Bratislava%'", "*"),
     "district_age": ("Priemerný_vek_obyvateľstva_mestských_častí_Bratislavy_v_roku_2000_a_2021", "1=1", "*"),
     "ages_2021": ("Vekova_struktura_obyvatelov_Bratislavy_v_roku_2021", "1=1", "*"),
-    "housing_stock": ("Vývoj_bytového_fondu_v_obciach_BSK_v_rokoch_1991_–_2051", "OBEC LIKE '%Bratislava%'", "*"),
     "population": ("Vývoj_počtu_obyvateľov_Bratislavy_v_rokoch_2000_–_2021_(31_12_)", "1=1", "*"),
     "arrived": ("Počty_prisťahovaných_mužov_a_žien_do_Bratislavy", "1=1", "*"),
     "left": ("Počty_vysťahovaných_mužov_a_žien_z_Bratislavy", "1=1", "*"),
     "city_flats": ("Objekty_byty_vo_vlastníctve_Hlavného_mesta_SR_Bratislavy_k_30092020_nezverené_do_správy_MČ", "1=1", "*"),
 }
 CENSUS_YEARS = (1980, 1991, 2001, 2011, 2021)
+CITY = "SK_CAP"  # Bratislava in STATdata
 SCHOOLS = SchoolArea(
     search="Bratislava",
     codes={
@@ -79,14 +81,13 @@ def decimal(value) -> float:
     return float(str(value).strip().replace("\xa0", "").replace(" ", "").replace(",", "."))
 
 
+# Letters of Windows-1250 that one city export shows as Latin-1. None of the wrong ones is used in Slovak.
+_WRONG = "èÈòÒïÏ¾¼àÀåÅìøù"
+_LETTERS = str.maketrans(_WRONG, _WRONG.encode("latin-1").decode("cp1250"))
+
+
 def fix_mojibake(text: str) -> str:
-    """Fix Windows-1250 Slovak text mistakenly decoded as Latin-1 in one city export."""
-    if not any(ch in text for ch in "èòì¾¹øù»"):
-        return text
-    try:
-        return text.encode("latin-1").decode("cp1250")
-    except (UnicodeEncodeError, UnicodeDecodeError):
-        return text
+    return text.translate(_LETTERS)
 
 
 def slugify(name: str) -> str:
@@ -153,23 +154,17 @@ def population_series(pop_rows: list[dict], arr_rows: list[dict], left_rows: lis
     return out
 
 
-def housing_stock_series(stock_rows: list[dict]) -> tuple[list[dict], dict[str, dict[int, int]]]:
-    by_district: dict[str, dict[int, int]] = defaultdict(dict)
-    totals: Counter[int] = Counter()
-    for row in stock_rows:
-        year = number(row["ROK"])
-        if year not in CENSUS_YEARS:
-            continue
-        count = number(row["POCET_BYTOV"])
-        key = district_key(row["OBEC"])
-        by_district[key][year] = count
-        totals[year] += count
-    series = [{"year": y, "flats": totals[y]} for y in CENSUS_YEARS if y in totals]
-    return series, dict(by_district)
+def district_code(row: dict) -> str:
+    """The code of a borough in STATdata: its district and its own number."""
+    return f"SK0{number(row['OKRES'])}{number(row['ZUJ'])}"
 
 
-def ages_2021(rows: list[dict]) -> list[int]:
-    """Single-year age counts (0..100+) for Bratislava in 2021. Men are negative in the source pyramid."""
+def ages_2021(rows: list[dict]) -> list[float]:
+    """Single-year age counts (0..100+) for Bratislava in 2021. Men are negative in the source pyramid.
+
+    It is the state in the middle of the year, an average of two ends of a year, so there are halves of a person.
+    Rounding them here would spoil the sums.
+    """
     counts: dict[int, float] = defaultdict(float)
     for row in rows:
         raw_age = str(row["VEK"]).strip()
@@ -180,14 +175,14 @@ def ages_2021(rows: list[dict]) -> list[int]:
         counts[age] += abs(decimal(row["POCET_OBYVATELOV"]))
     if not counts:
         raise Rejected("ages_2021: no age rows")
-    return [round(counts.get(a, 0.0)) for a in range(max(counts) + 1)]
+    return [counts.get(a, 0.0) for a in range(max(counts) + 1)]
 
 
 def district_summary(
     district_rows: list[dict],
     pop_rows: list[dict],
     age_rows: list[dict],
-    stock_by_district: dict[str, dict[int, int]],
+    flats: dict[str, dict[int, int]],
 ) -> list[dict]:
     pop_by_key: dict[str, dict[int, int]] = defaultdict(dict)
     for row in pop_rows:
@@ -206,12 +201,12 @@ def district_summary(
         name = row["NAZOV_UTJ"].strip()
         key = district_key(name)
         pops = pop_by_key.get(key, {})
-        stock = stock_by_district.get(key, {})
+        stock = flats[district_code(row)]
         mean_ages = age_by_key.get(key, {})
         pop_2011 = pops.get(2011, 0)
         pop_2021 = pops.get(2021, 0)
-        flats_2011 = stock.get(2011, 0)
-        flats_2021 = stock.get(2021, 0)
+        flats_2011 = stock[2011]
+        flats_2021 = stock[2021]
         districts.append({
             "code": code,
             "slug": slugify(name),
@@ -254,13 +249,12 @@ def city_owned_flats(rows: list[dict]) -> dict:
     }
 
 
-def summarise(source: dict[str, list[dict]], today: date) -> dict:
-    stock_series, stock_by_district = housing_stock_series(source["housing_stock"])
-    districts = district_summary(source["districts"], source["district_pop"], source["district_age"], stock_by_district)
+def summarise(source: dict[str, list[dict]], flats: dict[str, dict[int, int]], today: date) -> dict:
+    districts = district_summary(source["districts"], source["district_pop"], source["district_age"], flats)
     return {
         "updated": today.isoformat(),
         "population": population_series(source["population"], source["arrived"], source["left"]),
-        "housing_stock": stock_series,
+        "housing_stock": [{"year": y, "flats": flats[CITY][y]} for y in sorted(flats[CITY])],
         "ages": ages_2021(source["ages_2021"]),
         "districts": districts,
         "city_flats": city_owned_flats(source["city_flats"]),
@@ -279,6 +273,10 @@ def check(new: dict, old: dict | None) -> None:
         raise Rejected(f"district residents ({total_residents}) and age pyramid ({sum(new['ages'])}) do not agree")
     if not new["housing_stock"] or new["housing_stock"][-1]["flats"] < 200_000:
         raise Rejected("housing stock series is incomplete")
+    for year in (2011, 2021):
+        city = next((s["flats"] for s in new["housing_stock"] if s["year"] == year), None)
+        if city != sum(d[f"flats_{year}"] for d in new["districts"]):
+            raise Rejected(f"flats of the boroughs do not add up to the city in {year}")
     for d in new["districts"]:
         if d["mean_age_2021"] is None:
             raise Rejected(f"missing 2021 mean age for {d['name']}")
@@ -304,7 +302,15 @@ def main() -> None:
             raw_path.write_text(json.dumps(source[name], ensure_ascii=False, indent=1), encoding="utf-8")
 
     today = date.fromisoformat(old["updated"]) if args.stored and old else date.today()
-    new = summarise(source, today)
+
+    def get(name: str, address: str) -> bytes:
+        raw_path = RAW / f"{name}.csv"
+        if not args.stored:
+            raw_path.write_bytes(statdata.download(address))
+        return raw_path.read_bytes()
+
+    flats = statdata.flats(get, (*map(district_code, source["districts"]), CITY))
+    new = summarise(source, flats, today)
     check(new, old)
     OUT.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(", ".join(f"{name}: {count}" for name, count in new["rows"].items()))

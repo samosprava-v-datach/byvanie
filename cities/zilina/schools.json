@@ -1,0 +1,335 @@
+{
+ "year": 2026,
+ "series": [
+  {
+   "year": 2018,
+   "capacity": 2670,
+   "children": 2613,
+   "applied": null,
+   "refused": 268
+  },
+  {
+   "year": 2019,
+   "capacity": 2736,
+   "children": 2646,
+   "applied": null,
+   "refused": 372
+  },
+  {
+   "year": 2020,
+   "capacity": 2679,
+   "children": 2615,
+   "applied": null,
+   "refused": 581
+  },
+  {
+   "year": 2021,
+   "capacity": 2667,
+   "children": 2674,
+   "applied": 2290,
+   "refused": 334
+  },
+  {
+   "year": 2022,
+   "capacity": 2938,
+   "children": 2741,
+   "applied": 2273,
+   "refused": 312
+  },
+  {
+   "year": 2023,
+   "capacity": 3041,
+   "children": 2778,
+   "applied": 2121,
+   "refused": 227
+  },
+  {
+   "year": 2024,
+   "capacity": 3055,
+   "children": 2783,
+   "applied": 1868,
+   "refused": 356
+  },
+  {
+   "year": 2025,
+   "capacity": 3114,
+   "children": 2779,
+   "applied": 1548,
+   "refused": 157
+  }
+ ],
+ "kindergartens": [
+  {
+   "address": "Jarná 2602/7",
+   "founder": "mestská",
+   "children": 186
+  },
+  {
+   "address": "Trnavská 2993/21",
+   "founder": "mestská",
+   "children": 172
+  },
+  {
+   "address": "Andreja Kmeťa 15",
+   "founder": "mestská",
+   "children": 171
+  },
+  {
+   "address": "Suvorovova 2797/20",
+   "founder": "mestská",
+   "children": 146
+  },
+  {
+   "address": "Petzvalova 8",
+   "founder": "mestská",
+   "children": 144
+  },
+  {
+   "address": "Gaštanová 53",
+   "founder": "cirkevná",
+   "children": 140
+  },
+  {
+   "address": "Bajzova 9",
+   "founder": "mestská",
+   "children": 118
+  },
+  {
+   "address": "Limbová 26",
+   "founder": "mestská",
+   "children": 113
+  },
+  {
+   "address": "Gaštanová 56",
+   "founder": "mestská",
+   "children": 107
+  },
+  {
+   "address": "Do Stošky 5",
+   "founder": "mestská",
+   "children": 106
+  },
+  {
+   "address": "Juraja Závodského 16",
+   "founder": "mestská",
+   "children": 100
+  },
+  {
+   "address": "Ulica sv. Gorazda 1",
+   "founder": "mestská",
+   "children": 92
+  },
+  {
+   "address": "Čajakova 4A",
+   "founder": "mestská",
+   "children": 92
+  },
+  {
+   "address": "Nám. Janka Borodáča 6",
+   "founder": "mestská",
+   "children": 85
+  },
+  {
+   "address": "Puškinova 3A",
+   "founder": "mestská",
+   "children": 82
+  },
+  {
+   "address": "Gemerská 1772",
+   "founder": "mestská",
+   "children": 77
+  },
+  {
+   "address": "Nám. Janka Borodáča 7",
+   "founder": "mestská",
+   "children": 76
+  },
+  {
+   "address": "Dolná Trnovská 38",
+   "founder": "mestská",
+   "children": 63
+  },
+  {
+   "address": "Na Závaží 2",
+   "founder": "cirkevná",
+   "children": 63
+  },
+  {
+   "address": "Oravská cesta 11",
+   "founder": "súkromná",
+   "children": 56
+  },
+  {
+   "address": "Stavbárska 4",
+   "founder": "mestská",
+   "children": 45
+  },
+  {
+   "address": "Na stanicu 27",
+   "founder": "mestská",
+   "children": 42
+  },
+  {
+   "address": "Lichardova 24",
+   "founder": "cirkevná",
+   "children": 41
+  },
+  {
+   "address": "Cesta k vodojemu 386/4",
+   "founder": "mestská",
+   "children": 40
+  },
+  {
+   "address": "Ku škôlke 196/11",
+   "founder": "mestská",
+   "children": 36
+  },
+  {
+   "address": "Brodňanská 110/17",
+   "founder": "mestská",
+   "children": 35
+  },
+  {
+   "address": "Hečkova 2537/9",
+   "founder": "súkromná",
+   "children": 35
+  },
+  {
+   "address": "Predmestská 27",
+   "founder": "mestská",
+   "children": 30
+  },
+  {
+   "address": "Študentská 15/3",
+   "founder": "mestská",
+   "children": 30
+  },
+  {
+   "address": "Kultúrna ulica 284/11",
+   "founder": "mestská",
+   "children": 28
+  },
+  {
+   "address": "Vysokoškolákov 20",
+   "founder": "súkromná",
+   "children": 23
+  },
+  {
+   "address": "V. Javorku 29/1",
+   "founder": "súkromná",
+   "children": 17
+  },
+  {
+   "address": "Dedinská 1/1",
+   "founder": "mestská",
+   "children": 14
+  },
+  {
+   "address": "Rybné námestie 1/1",
+   "founder": "mestská",
+   "children": 14
+  }
+ ],
+ "primary": [
+  {
+   "address": "Karpatská 8063/11",
+   "founder": "mestská",
+   "children": 841
+  },
+  {
+   "address": "Martinská 20",
+   "founder": "mestská",
+   "children": 729
+  },
+  {
+   "address": "V. Javorku 32",
+   "founder": "mestská",
+   "children": 625
+  },
+  {
+   "address": "Gaštanová 56",
+   "founder": "mestská",
+   "children": 602
+  },
+  {
+   "address": "Limbová 30",
+   "founder": "mestská",
+   "children": 558
+  },
+  {
+   "address": "Lichardova 24",
+   "founder": "mestská",
+   "children": 532
+  },
+  {
+   "address": "Školská 49",
+   "founder": "mestská",
+   "children": 514
+  },
+  {
+   "address": "Námestie mladosti 1",
+   "founder": "mestská",
+   "children": 501
+  },
+  {
+   "address": "Romualda Zaymusa 3",
+   "founder": "cirkevná",
+   "children": 497
+  },
+  {
+   "address": "Ulica sv. Gorazda 1",
+   "founder": "mestská",
+   "children": 437
+  },
+  {
+   "address": "Gaštanová 53",
+   "founder": "cirkevná",
+   "children": 426
+  },
+  {
+   "address": "Oravská cesta 11",
+   "founder": "súkromná",
+   "children": 338
+  },
+  {
+   "address": "Slov. dobrovoľníkov 122/7",
+   "founder": "mestská",
+   "children": 336
+  },
+  {
+   "address": "Jarná 20",
+   "founder": "mestská",
+   "children": 277
+  },
+  {
+   "address": "Do Stošky 8",
+   "founder": "mestská",
+   "children": 275
+  },
+  {
+   "address": "Sasinkova 45",
+   "founder": "súkromná",
+   "children": 228
+  },
+  {
+   "address": "Na Závaží 2",
+   "founder": "cirkevná",
+   "children": 199
+  },
+  {
+   "address": "Dolná Trnovská 36",
+   "founder": "mestská",
+   "children": 198
+  },
+  {
+   "address": "Brodňanská 110/17",
+   "founder": "mestská",
+   "children": 118
+  },
+  {
+   "address": "Jarná 13",
+   "founder": "súkromná",
+   "children": 97
+  }
+ ]
+}

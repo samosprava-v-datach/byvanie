@@ -8,7 +8,6 @@ import json
 import re
 import sys
 import urllib.request
-import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
@@ -17,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from common.checks import Rejected, check_rows, fold  # noqa: E402
 from common.city import SchoolArea  # noqa: E402
+from common.egov import STREET_COLUMNS, number, rows, streets  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parent
 RAW = FOLDER.parents[1] / "data" / "raw" / "trnava"
@@ -29,8 +29,7 @@ _BASE = "https://egov.trnava.sk/Default.aspx?NavigationState="
 SOURCES = {
     "population": (_BASE + "880:0::plac2009:_144107_5_1", {
         "Rok", "Počet občanov spolu", "Zomrelých", "Narodených", "Prisťahovaných", "Odsťahovaných"}),
-    "streets": (_BASE + "900:0::plac520:_144017_5_1", {
-        "Ulica", "Na trvalom pobyte", "V predproduktívnom veku", "V produktívnom veku", "V poproduktívnom veku"}),
+    "streets": (_BASE + "900:0::plac520:_144017_5_1", STREET_COLUMNS),
     "ages": (_BASE + "920:0::plac1140:_144053_5_1", {"Vek", "Počet občanov v danom veku"}),
     "buildings": (_BASE + "830:0::plac2126:_144118_5_1", {
         "Typ správ. konania", "Druh správ. konania", "Konanie", "Investor (meno, IČO)", "Názov stav. objektu", "Charakter stav. objektu", "Počet bytov",
@@ -40,7 +39,6 @@ SCHOOLS = SchoolArea(search="Trnava", codes={506745: "Trnava"}, counties=frozens
 # Flats of 2006 and 2007 include parts of projects in the village of Zavar that do not name it.
 FIRST_YEAR = 2008
 LARGE = 50  # flats in a project that is named on the page
-SMALL_STREET = 50  # streets with fewer residents are not listed, so that no household can be recognised
 # Changes of an existing house can repeat flats that are already there, so only these count.
 NEW = {"BD-novostavba": "bd", "BD-vytvoreni b.j": "bd", "RD-novostavba": "rd", "RD-vytvorenie sam.b.j": "rd"}
 FINISHED = {"Kolaudačné konanie", "Kolaudačné osvedčenie-zákon 25/2025"}
@@ -57,24 +55,6 @@ _COMPANY = re.compile(r"([^()]+?),?\s*\(IČO:\s*(\d{8})\)")
 _FORM = re.compile(r"(?:spol\. s ?r\.? ?o\.?|s\. ?r\. ?o\.?|a\. ?s\.)$")
 # The general rule would cut a name with a comma inside.
 _FULL_NAME = {"36226904": "ESM-YZAMER, energetické služby a monitoring s.r.o."}
-
-
-def rows(name: str, body: bytes) -> list[dict[str, str]]:
-    try:
-        root = ET.fromstring(body)
-    except ET.ParseError as error:
-        raise Rejected(f"{name}: not a complete XML file: {error}") from error
-    columns = [c.get("name", "").strip() for c in root.iter("column")]
-    if missing := SOURCES[name][1] - set(columns):
-        raise Rejected(f"{name}: missing columns: {', '.join(sorted(missing))}")
-    found = [{c: " ".join(row.get(f"col_{i}", "").split()) for i, c in enumerate(columns)} for row in root.iter("row")]
-    if not found:
-        raise Rejected(f"{name}: no rows")
-    return found
-
-
-def number(text: str) -> int:
-    return int(re.sub(r"\s", "", text) or 0)
 
 
 def decided(row: dict) -> date | None:
@@ -148,11 +128,6 @@ def permits(buildings: list[dict], review: dict) -> list[dict]:
     return sorted(found, key=lambda p: (p["year"], -(p["flats"] - p["finished"]), p["name"]))
 
 
-def street_key(name: str) -> str:
-    """The same street is written with and without the word "Ulica" in different sources."""
-    return re.sub(r"[^a-z0-9]", "", re.sub(r"\b(?:ulica|ul|namestie|nam)\b\.?", "", fold(name)))
-
-
 def sites(buildings: list[dict], places: dict, unfinished: list[dict]) -> list[dict]:
     """Finished and permitted flats of each place on the map. Stops when a large building has no place."""
     rows = {row["Konanie"]: row for row in buildings}
@@ -169,6 +144,21 @@ def sites(buildings: list[dict], places: dict, unfinished: list[dict]) -> list[d
         "name": s["name"], "finished": sum(number(rows[i]["Počet bytov"]) for i in s["finished"]),
         "left": sum(left.get(p, 0) for p in s["projects"]),
     } for s in places["sites"]]
+
+
+def with_counts(buildings: list[dict], review: dict) -> tuple[list[dict], list[dict]]:
+    """Fill in the flats of approvals that have no number, from their permits. Stops when the city has added a number."""
+    rows = {row["Konanie"]: row for row in buildings}
+    filled, notes = {}, []
+    for key, entry in review["counts"].items():
+        if missing := {key, *entry["permits"]} - set(rows):
+            raise Rejected(f"decisions in `counts` of permits.json are not in the export: {', '.join(sorted(missing))}")
+        if number(rows[key]["Počet bytov"]):
+            raise Rejected(f"the export now has the number of flats of {key}, remove it from `counts` in permits.json")
+        parts = [number(rows[i]["Počet bytov"]) for i in entry["permits"]]
+        filled[key] = str(sum(parts))
+        notes.append({"name": entry["name"], "year": decided(rows[key]).year, "flats": sum(parts), "permits": parts})
+    return [row | {"Počet bytov": filled[row["Konanie"]]} if row["Konanie"] in filled else row for row in buildings], notes
 
 
 def flats(buildings: list[dict], today: date) -> dict:
@@ -207,30 +197,18 @@ def population(source: list[dict]) -> list[dict]:
     return sorted(found, key=lambda r: r["year"])
 
 
-def streets(source: list[dict]) -> dict:
-    listed, small, none = [], Counter(), 0
-    for r in source:
-        residents = number(r["Na trvalom pobyte"])
-        if r["Ulica"].startswith("*"):  # people registered in the city without an address
-            none += residents
-        elif residents < SMALL_STREET:
-            small.update(streets=1, residents=residents)
-        else:
-            listed.append([r["Ulica"], residents, number(r["V predproduktívnom veku"]), number(r["V poproduktívnom veku"])])
-    return {"listed": sorted(listed, key=lambda r: (-r[1], r[0])), "small": dict(small), "without_address": none}
-
-
 def summarise(source: dict[str, list[dict]], today: date, review: dict, places: dict, suppliers: set[str]) -> dict:
     ages = Counter()
     for r in source["ages"]:
         ages[number(r["Vek"])] += number(r["Počet občanov v danom veku"])
-    built = builders(source["buildings"], today)
+    buildings, counted = with_counts(source["buildings"], review)
+    built = builders(buildings, today)
     for group in built["large"]:  # link one company to its page about city money
         group["supplier"] = group["icos"][0] if len(group["icos"]) == 1 and group["icos"][0] in suppliers else None
-    unfinished = permits(source["buildings"], review)
+    unfinished = permits(buildings, review)
     return {
-        "updated": today.isoformat(), "flats": flats(source["buildings"], today),
-        "builders": built, "permits": unfinished, "sites": sites(source["buildings"], places, unfinished), "population": population(source["population"]),
+        "updated": today.isoformat(), "flats": flats(buildings, today), "counted": counted,
+        "builders": built, "permits": unfinished, "sites": sites(buildings, places, unfinished), "population": population(source["population"]),
         "ages": [ages[a] for a in range(max(ages) + 1)], "streets": streets(source["streets"]),
         "rows": {name: len(found) for name, found in source.items()},
     }
@@ -269,7 +247,7 @@ def main() -> None:
     suppliers = {row[0] for row in json.loads(body)}
     review = json.loads(PERMITS.read_text("utf-8"))
     today = date.fromisoformat(old["updated"]) if args.stored and old else date.today()
-    new = summarise({name: rows(name, body) for name, body in bodies.items()}, today, review, json.loads(PLACES.read_text("utf-8")), suppliers)
+    new = summarise({name: rows(name, body, SOURCES[name][1]) for name, body in bodies.items()}, today, review, json.loads(PLACES.read_text("utf-8")), suppliers)
     check(new, old)
     stored.write_bytes(body)
     for name, body in bodies.items():

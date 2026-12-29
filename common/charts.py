@@ -1,19 +1,25 @@
 """Number formats, charts and tables."""
 
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from html import escape
 
 
-def num(value: int) -> str:
-    return f"{value:,}".replace(",", "\u00a0")
+def num(value: float) -> str:
+    return f"{int(rounded(value)):,}".replace(",", "\u00a0")
 
 
 def signed(value: int) -> str:
     return ("+" if value > 0 else "−" if value < 0 else "") + num(abs(value))
 
 
+def rounded(value: float, digits: int = 0) -> Decimal:
+    """Halves go up, as people expect. round() of Python takes 12.5 to 12."""
+    return Decimal(str(value)).quantize(Decimal(1).scaleb(-digits), ROUND_HALF_UP)
+
+
 def dec(value: float, digits: int = 1) -> str:
-    return f"{value:.{digits}f}".replace(".", ",")
+    return str(rounded(value, digits)).replace(".", ",")
 
 
 def day(value: date) -> str:
@@ -29,11 +35,11 @@ def short(name: str, size: int = 90) -> str:
 
 
 def share(part: int, whole: int) -> int:
-    return round(part / whole * 100) if whole else 0
+    return int(rounded(part * 100 / whole)) if whole else 0
 
 
 def pct_growth(before: int, after: int) -> int:
-    return round((after - before) / before * 100) if before else 0
+    return int(rounded((after - before) * 100 / before)) if before else 0
 
 
 def table(head: list[str], rows: list[list[str]], summary: str = "Čísla v tabuľke", open_by_default: bool = False) -> str:

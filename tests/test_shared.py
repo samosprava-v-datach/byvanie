@@ -58,6 +58,8 @@ class Schools(unittest.TestCase):
         row = {"okres": "101", "miesto": "Bratislava - Rača", "rok": "2026", "ulica": "A 1", "zriadz": "5", "ziaci": "20.0"}
         with self.assertRaises(space["Rejected"]):
             space["listed"]([row] * 49, SCHOOLS, 2026)
+        with self.assertRaises(space["Rejected"]):  # not silently a municipal school
+            space["listed"]([row | {"zriadz": "9"}] * 50, SCHOOLS, 2026)
         self.assertEqual(space["listed"]([row] * 50, SCHOOLS, 2026)[0], {"district": "Rača", "address": "A 1", "founder": "súkromná", "children": 20})
 
 

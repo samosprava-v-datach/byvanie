@@ -123,10 +123,10 @@
    },
    {
     "year": 2025,
-    "bd": 310,
+    "bd": 371,
     "rd": 45,
     "permits": 194,
-    "unknown": 3
+    "unknown": 2
    },
    {
     "year": 2026,
@@ -161,6 +161,11 @@
     "year": 2025,
     "name": "Obytný súbor Zátvor II., Ulica Veterná, Trnava - Bytový dom B09.2 - sekcia C",
     "flats": 70
+   },
+   {
+    "year": 2025,
+    "name": "Obytná zóna Trnava - Cukrovar II.etapa",
+    "flats": 61
    },
    {
     "year": 2024,
@@ -310,8 +315,19 @@
   ],
   "elsewhere": 5
  },
+ "counted": [
+  {
+   "name": "Cukrovar II",
+   "year": 2025,
+   "flats": 61,
+   "permits": [
+    67,
+    -6
+   ]
+  }
+ ],
  "builders": {
-  "total": 3058,
+  "total": 3119,
   "large": [
    {
     "name": "Arboria",
@@ -394,6 +410,14 @@
     ],
     "flats": 61,
     "supplier": "44053134"
+   },
+   {
+    "name": "Pri Kalvárii II, s.r.o.",
+    "icos": [
+     "53597877"
+    ],
+    "flats": 61,
+    "supplier": "53597877"
    },
    {
     "name": "Medipront, s.r.o.",
@@ -619,7 +643,7 @@
   },
   {
    "name": "Cukrová ulica a bývalý cukrovar",
-   "finished": 283,
+   "finished": 344,
    "left": 235
   },
   {
@@ -963,1117 +987,1303 @@
     "Ulica Vladimíra Clementisa",
     3348,
     399,
-    1196
+    1196,
+    3469
    ],
    [
     "Ulica gen.Goliána",
     2562,
     287,
-    728
+    728,
+    2622
    ],
    [
     "Na hlinách",
     2400,
     290,
-    556
+    556,
+    2491
    ],
    [
     "Ulica Hospodárska",
     2176,
     254,
-    729
+    729,
+    2383
    ],
    [
     "Ulica Veterná",
     2068,
     401,
-    454
+    454,
+    2125
    ],
    [
     "Ulica Čajkovského",
     1801,
     208,
-    535
+    535,
+    1854
    ],
    [
     "Ulica Botanická",
     1670,
     271,
-    456
+    456,
+    1729
    ],
    [
     "Ulica Jiráskova",
     1367,
     149,
-    437
+    437,
+    1408
    ],
    [
     "Ulica Teodora Tekela",
     1359,
     192,
-    411
+    411,
+    1406
    ],
    [
     "Ulica Spartakovská",
     1253,
     157,
-    410
+    410,
+    1322
    ],
    [
     "Ulica Juraja Slottu",
     1248,
     189,
-    384
+    384,
+    1299
    ],
    [
     "Špačinská cesta",
     1244,
     180,
-    328
+    328,
+    1316
    ],
    [
     "Ulica Hlboká",
     1153,
     139,
-    424
+    424,
+    1187
    ],
    [
     "Ulica Tehelná",
     1097,
     116,
-    399
+    399,
+    1170
    ],
    [
     "Ulica Andreja Kubinu",
     1014,
     99,
-    324
+    324,
+    1068
    ],
    [
     "Ulica Gejzu Dusíka",
     984,
     121,
-    263
+    263,
+    1013
    ],
    [
     "Ulica Koniarekova",
     971,
     157,
-    206
+    206,
+    989
    ],
    [
     "Ulica Ludvika van Beethovena",
     792,
     119,
-    226
+    226,
+    812
    ],
    [
     "Okružná ulica",
     761,
     103,
-    227
+    227,
+    789
    ],
    [
     "Ulica J.G.Tajovského",
     755,
     97,
-    193
+    193,
+    769
    ],
    [
     "Saleziánska ulica",
     745,
     105,
-    237
+    237,
+    763
    ],
    [
     "Zelenečská ulica",
     732,
     95,
-    238
+    238,
+    757
    ],
    [
     "Ulica Vajanského",
     684,
     115,
-    198
+    198,
+    715
    ],
    [
     "Ulica Nerudova",
     623,
     73,
-    153
+    153,
+    642
    ],
    [
     "Ulica Mozartova",
     618,
     84,
-    152
+    152,
+    636
    ],
    [
     "Ulica Bedřicha Smetanu",
     616,
     77,
-    167
+    167,
+    641
    ],
    [
     "Novomestská ulica",
     602,
     150,
-    66
+    66,
+    629
    ],
    [
     "Ulica Seredská",
     594,
     90,
-    166
+    166,
+    611
    ],
    [
     "Ulica Jána Bottu",
     545,
     94,
-    121
+    121,
+    577
    ],
    [
     "Ulica Jána Hajdóczyho",
     529,
     72,
-    131
+    131,
+    551
    ],
    [
     "Poštová ulica",
     516,
     88,
-    170
+    170,
+    529
    ],
    [
     "Coburgova ulica",
     492,
     86,
-    111
+    111,
+    516
    ],
    [
     "Ulica Ľudmily Podjavorinskej",
     480,
     73,
-    149
+    149,
+    543
    ],
    [
     "Ulica Šafárikova",
     446,
     66,
-    137
+    137,
+    472
    ],
    [
     "Ulica Mikovíniho",
     384,
     69,
-    32
+    32,
+    394
    ],
    [
     "Ulica Študentská",
     380,
     51,
-    115
+    115,
+    401
    ],
    [
     "Ulica Tamaškovičova",
     313,
     37,
-    102
+    102,
+    319
    ],
    [
     "Starohájska ulica",
     298,
     40,
-    106
+    106,
+    309
    ],
    [
     "Ulica Františkánska",
     297,
     51,
-    54
+    54,
+    317
    ],
    [
     "Včelárska ulica",
     295,
     52,
-    16
+    16,
+    308
    ],
    [
     "Olympijská ulica",
     286,
     34,
-    93
+    93,
+    292
    ],
    [
     "Dedinská ulica",
     281,
     33,
-    100
+    100,
+    287
    ],
    [
     "Ulica Johna Dopyeru",
     265,
     62,
-    17
+    17,
+    267
    ],
    [
     "Jazdecká ulica",
     264,
     40,
-    25
+    25,
+    270
    ],
    [
     "Ulica Topoľová",
     236,
     33,
-    47
+    47,
+    239
    ],
    [
     "Ulica Hlavná",
     227,
     27,
-    77
+    77,
+    243
    ],
    [
     "Ulica Sladovnícka",
     227,
     39,
-    57
+    57,
+    240
    ],
    [
     "Ulica Bučianska",
     221,
     33,
-    82
+    82,
+    237
    ],
    [
     "Ulica Javorová",
     216,
     32,
-    56
+    56,
+    220
    ],
    [
     "Ulica Terézie Vansovej",
     216,
     32,
-    74
+    74,
+    219
    ],
    [
     "Ulica Bosniacka",
     214,
     23,
-    76
+    76,
+    220
    ],
    [
     "Rovná ulica",
     208,
     31,
-    72
+    72,
+    215
    ],
    [
     "Ulica Gábora Steinera",
     207,
     33,
-    64
+    64,
+    208
    ],
    [
     "Ulica Andreja Hlinku",
     203,
     33,
-    71
+    71,
+    216
    ],
    [
     "Ulica Pažitná",
     198,
     35,
-    48
+    48,
+    202
    ],
    [
     "Ulica Slovanská",
     196,
     26,
-    54
+    54,
+    205
    ],
    [
     "Ulica Slnečná",
     195,
     30,
-    56
+    56,
+    199
    ],
    [
     "Ulica Andreja Žarnova",
     187,
     36,
-    45
+    45,
+    212
    ],
    [
     "Dúhová ulica",
     185,
     42,
-    9
+    9,
+    187
    ],
    [
     "Ulica Adama Štrekára",
     185,
     27,
-    20
+    20,
+    186
    ],
    [
     "Ulica A.Sládkoviča",
     183,
     26,
-    55
+    55,
+    197
    ],
    [
     "Ulica Štefana Moyzesa",
     179,
     29,
-    48
+    48,
+    189
    ],
    [
     "Ulica Jána Sambucusa",
     178,
     24,
-    44
+    44,
+    187
    ],
    [
     "Ulica Kozácka",
     176,
     28,
-    62
+    62,
+    179
    ],
    [
     "Ulica Odbojárska",
     172,
     25,
-    41
+    41,
+    175
    ],
    [
     "Bežecká ulica",
     170,
     50,
-    4
+    4,
+    177
    ],
    [
     "Ulica Lomonosovova",
     170,
     16,
-    51
+    51,
+    175
    ],
    [
     "Ulica Halenárska",
     169,
     32,
-    24
+    24,
+    179
    ],
    [
     "Ulica Hviezdna",
     169,
     36,
-    15
+    15,
+    170
    ],
    [
     "Rajčurská ulica",
     165,
     19,
-    44
+    44,
+    166
    ],
    [
     "Ulica Richarda Vandru",
     160,
     49,
-    3
+    3,
+    160
    ],
    [
     "Ulica Leoša Janáčka",
     159,
     16,
-    68
+    68,
+    161
    ],
    [
     "Lúčna ulica",
     158,
     21,
-    39
+    39,
+    162
    ],
    [
     "Schumerova ulica",
     156,
     50,
-    7
+    7,
+    156
    ],
    [
     "Ulica Palárikova",
     156,
     26,
-    45
+    45,
+    162
    ],
    [
     "Ulica Hadriána Radvániho",
     154,
     41,
-    10
+    10,
+    156
    ],
    [
     "Ulica Ustianska",
     154,
     19,
-    43
+    43,
+    160
    ],
    [
     "Ulica Evy Kostolányiovej",
     153,
     55,
-    8
+    8,
+    155
    ],
    [
     "Ulica Titusa Zemana",
     152,
     46,
-    6
+    6,
+    156
    ],
    [
     "Ulica Maxima Gorkého",
     150,
     23,
-    50
+    50,
+    157
    ],
    [
     "Ulica Kornela Mahra",
     148,
     33,
-    22
+    22,
+    161
    ],
    [
     "Ulica Kollárova",
     145,
     31,
-    31
+    31,
+    152
    ],
    [
     "Ulica Mýtna",
     143,
     22,
-    41
+    41,
+    146
    ],
    [
     "Farárske",
     137,
     44,
-    15
+    15,
+    140
    ],
    [
     "Ulica Bradlanská",
     133,
     27,
-    42
+    42,
+    146
    ],
    [
     "Ulica sv.Cyrila a Metoda",
     133,
     26,
-    30
+    30,
+    144
    ],
    [
     "Záhradná ulica",
     130,
     49,
-    3
+    3,
+    131
    ],
    [
     "Kopánková ulica",
     127,
     11,
-    40
+    40,
+    128
    ],
    [
     "Ulica Mikuláša Koperníka",
     127,
     20,
-    49
+    49,
+    132
    ],
    [
     "Višňová ulica",
     126,
     34,
-    3
+    3,
+    130
    ],
    [
     "Ulica Ľudová",
     125,
     17,
-    42
+    42,
+    128
    ],
    [
     "Ulica Bernolákova",
     124,
     20,
-    32
+    32,
+    125
    ],
    [
     "Ulica Osvaldova",
     124,
     17,
-    37
+    37,
+    126
    ],
    [
     "Ulica Štefana C.Parráka",
     124,
     21,
-    46
+    46,
+    133
    ],
    [
     "Ulica Nevädzová",
     123,
     16,
-    30
+    30,
+    127
    ],
    [
     "Ulica Vančurova",
     123,
     18,
-    44
+    44,
+    127
    ],
    [
     "Bratislavská ulica",
     119,
     17,
-    52
+    52,
+    122
    ],
    [
     "Ulica Letecká",
     119,
     19,
-    23
+    23,
+    126
    ],
    [
     "Ulica Orgovánová",
     118,
     27,
-    23
+    23,
+    119
    ],
    [
     "Ulica Kapitulská",
     115,
     20,
-    18
+    18,
+    128
    ],
    [
     "Ulica Martina Benku",
     113,
     11,
-    37
+    37,
+    115
    ],
    [
     "Ulica Jeruzalemská",
     112,
     18,
-    30
+    30,
+    123
    ],
    [
     "Ulica Williama Schiffera",
     112,
     20,
-    9
+    9,
+    118
    ],
    [
     "Ulica Hraničná",
     110,
     19,
-    38
+    38,
+    112
    ],
    [
     "Ulica Átriová",
     110,
     14,
-    26
+    26,
+    113
    ],
    [
     "Šípová ulica",
     110,
     13,
-    37
+    37,
+    114
    ],
    [
     "Tichá ulica",
     108,
     12,
-    42
+    42,
+    108
    ],
    [
     "Ulica 9.mája",
     108,
     6,
-    35
+    35,
+    111
    ],
    [
     "Ulica Robotnícka",
     108,
     12,
-    30
+    30,
+    112
    ],
    [
     "Ulica Hornopotočná",
     103,
     18,
-    11
+    11,
+    113
    ],
    [
     "Čerešňová ulica",
     103,
     11,
-    17
+    17,
+    104
    ],
    [
     "Ulica Jarná",
     101,
     19,
-    17
+    17,
+    102
    ],
    [
     "Ulica Krajná",
     99,
     14,
-    23
+    23,
+    100
    ],
    [
     "Východná ulica",
     98,
     24,
-    17
+    17,
+    103
    ],
    [
     "Ulica Jána Hlubíka",
     97,
     14,
-    33
+    33,
+    101
    ],
    [
     "Ulica Sibírska",
     96,
     15,
-    36
+    36,
+    124
    ],
    [
     "Cukrovarská ulica",
     95,
     26,
-    4
+    4,
+    102
    ],
    [
     "Stromová ulica",
     95,
     16,
-    35
+    35,
+    100
    ],
    [
     "Ulica Vlárska",
     95,
     12,
-    36
+    36,
+    99
    ],
    [
     "Priečna ulica",
     94,
     34,
-    1
+    1,
+    96
    ],
    [
     "Ulica Lichardova",
     94,
     12,
-    21
+    21,
+    94
    ],
    [
     "Pekná ulica",
     92,
     21,
-    9
+    9,
+    95
    ],
    [
     "Legionárska ulica",
     89,
     16,
-    24
+    24,
+    93
    ],
    [
     "Slovenská ulica",
     88,
     17,
-    23
+    23,
+    90
    ],
    [
     "Ulica Ivana Krasku",
     88,
     10,
-    13
+    13,
+    89
    ],
    [
     "Bulharská ulica",
     87,
     12,
-    31
+    31,
+    90
    ],
    [
     "Tulipánová ulica",
     87,
     8,
-    30
+    30,
+    90
    ],
    [
     "Ulica Františka Veselovského",
     87,
     11,
-    33
+    33,
+    88
    ],
    [
     "Ulica Jánošíkova",
     87,
     11,
-    29
+    29,
+    90
    ],
    [
     "Ulica Kukučínova",
     87,
     13,
-    21
+    21,
+    88
    ],
    [
     "Koceľova ulica",
     85,
     6,
-    30
+    30,
+    87
    ],
    [
     "Ulica Oskára Čepana",
     85,
     22,
-    6
+    6,
+    88
    ],
    [
     "Ulica Štúrova",
     85,
     12,
-    38
+    38,
+    87
    ],
    [
     "Ulica Andreja Kmeťa",
     83,
     13,
-    19
+    19,
+    84
    ],
    [
     "Ulica Hurbanova",
     83,
     17,
-    18
+    18,
+    87
    ],
    [
     "Ulica Oblúková",
     83,
     12,
-    28
+    28,
+    86
    ],
    [
     "Ulica Pavla Hlbinu",
     83,
     18,
-    15
+    15,
+    84
    ],
    [
     "Ulica Gavlovičova",
     81,
     8,
-    27
+    27,
+    83
    ],
    [
     "Ulica Markovičova",
     81,
     6,
-    29
+    29,
+    84
    ],
    [
     "Ulica Západná",
     81,
     12,
-    24
+    24,
+    81
    ],
    [
     "Ulica Ferka Urbánka",
     80,
     12,
-    25
+    25,
+    85
    ],
    [
     "Dolné bašty",
     78,
     9,
-    29
+    29,
+    82
    ],
    [
     "Ulica Juraja Fándlyho",
     77,
     13,
-    33
+    33,
+    80
    ],
    [
     "Ulica Pavla Mudroňa",
     76,
     11,
-    7
+    7,
+    76
    ],
    [
     "Ulica Staničná",
     76,
     13,
-    19
+    19,
+    77
    ],
    [
     "Ulica Dolnopotočná",
     75,
     8,
-    24
+    24,
+    84
    ],
    [
     "Ulica Paulínska",
     75,
     13,
-    21
+    21,
+    96
    ],
    [
     "Ulica Rekreačná",
     74,
     17,
-    8
+    8,
+    76
    ],
    [
     "Malženická cesta",
     73,
     25,
-    6
+    6,
+    73
    ],
    [
     "Medziháj",
     73,
     15,
-    12
+    12,
+    73
    ],
    [
     "Spojná ulica",
     73,
     10,
-    16
+    16,
+    78
    ],
    [
     "Ulica Rudolfa Dilonga",
     73,
     16,
-    25
+    25,
+    79
    ],
    [
     "Ulica Hodžova",
     72,
     11,
-    21
+    21,
+    76
    ],
    [
     "Ulica Kuzmányho",
     72,
     12,
-    16
+    16,
+    73
    ],
    [
     "Ulica Lovecká",
     72,
     4,
-    20
+    20,
+    74
    ],
    [
     "Ulica Pekárska",
     72,
     5,
-    19
+    19,
+    81
    ],
    [
     "Strmá ulica",
     71,
     10,
-    18
+    18,
+    72
    ],
    [
     "Ulica Petra Pázmaňa",
     70,
     10,
-    33
+    33,
+    77
    ],
    [
     "Ulica Stredná",
     69,
     7,
-    34
+    34,
+    70
    ],
    [
     "Ulica Bočná",
     67,
     10,
-    15
+    15,
+    70
    ],
    [
     "Ulica Športová",
     66,
     10,
-    29
+    29,
+    73
    ],
    [
     "Ulica Kalinčiakova",
     65,
     10,
-    22
+    22,
+    70
    ],
    [
     "Ulica Modranská",
     64,
     20,
-    11
+    11,
+    72
    ],
    [
     "Ulica Ružová",
     64,
     1,
-    18
+    18,
+    64
    ],
    [
     "Orechová ulica",
     63,
     14,
-    3
+    3,
+    63
    ],
    [
     "Ulica Mierová",
     62,
     9,
-    24
+    24,
+    72
    ],
    [
     "Kočišské",
     60,
     8,
-    13
+    13,
+    61
    ],
    [
     "Traťová ulica",
     60,
     11,
-    12
+    12,
+    60
    ],
    [
     "Ulica Komenského",
     60,
     8,
-    25
+    25,
+    67
    ],
    [
     "Ulica parašutistov",
     60,
     5,
-    21
+    21,
+    61
    ],
    [
     "Zimná ulica",
     60,
     12,
-    3
+    3,
+    62
    ],
    [
     "Ulica Suchá",
     58,
     9,
-    21
+    21,
+    59
    ],
    [
     "Ulica Poľná",
     56,
     7,
-    16
+    16,
+    57
    ],
    [
     "Ulica Zavarská",
     56,
     9,
-    14
+    14,
+    56
    ],
    [
     "Ulica Krížová",
     54,
     8,
-    11
+    11,
+    56
    ],
    [
     "Ulica Kvetná",
     54,
     12,
-    9
+    9,
+    55
    ],
    [
     "Ulica Petzvalova",
     53,
     8,
-    8
+    8,
+    53
    ],
    [
     "Dobšinského ulica",
     52,
     21,
-    3
+    3,
+    53
    ],
    [
     "Ulica Konštantína Čulena",
     51,
     10,
-    14
+    14,
+    56
    ],
    [
     "Ulica E.M.Šoltésovej",
     50,
     12,
-    10
+    10,
+    53
    ],
    [
     "Ulica Hviezdoslavova",
     50,
     7,
-    15
+    15,
+    55
    ],
    [
     "Ulica Jasná",
     50,
     8,
-    11
+    11,
+    51
    ],
    [
     "Ulica Malá",
     50,
     5,
-    10
+    10,
+    50
    ],
    [
     "Ulica Nobelova",
     50,
     5,
-    16
+    16,
+    51
    ],
    [
     "Ulica Vodná",
     50,
     7,
-    11
+    11,
+    51
    ],
    [
     "Ulica Školská",
     50,
     5,
-    11
+    11,
+    52
    ]
   ],
   "small": {

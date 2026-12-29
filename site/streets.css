@@ -1,0 +1,23 @@
+/* The map of streets for the cities in common/town.py. The stronger the colour, the larger the share: darker on a light page, lighter on a dark one. */
+:root {
+  --c0: color-mix(in srgb, var(--brand) 32%, var(--bg)); --c1: color-mix(in srgb, var(--brand) 54%, var(--bg)); --c2: color-mix(in srgb, var(--brand) 78%, var(--bg)); --c3: var(--brand); --c4: color-mix(in srgb, var(--brand) 45%, var(--ink));
+  --ground: light-dark(#fafbfc, #171d24); --homes: light-dark(#f0f1f3, #1d242c); --work: light-dark(#f1eef0, #22242c); --green: light-dark(#e1eedd, #1b2b22); --water: light-dark(#cfe3f1, #1b3142);
+  --road: light-dark(#d9dce1, #323b45); --road-main: light-dark(#cbd0d7, #414b56); --rail: light-dark(#a7adb6, #5d6771);
+}
+.map { position: relative; --mark: 1; border: 1px solid var(--line); overflow: hidden; background: var(--ground); } .map svg { display: block; width: 100%; user-select: none; --zoom: 1; }
+.map path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .map .homes { fill: var(--homes); } .map .work { fill: var(--work); } .map .green { fill: var(--green); } .map .water { fill: var(--water); }
+.other { stroke: var(--road); stroke-width: 1.5px; } .main { stroke: var(--road-main); stroke-width: 4px; } .rail { stroke: var(--rail); stroke-width: 1.5px; stroke-dasharray: 6 4; }
+.street { stroke-width: 4.5px; cursor: pointer; stroke: var(--road-main); } .map text { font-size: calc(17px / var(--zoom)); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--ground); stroke-width: calc(4px / var(--zoom)); pointer-events: none; }
+[data-mode=kids] [data-k="0"], [data-mode=seniors] [data-s="0"] { stroke: var(--c0); } [data-mode=kids] [data-k="1"], [data-mode=seniors] [data-s="1"] { stroke: var(--c1); } [data-mode=kids] [data-k="2"], [data-mode=seniors] [data-s="2"] { stroke: var(--c2); }
+[data-mode=kids] [data-k="3"], [data-mode=seniors] [data-s="3"] { stroke: var(--c3); } [data-mode=kids] [data-k="4"], [data-mode=seniors] [data-s="4"] { stroke: var(--c4); }
+.map .street.chosen { stroke: var(--ink); stroke-width: 9px; } [data-mode=schools] .street { stroke-width: 2px; pointer-events: none; }
+.map:not([data-mode=schools]) .schools { display: none; }
+/* Marks keep their size on the screen while the map under them grows. */
+.kindergartens circle { fill: var(--second); } .primary circle { fill: var(--brand); } .school circle { stroke: var(--bg); stroke-width: 1.5px; } .school.chosen circle { stroke: var(--ink); stroke-width: 4px; }
+.streets td:first-child { overflow-wrap: anywhere; }
+.school { cursor: pointer; transform: translate(var(--x), var(--y)) scale(calc(var(--mark) / var(--zoom))); }
+.legend .round { border-radius: 50%; }
+@media (max-width: 760px) {
+  .map { --mark: 2; } .map text { font-size: calc(34px / var(--zoom)); stroke-width: calc(8px / var(--zoom)); } .street { stroke-width: 3px; }
+  .zoom { position: static; display: flex; justify-content: flex-end; padding: 8px; border-top: 1px solid var(--line); } /* over a small map they would cover a part of the city */
+}

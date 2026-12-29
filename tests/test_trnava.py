@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from cities.trnava import collect as update  # noqa: E402
 from cities.trnava import page  # noqa: E402
+from common.egov import street_key  # noqa: E402
 
 TODAY = date(2026, 12, 24)
 
@@ -89,6 +90,21 @@ class Permits(unittest.TestCase):
             update.permits([self.PERMIT, self.PART], self.review())
 
 
+class Counts(unittest.TestCase):
+    ROWS = [{"Konanie": k, "Počet bytov": n, "Dátum rozhod.": "28.03.2025"} for k, n in (("approval", ""), ("permit", "67"), ("change", "-6"), ("other", ""))]
+    REVIEW = {"counts": {"approval": {"name": "Dom", "permits": ["permit", "change"]}}}
+
+    def test_missing_number_is_taken_from_the_permits(self):
+        found, notes = update.with_counts(self.ROWS, self.REVIEW)
+        self.assertEqual([r["Počet bytov"] for r in found], ["61", "67", "-6", ""])
+        self.assertEqual(notes, [{"name": "Dom", "year": 2025, "flats": 61, "permits": [67, -6]}])
+
+    def test_a_number_from_the_city_or_a_lost_permit_stops_the_update(self):
+        for rows in ([self.ROWS[0] | {"Počet bytov": "61"}, *self.ROWS[1:]], self.ROWS[:2]):
+            with self.assertRaises(update.Rejected):
+                update.with_counts(rows, self.REVIEW)
+
+
 class Sites(unittest.TestCase):
     ROWS = [building("60", key="A"), building("40", key="B")]
     LEFT = [{"name": "Dom", "flats": 100, "finished": 30}]
@@ -107,22 +123,22 @@ class Sites(unittest.TestCase):
 
     def test_street_names_of_both_sources_match(self):
         for city, osm in (("Ulica Vladimíra Clementisa", "Vladimíra Clementisa"), ("Dobšinského ulica", "Dobšinského"), ("Ulica gen.Goliána", "Gen. Goliána")):
-            self.assertEqual(update.street_key(city), update.street_key(osm))
-        self.assertNotEqual(update.street_key("Zelenečská ulica"), update.street_key("Zelená ulica"))
+            self.assertEqual(street_key(city), street_key(osm))
+        self.assertNotEqual(street_key("Zelenečská ulica"), street_key("Zelená ulica"))
 
 
 class Streets(unittest.TestCase):
     def test_small_streets_are_not_listed(self):
-        row = lambda name, n: {"Ulica": name, "Na trvalom pobyte": n, "V predproduktívnom veku": "1", "V poproduktívnom veku": "2"}
+        row = lambda name, n: {"Ulica": name, "Na trvalom pobyte": n, "V predproduktívnom veku": "1", "V produktívnom veku": "1 050", "V poproduktívnom veku": "2"}
         found = update.streets([row("Malá", "49"), row("Veľká", "1 050"), row("* mesto Trnava", "3 004")])
-        self.assertEqual(found, {"listed": [["Veľká", 1050, 1, 2]], "small": {"streets": 1, "residents": 49}, "without_address": 3004})
+        self.assertEqual(found, {"listed": [["Veľká", 1050, 1, 2, 1053]], "small": {"streets": 1, "residents": 49}, "without_address": 3004})
 
 
 class BrokenExports(unittest.TestCase):
     def test_error_page_and_missing_column_are_rejected(self):
         for body in (b"<html><p>chyba", b"<ds><column name='Vek' /><row col_0='1' /></ds>"):
             with self.assertRaises(update.Rejected):
-                update.rows("ages", body)
+                update.rows("ages", body, update.SOURCES["ages"][1])
 
     def test_totals_that_do_not_fit_are_rejected(self):
         person = {"year": 2026, "residents": 10, "born": 0, "died": 0, "arrived": 0, "left": 0}
@@ -137,10 +153,10 @@ class Page(unittest.TestCase):
     def test_headline_uses_ten_finished_years_and_escapes_names(self):
         people = [{"year": y, "residents": 1000 - y + 2015, "born": 1, "died": 2, "arrived": 3, "left": 3} for y in range(2015, 2027)]
         flats = update.flats([building("100", name="Dom <b>"), building("50", day="01.02.2026"), building("70", day="01.02.2015")], TODAY)
-        data = {"updated": "2026-12-24", "flats": flats, "population": people,
+        data = {"updated": "2026-12-24", "flats": flats, "counted": [{"name": "Dom", "year": 2025, "flats": 61, "permits": [67, -6]}], "population": people,
                 "builders": {"total": 100, "large": [{"name": n, "flats": 30, "supplier": s} for n, s in (("A & B", "45715653"), ("C", None), ("D", None))]},
                 "permits": update.permits([Permits.PERMIT, Permits.PART, Permits.LONGER], Permits().review()), "ages": [1] * 90,
-                "streets": {"listed": [["Hlavná", 100, 10, 25]], "small": {"streets": 2}, "without_address": 5}}
+                "streets": {"listed": [["Hlavná", 100, 10, 25, 100]], "small": {"streets": 2}, "without_address": 5}}
         rentals = {"date": "2026-12-01", "source": "https://example.sk", "total": 30, "total_free": 1,
                    "groups": [{"name": "Prvé", "rows": [["Ulica 1", 10, 1]]}, {"name": "Druhé", "rows": [["Ulica 2", 20, None]]}]}
         data["sites"] = [{"name": "Miesto <i>", "finished": 100, "left": 70}]
@@ -152,6 +168,8 @@ class Page(unittest.TestCase):
         self.assertIn('data-text="Hlavná: 100 obyvateľov, deti 10 %, seniori 25 %" data-k="0" data-s="2"', text)
         self.assertIn("Miesto &lt;i&gt;: od roku 2016 dokončených 100 bytov, povolených a nedokončených 70", text)
         self.assertIn("zamietli 40 žiadostí", text)
+        self.assertIn("Započítali sme 61 bytov podľa stavebného povolenia (67) a jeho neskoršej zmeny (−6).", text)
+        self.assertIn("v rokoch 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 a 2026 (po 1)", text)
         self.assertIn("Hlavná 2, cirkevná základná škola: 90 žiakov", text)
         self.assertIn('dodavatel/45715653/">A &amp; B</a>', text)
         self.assertIn("dokončených 40 z 100", text)

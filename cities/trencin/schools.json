@@ -1,0 +1,265 @@
+{
+ "year": 2026,
+ "series": [
+  {
+   "year": 2018,
+   "capacity": 1815,
+   "children": 1713,
+   "applied": null,
+   "refused": 70
+  },
+  {
+   "year": 2019,
+   "capacity": 2258,
+   "children": 1747,
+   "applied": null,
+   "refused": 76
+  },
+  {
+   "year": 2020,
+   "capacity": 1914,
+   "children": 1736,
+   "applied": null,
+   "refused": 72
+  },
+  {
+   "year": 2021,
+   "capacity": 1911,
+   "children": 1755,
+   "applied": 908,
+   "refused": 139
+  },
+  {
+   "year": 2022,
+   "capacity": 1941,
+   "children": 1851,
+   "applied": 1001,
+   "refused": 164
+  },
+  {
+   "year": 2023,
+   "capacity": 2010,
+   "children": 1880,
+   "applied": 1060,
+   "refused": 133
+  },
+  {
+   "year": 2024,
+   "capacity": 2035,
+   "children": 1942,
+   "applied": 955,
+   "refused": 169
+  },
+  {
+   "year": 2025,
+   "capacity": 2157,
+   "children": 1932,
+   "applied": 997,
+   "refused": 105
+  }
+ ],
+ "kindergartens": [
+  {
+   "address": "Šafárikova 11",
+   "founder": "mestská",
+   "children": 189
+  },
+  {
+   "address": "Na dolinách 27",
+   "founder": "mestská",
+   "children": 155
+  },
+  {
+   "address": "L. Novomeského 11",
+   "founder": "mestská",
+   "children": 142
+  },
+  {
+   "address": "Legionárska 37",
+   "founder": "mestská",
+   "children": 132
+  },
+  {
+   "address": "Opatovská cesta 39",
+   "founder": "mestská",
+   "children": 119
+  },
+  {
+   "address": "Kubranská 20",
+   "founder": "mestská",
+   "children": 118
+  },
+  {
+   "address": "Šmidkeho 12",
+   "founder": "mestská",
+   "children": 116
+  },
+  {
+   "address": "Medňanského 34",
+   "founder": "mestská",
+   "children": 105
+  },
+  {
+   "address": "M. Turkovej 5",
+   "founder": "mestská",
+   "children": 84
+  },
+  {
+   "address": "Na Zongorke 7604/4",
+   "founder": "súkromná",
+   "children": 74
+  },
+  {
+   "address": "Považská 1",
+   "founder": "mestská",
+   "children": 72
+  },
+  {
+   "address": "M. Turkovej 22",
+   "founder": "súkromná",
+   "children": 65
+  },
+  {
+   "address": "Braneckého 4",
+   "founder": "cirkevná",
+   "children": 62
+  },
+  {
+   "address": "Soblahovská 6",
+   "founder": "mestská",
+   "children": 61
+  },
+  {
+   "address": "Švermova 24",
+   "founder": "mestská",
+   "children": 57
+  },
+  {
+   "address": "Stromová 3",
+   "founder": "mestská",
+   "children": 50
+  },
+  {
+   "address": "Olbrachtová 28",
+   "founder": "cirkevná",
+   "children": 46
+  },
+  {
+   "address": "28. októbra 7",
+   "founder": "mestská",
+   "children": 42
+  },
+  {
+   "address": "Pri parku 10/16",
+   "founder": "mestská",
+   "children": 35
+  },
+  {
+   "address": "Niva 9",
+   "founder": "mestská",
+   "children": 30
+  },
+  {
+   "address": "Orechovská 7/14",
+   "founder": "súkromná",
+   "children": 26
+  },
+  {
+   "address": "Pod Sokolice 6673/1B",
+   "founder": "súkromná",
+   "children": 25
+  },
+  {
+   "address": "Záhumenská 7/A",
+   "founder": "súkromná",
+   "children": 23
+  },
+  {
+   "address": "Janka Kráľa 14",
+   "founder": "súkromná",
+   "children": 22
+  },
+  {
+   "address": "Legionárska 79",
+   "founder": "súkromná",
+   "children": 21
+  },
+  {
+   "address": "Halalovka 61B",
+   "founder": "súkromná",
+   "children": 17
+  },
+  {
+   "address": "Pri Parku 16/51",
+   "founder": "súkromná",
+   "children": 16
+  },
+  {
+   "address": "Kubrická 94",
+   "founder": "súkromná",
+   "children": 15
+  },
+  {
+   "address": "Staničná 1985/9B",
+   "founder": "súkromná",
+   "children": 15
+  }
+ ],
+ "primary": [
+  {
+   "address": "Hodžova 37",
+   "founder": "mestská",
+   "children": 854
+  },
+  {
+   "address": "Novomeského 11",
+   "founder": "mestská",
+   "children": 829
+  },
+  {
+   "address": "Veľkomoravská 12",
+   "founder": "mestská",
+   "children": 776
+  },
+  {
+   "address": "Dlhé Hony 1",
+   "founder": "mestská",
+   "children": 620
+  },
+  {
+   "address": "Kubranská 80",
+   "founder": "mestská",
+   "children": 534
+  },
+  {
+   "address": "Bezručova 66",
+   "founder": "mestská",
+   "children": 516
+  },
+  {
+   "address": "Na dolinách 27",
+   "founder": "mestská",
+   "children": 482
+  },
+  {
+   "address": "Východná 9",
+   "founder": "mestská",
+   "children": 251
+  },
+  {
+   "address": "Braneckého 4",
+   "founder": "cirkevná",
+   "children": 210
+  },
+  {
+   "address": "1.mája 169/9",
+   "founder": "súkromná",
+   "children": 141
+  },
+  {
+   "address": "L. Novomeského 11",
+   "founder": "súkromná",
+   "children": 5
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+@import "../streets.css";
+/* The shares belong to whole parts of the city, so the classes are paler here than on lines and names stay readable on them. */
+:root {
+  --c0: color-mix(in srgb, var(--brand) 14%, var(--bg)); --c1: color-mix(in srgb, var(--brand) 28%, var(--bg)); --c2: color-mix(in srgb, var(--brand) 43%, var(--bg)); --c3: color-mix(in srgb, var(--brand) 60%, var(--bg)); --c4: color-mix(in srgb, var(--brand) 80%, var(--bg));
+}
+.map .area { stroke: var(--bg); stroke-width: 2px; fill-rule: evenodd; cursor: pointer; }
+[data-mode=kids] .area[data-k="0"], [data-mode=seniors] .area[data-s="0"] { fill: var(--c0); } [data-mode=kids] .area[data-k="1"], [data-mode=seniors] .area[data-s="1"] { fill: var(--c1); } [data-mode=kids] .area[data-k="2"], [data-mode=seniors] .area[data-s="2"] { fill: var(--c2); }
+[data-mode=kids] .area[data-k="3"], [data-mode=seniors] .area[data-s="3"] { fill: var(--c3); } [data-mode=kids] .area[data-k="4"], [data-mode=seniors] .area[data-s="4"] { fill: var(--c4); }
+.map .area:hover { fill-opacity: .8; } .map .area.chosen { stroke: var(--ink); stroke-width: 4px; }
+/* Streets and railways lie above the parts of the city, but only the parts can be chosen. */
+.map :is(.other, .main, .rail) { pointer-events: none; }
+.map:not([data-mode=schools]) :is(.other, .main, .rail) { stroke: color-mix(in srgb, var(--ink) 25%, transparent); }
+.map[data-mode=schools] .area { fill: none; stroke: var(--road-main); stroke-width: 1px; pointer-events: none; }

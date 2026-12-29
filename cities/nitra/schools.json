@@ -1,0 +1,345 @@
+{
+ "year": 2026,
+ "series": [
+  {
+   "year": 2018,
+   "capacity": 2944,
+   "children": 2655,
+   "applied": null,
+   "refused": 160
+  },
+  {
+   "year": 2019,
+   "capacity": 2903,
+   "children": 2631,
+   "applied": null,
+   "refused": 302
+  },
+  {
+   "year": 2020,
+   "capacity": 3036,
+   "children": 2666,
+   "applied": null,
+   "refused": 491
+  },
+  {
+   "year": 2021,
+   "capacity": 3022,
+   "children": 2706,
+   "applied": 1747,
+   "refused": 546
+  },
+  {
+   "year": 2022,
+   "capacity": 3038,
+   "children": 2718,
+   "applied": 2189,
+   "refused": 753
+  },
+  {
+   "year": 2023,
+   "capacity": 3064,
+   "children": 2712,
+   "applied": 1899,
+   "refused": 843
+  },
+  {
+   "year": 2024,
+   "capacity": 3063,
+   "children": 2758,
+   "applied": 1789,
+   "refused": 751
+  },
+  {
+   "year": 2025,
+   "capacity": 3127,
+   "children": 2844,
+   "applied": 1590,
+   "refused": 516
+  }
+ ],
+ "kindergartens": [
+  {
+   "address": "Piaristická 12",
+   "founder": "mestská",
+   "children": 150
+  },
+  {
+   "address": "Zvolenská 23",
+   "founder": "mestská",
+   "children": 137
+  },
+  {
+   "address": "Párovská 36",
+   "founder": "mestská",
+   "children": 136
+  },
+  {
+   "address": "Beethovenova 1",
+   "founder": "mestská",
+   "children": 130
+  },
+  {
+   "address": "Dobšinského 2885/8",
+   "founder": "mestská",
+   "children": 130
+  },
+  {
+   "address": "Alexyho 26",
+   "founder": "mestská",
+   "children": 124
+  },
+  {
+   "address": "Čajkovského 3",
+   "founder": "mestská",
+   "children": 122
+  },
+  {
+   "address": "Štiavnická 1",
+   "founder": "mestská",
+   "children": 121
+  },
+  {
+   "address": "Topoľová 6",
+   "founder": "mestská",
+   "children": 115
+  },
+  {
+   "address": "Ľudovíta Okánika 6",
+   "founder": "mestská",
+   "children": 109
+  },
+  {
+   "address": "Nábrežie mládeže 7",
+   "founder": "mestská",
+   "children": 104
+  },
+  {
+   "address": "Okružná 1",
+   "founder": "mestská",
+   "children": 89
+  },
+  {
+   "address": "Novomeského 500/19",
+   "founder": "mestská",
+   "children": 88
+  },
+  {
+   "address": "Javorová 644/12",
+   "founder": "súkromná",
+   "children": 81
+  },
+  {
+   "address": "Nedbalová 17",
+   "founder": "mestská",
+   "children": 80
+  },
+  {
+   "address": "Benkova 17",
+   "founder": "mestská",
+   "children": 79
+  },
+  {
+   "address": "Za humnami 748/28",
+   "founder": "mestská",
+   "children": 78
+  },
+  {
+   "address": "Rázusova 26",
+   "founder": "mestská",
+   "children": 76
+  },
+  {
+   "address": "Štefánikova trieda 128",
+   "founder": "mestská",
+   "children": 76
+  },
+  {
+   "address": "Dolnočermánska 57",
+   "founder": "mestská",
+   "children": 72
+  },
+  {
+   "address": "Farská 43",
+   "founder": "cirkevná",
+   "children": 67
+  },
+  {
+   "address": "Dlhá 78",
+   "founder": "cirkevná",
+   "children": 61
+  },
+  {
+   "address": "Na Hôrke 30",
+   "founder": "mestská",
+   "children": 59
+  },
+  {
+   "address": "Golianova 1",
+   "founder": "mestská",
+   "children": 55
+  },
+  {
+   "address": "Vansovej 1376/6",
+   "founder": "mestská",
+   "children": 55
+  },
+  {
+   "address": "Mostná 1",
+   "founder": "mestská",
+   "children": 52
+  },
+  {
+   "address": "Platanová 3",
+   "founder": "mestská",
+   "children": 52
+  },
+  {
+   "address": "Belopotockého 643/2",
+   "founder": "mestská",
+   "children": 42
+  },
+  {
+   "address": "Bazovského 1",
+   "founder": "mestská",
+   "children": 38
+  },
+  {
+   "address": "Staromlynská 2",
+   "founder": "mestská",
+   "children": 38
+  },
+  {
+   "address": "Novozámocká 129",
+   "founder": "mestská",
+   "children": 28
+  },
+  {
+   "address": "Hospodárska 7",
+   "founder": "súkromná",
+   "children": 23
+  },
+  {
+   "address": "Kalvária 3",
+   "founder": "súkromná",
+   "children": 22
+  },
+  {
+   "address": "Orechov dvor 490",
+   "founder": "mestská",
+   "children": 19
+  },
+  {
+   "address": "Párovská 40",
+   "founder": "mestská",
+   "children": 16
+  }
+ ],
+ "primary": [
+  {
+   "address": "Nábrežie mládeže 5",
+   "founder": "mestská",
+   "children": 854
+  },
+  {
+   "address": "Benkova 34",
+   "founder": "mestská",
+   "children": 812
+  },
+  {
+   "address": "Fatranská 14",
+   "founder": "mestská",
+   "children": 806
+  },
+  {
+   "address": "Topoľová 8",
+   "founder": "mestská",
+   "children": 666
+  },
+  {
+   "address": "Tulipánová 1",
+   "founder": "mestská",
+   "children": 623
+  },
+  {
+   "address": "Škultétyho 1",
+   "founder": "mestská",
+   "children": 604
+  },
+  {
+   "address": "Andreja Šulgana 1",
+   "founder": "mestská",
+   "children": 543
+  },
+  {
+   "address": "Beethovenova 11",
+   "founder": "mestská",
+   "children": 507
+  },
+  {
+   "address": "Dražovská 6",
+   "founder": "mestská",
+   "children": 493
+  },
+  {
+   "address": "Na Hôrke 30",
+   "founder": "mestská",
+   "children": 455
+  },
+  {
+   "address": "Cabajská 2",
+   "founder": "mestská",
+   "children": 365
+  },
+  {
+   "address": "Piaristická 6",
+   "founder": "cirkevná",
+   "children": 333
+  },
+  {
+   "address": "Farská 43",
+   "founder": "cirkevná",
+   "children": 320
+  },
+  {
+   "address": "Dlhá 78",
+   "founder": "cirkevná",
+   "children": 197
+  },
+  {
+   "address": "Krčméryho 2",
+   "founder": "mestská",
+   "children": 183
+  },
+  {
+   "address": "Petzwalova 1",
+   "founder": "cirkevná",
+   "children": 181
+  },
+  {
+   "address": "Novozámocká 129",
+   "founder": "mestská",
+   "children": 176
+  },
+  {
+   "address": "Javorová 644/12",
+   "founder": "súkromná",
+   "children": 119
+  },
+  {
+   "address": "Mariánska 1362/10",
+   "founder": "súkromná",
+   "children": 103
+  },
+  {
+   "address": "Ščasného 22",
+   "founder": "mestská",
+   "children": 92
+  },
+  {
+   "address": "Ovocinárska 62/29",
+   "founder": "súkromná",
+   "children": 76
+  }
+ ]
+}

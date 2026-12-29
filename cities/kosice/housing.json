@@ -1,0 +1,1384 @@
+{
+ "updated": "2026-12-29",
+ "flats": [
+  {
+   "year": 1980,
+   "flats": 65088
+  },
+  {
+   "year": 1991,
+   "flats": 81184
+  },
+  {
+   "year": 2001,
+   "flats": 87764
+  },
+  {
+   "year": 2011,
+   "flats": 89741
+  },
+  {
+   "year": 2021,
+   "flats": 96926
+  }
+ ],
+ "census": [
+  {
+   "year": 1980,
+   "residents": 202368
+  },
+  {
+   "year": 1991,
+   "residents": 235160
+  },
+  {
+   "year": 2001,
+   "residents": 236093
+  },
+  {
+   "year": 2011,
+   "residents": 240433
+  },
+  {
+   "year": 2021,
+   "residents": 229040
+  }
+ ],
+ "people": [
+  {
+   "year": 1996,
+   "residents": 241606,
+   "born": 2616,
+   "died": 1760,
+   "arrived": 2020,
+   "left": 2185
+  },
+  {
+   "year": 1997,
+   "residents": 242170,
+   "born": 2724,
+   "died": 1919,
+   "arrived": 2065,
+   "left": 2306
+  },
+  {
+   "year": 1998,
+   "residents": 241941,
+   "born": 2568,
+   "died": 1895,
+   "arrived": 1673,
+   "left": 2575
+  },
+  {
+   "year": 1999,
+   "residents": 241874,
+   "born": 2446,
+   "died": 1878,
+   "arrived": 1777,
+   "left": 2412
+  },
+  {
+   "year": 2000,
+   "residents": 242080,
+   "born": 2381,
+   "died": 1904,
+   "arrived": 1765,
+   "left": 2036
+  },
+  {
+   "year": 2001,
+   "residents": 236036,
+   "born": 2200,
+   "died": 1880,
+   "arrived": 1743,
+   "left": 2152
+  },
+  {
+   "year": 2002,
+   "residents": 235509,
+   "born": 2239,
+   "died": 1971,
+   "arrived": 1836,
+   "left": 2631
+  },
+  {
+   "year": 2003,
+   "residents": 235281,
+   "born": 2404,
+   "died": 1952,
+   "arrived": 1889,
+   "left": 2569
+  },
+  {
+   "year": 2004,
+   "residents": 235006,
+   "born": 2436,
+   "died": 1953,
+   "arrived": 1734,
+   "left": 2492
+  },
+  {
+   "year": 2005,
+   "residents": 234871,
+   "born": 2375,
+   "died": 1946,
+   "arrived": 1922,
+   "left": 2486
+  },
+  {
+   "year": 2006,
+   "residents": 234596,
+   "born": 2323,
+   "died": 1987,
+   "arrived": 2050,
+   "left": 2661
+  },
+  {
+   "year": 2007,
+   "residents": 234237,
+   "born": 2430,
+   "died": 2020,
+   "arrived": 1873,
+   "left": 2642
+  },
+  {
+   "year": 2008,
+   "residents": 233659,
+   "born": 2487,
+   "died": 2020,
+   "arrived": 1583,
+   "left": 2628
+  },
+  {
+   "year": 2009,
+   "residents": 233880,
+   "born": 2745,
+   "died": 2030,
+   "arrived": 1760,
+   "left": 2254
+  },
+  {
+   "year": 2010,
+   "residents": 233886,
+   "born": 2669,
+   "died": 1985,
+   "arrived": 1889,
+   "left": 2567
+  },
+  {
+   "year": 2011,
+   "residents": 240688,
+   "born": 2717,
+   "died": 1999,
+   "arrived": 1799,
+   "left": 2345
+  },
+  {
+   "year": 2012,
+   "residents": 240164,
+   "born": 2286,
+   "died": 2057,
+   "arrived": 1803,
+   "left": 2556
+  },
+  {
+   "year": 2013,
+   "residents": 239797,
+   "born": 2145,
+   "died": 2043,
+   "arrived": 1793,
+   "left": 2262
+  },
+  {
+   "year": 2014,
+   "residents": 239464,
+   "born": 2203,
+   "died": 1959,
+   "arrived": 2063,
+   "left": 2640
+  },
+  {
+   "year": 2015,
+   "residents": 239200,
+   "born": 2206,
+   "died": 2081,
+   "arrived": 2221,
+   "left": 2610
+  },
+  {
+   "year": 2016,
+   "residents": 239141,
+   "born": 2336,
+   "died": 2006,
+   "arrived": 2478,
+   "left": 2867
+  },
+  {
+   "year": 2017,
+   "residents": 239095,
+   "born": 2351,
+   "died": 2048,
+   "arrived": 2270,
+   "left": 2619
+  },
+  {
+   "year": 2018,
+   "residents": 238757,
+   "born": 2277,
+   "died": 2096,
+   "arrived": 2289,
+   "left": 2808
+  },
+  {
+   "year": 2019,
+   "residents": 238593,
+   "born": 2270,
+   "died": 2155,
+   "arrived": 2371,
+   "left": 2650
+  },
+  {
+   "year": 2020,
+   "residents": 238138,
+   "born": 2273,
+   "died": 2420,
+   "arrived": 2096,
+   "left": 2404
+  },
+  {
+   "year": 2021,
+   "residents": 227458,
+   "born": 2155,
+   "died": 3173,
+   "arrived": 2035,
+   "left": 2599
+  },
+  {
+   "year": 2022,
+   "residents": 226212,
+   "born": 2059,
+   "died": 2369,
+   "arrived": 2082,
+   "left": 3018
+  },
+  {
+   "year": 2023,
+   "residents": 225044,
+   "born": 1895,
+   "died": 2160,
+   "arrived": 1922,
+   "left": 2825
+  },
+  {
+   "year": 2024,
+   "residents": 223678,
+   "born": 1697,
+   "died": 2186,
+   "arrived": 1787,
+   "left": 2664
+  },
+  {
+   "year": 2025,
+   "residents": 222286,
+   "born": 1541,
+   "died": 2156,
+   "arrived": 1930,
+   "left": 2707
+  }
+ ],
+ "ages": [
+  1532,
+  1699,
+  1857,
+  2021,
+  2075,
+  2101,
+  2162,
+  2206,
+  2264,
+  2257,
+  2157,
+  2162,
+  2122,
+  2200,
+  2178,
+  2247,
+  2328,
+  2138,
+  2119,
+  2008,
+  2052,
+  2109,
+  2078,
+  1950,
+  1973,
+  2108,
+  2171,
+  2317,
+  2386,
+  2356,
+  2412,
+  2728,
+  2923,
+  2996,
+  3336,
+  3399,
+  3236,
+  3378,
+  3389,
+  3393,
+  3561,
+  3494,
+  3470,
+  3308,
+  3316,
+  3448,
+  3608,
+  3674,
+  3744,
+  3811,
+  3665,
+  3822,
+  3526,
+  3262,
+  3165,
+  3028,
+  2940,
+  2613,
+  2730,
+  2823,
+  2801,
+  2952,
+  2778,
+  2621,
+  2718,
+  2632,
+  2528,
+  2655,
+  2721,
+  2831,
+  2625,
+  2635,
+  2689,
+  2619,
+  2482,
+  2471,
+  2157,
+  1928,
+  1992,
+  1563,
+  1328,
+  1279,
+  1082,
+  1045,
+  994,
+  835,
+  649,
+  572,
+  478,
+  389,
+  303,
+  262,
+  206,
+  176,
+  127,
+  129,
+  77,
+  71,
+  46,
+  46,
+  54,
+  35,
+  45,
+  42,
+  42,
+  23,
+  17,
+  5,
+  0,
+  0,
+  0
+ ],
+ "city_flats": {
+  "date": "2025-12-31",
+  "total": 1242,
+  "social": 956,
+  "mixed": 220,
+  "other": 66,
+  "source": "https://bpmk.sk/uploads/global/uploads/documents/2026/08/BPMK_V%C3%BDro%C4%8Dn%C3%A1%20spr%C3%A1va%20za%20rok%202025.pdf"
+ },
+ "districts": [
+  {
+   "code": "598224",
+   "slug": "zapad",
+   "name": "Západ",
+   "okres": "Košice II",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 15560
+    },
+    {
+     "year": 2001,
+     "flats": 16215
+    },
+    {
+     "year": 2011,
+     "flats": 16614
+    },
+    {
+     "year": 2021,
+     "flats": 18133
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 43384
+    },
+    {
+     "year": 2001,
+     "residents": 40870
+    },
+    {
+     "year": 2011,
+     "residents": 40599
+    },
+    {
+     "year": 2021,
+     "residents": 37738
+    }
+   ],
+   "mean_age_first": 39.05,
+   "mean_age_last": 44.66
+  },
+  {
+   "code": "598682",
+   "slug": "dargovskych-hrdinov",
+   "name": "Dargovských hrdinov",
+   "okres": "Košice III",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 9199
+    },
+    {
+     "year": 2001,
+     "flats": 9436
+    },
+    {
+     "year": 2011,
+     "flats": 9658
+    },
+    {
+     "year": 2021,
+     "flats": 9970
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 29877
+    },
+    {
+     "year": 2001,
+     "residents": 28486
+    },
+    {
+     "year": 2011,
+     "residents": 27477
+    },
+    {
+     "year": 2021,
+     "residents": 25234
+    }
+   ],
+   "mean_age_first": 33.05,
+   "mean_age_last": 42.7
+  },
+  {
+   "code": "599816",
+   "slug": "nad-jazerom",
+   "name": "Nad jazerom",
+   "okres": "Košice IV",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 8607
+    },
+    {
+     "year": 2001,
+     "flats": 8897
+    },
+    {
+     "year": 2011,
+     "flats": 9044
+    },
+    {
+     "year": 2021,
+     "flats": 9068
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 27192
+    },
+    {
+     "year": 2001,
+     "residents": 25132
+    },
+    {
+     "year": 2011,
+     "residents": 25702
+    },
+    {
+     "year": 2021,
+     "residents": 22686
+    }
+   ],
+   "mean_age_first": 35.86,
+   "mean_age_last": 43.49
+  },
+  {
+   "code": "599883",
+   "slug": "sidlisko-kvp",
+   "name": "Sídlisko KVP",
+   "okres": "Košice II",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 7835
+    },
+    {
+     "year": 2001,
+     "flats": 7877
+    },
+    {
+     "year": 2011,
+     "flats": 8107
+    },
+    {
+     "year": 2021,
+     "flats": 8167
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 26958
+    },
+    {
+     "year": 2001,
+     "residents": 25933
+    },
+    {
+     "year": 2011,
+     "residents": 25335
+    },
+    {
+     "year": 2021,
+     "residents": 22241
+    }
+   ],
+   "mean_age_first": 30.08,
+   "mean_age_last": 41.89
+  },
+  {
+   "code": "599824",
+   "slug": "juh",
+   "name": "Juh",
+   "okres": "Košice IV",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 10244
+    },
+    {
+     "year": 2001,
+     "flats": 10503
+    },
+    {
+     "year": 2011,
+     "flats": 10555
+    },
+    {
+     "year": 2021,
+     "flats": 11293
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 25927
+    },
+    {
+     "year": 2001,
+     "residents": 23561
+    },
+    {
+     "year": 2011,
+     "residents": 23467
+    },
+    {
+     "year": 2021,
+     "residents": 21339
+    }
+   ],
+   "mean_age_first": 41.02,
+   "mean_age_last": 46.68
+  },
+  {
+   "code": "599875",
+   "slug": "sidlisko-tahanovce",
+   "name": "Sídlisko Ťahanovce",
+   "okres": "Košice I",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 4374
+    },
+    {
+     "year": 2001,
+     "flats": 7425
+    },
+    {
+     "year": 2011,
+     "flats": 7460
+    },
+    {
+     "year": 2021,
+     "flats": 7459
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 13433
+    },
+    {
+     "year": 2001,
+     "residents": 22522
+    },
+    {
+     "year": 2011,
+     "residents": 23250
+    },
+    {
+     "year": 2021,
+     "residents": 20863
+    }
+   ],
+   "mean_age_first": 26.93,
+   "mean_age_last": 39.69
+  },
+  {
+   "code": "598186",
+   "slug": "stare-mesto",
+   "name": "Staré Mesto",
+   "okres": "Košice I",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 10240
+    },
+    {
+     "year": 2001,
+     "flats": 10044
+    },
+    {
+     "year": 2011,
+     "flats": 10158
+    },
+    {
+     "year": 2021,
+     "flats": 11890
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 24264
+    },
+    {
+     "year": 2001,
+     "residents": 22171
+    },
+    {
+     "year": 2011,
+     "residents": 20592
+    },
+    {
+     "year": 2021,
+     "residents": 20133
+    }
+   ],
+   "mean_age_first": 41.28,
+   "mean_age_last": 45.61
+  },
+  {
+   "code": "598151",
+   "slug": "sever",
+   "name": "Sever",
+   "okres": "Košice I",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 8757
+    },
+    {
+     "year": 2001,
+     "flats": 9202
+    },
+    {
+     "year": 2011,
+     "flats": 9234
+    },
+    {
+     "year": 2021,
+     "flats": 9457
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 21926
+    },
+    {
+     "year": 2001,
+     "residents": 20309
+    },
+    {
+     "year": 2011,
+     "residents": 20368
+    },
+    {
+     "year": 2021,
+     "residents": 19123
+    }
+   ],
+   "mean_age_first": 42.12,
+   "mean_age_last": 44.53
+  },
+  {
+   "code": "599972",
+   "slug": "lunik-ix",
+   "name": "Luník IX",
+   "okres": "Košice II",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 537
+    },
+    {
+     "year": 2001,
+     "flats": 661
+    },
+    {
+     "year": 2011,
+     "flats": 552
+    },
+    {
+     "year": 2021,
+     "flats": 458
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 2439
+    },
+    {
+     "year": 2001,
+     "residents": 4241
+    },
+    {
+     "year": 2011,
+     "residents": 6032
+    },
+    {
+     "year": 2021,
+     "residents": 7037
+    }
+   ],
+   "mean_age_first": 20.97,
+   "mean_age_last": 26.18
+  },
+  {
+   "code": "599794",
+   "slug": "krasna",
+   "name": "Krásna",
+   "okres": "Košice IV",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 821
+    },
+    {
+     "year": 2001,
+     "flats": 969
+    },
+    {
+     "year": 2011,
+     "flats": 1104
+    },
+    {
+     "year": 2021,
+     "flats": 1700
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 3161
+    },
+    {
+     "year": 2001,
+     "residents": 3452
+    },
+    {
+     "year": 2011,
+     "residents": 4420
+    },
+    {
+     "year": 2021,
+     "residents": 5895
+    }
+   ],
+   "mean_age_first": 34.96,
+   "mean_age_last": 36.84
+  },
+  {
+   "code": "599841",
+   "slug": "saca",
+   "name": "Šaca",
+   "okres": "Košice II",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 1246
+    },
+    {
+     "year": 2001,
+     "flats": 1533
+    },
+    {
+     "year": 2011,
+     "flats": 1664
+    },
+    {
+     "year": 2021,
+     "flats": 1940
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 3991
+    },
+    {
+     "year": 2001,
+     "residents": 4767
+    },
+    {
+     "year": 2011,
+     "residents": 5612
+    },
+    {
+     "year": 2021,
+     "residents": 5722
+    }
+   ],
+   "mean_age_first": 32.22,
+   "mean_age_last": 38.21
+  },
+  {
+   "code": "599093",
+   "slug": "barca",
+   "name": "Barca",
+   "okres": "Košice IV",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 750
+    },
+    {
+     "year": 2001,
+     "flats": 906
+    },
+    {
+     "year": 2011,
+     "flats": 1040
+    },
+    {
+     "year": 2021,
+     "flats": 1187
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 2647
+    },
+    {
+     "year": 2001,
+     "residents": 3054
+    },
+    {
+     "year": 2011,
+     "residents": 3361
+    },
+    {
+     "year": 2021,
+     "residents": 3692
+    }
+   ],
+   "mean_age_first": 43.19,
+   "mean_age_last": 43.03
+  },
+  {
+   "code": "599018",
+   "slug": "kosicka-nova-ves",
+   "name": "Košická Nová Ves",
+   "okres": "Košice III",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 562
+    },
+    {
+     "year": 2001,
+     "flats": 720
+    },
+    {
+     "year": 2011,
+     "flats": 775
+    },
+    {
+     "year": 2021,
+     "flats": 974
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 1887
+    },
+    {
+     "year": 2001,
+     "residents": 2259
+    },
+    {
+     "year": 2011,
+     "residents": 2571
+    },
+    {
+     "year": 2021,
+     "residents": 2901
+    }
+   ],
+   "mean_age_first": 37.06,
+   "mean_age_last": 40.76
+  },
+  {
+   "code": "599913",
+   "slug": "vysne-opatske",
+   "name": "Vyšné Opátske",
+   "okres": "Košice IV",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 454
+    },
+    {
+     "year": 2001,
+     "flats": 625
+    },
+    {
+     "year": 2011,
+     "flats": 687
+    },
+    {
+     "year": 2021,
+     "flats": 1196
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 1336
+    },
+    {
+     "year": 2001,
+     "residents": 1453
+    },
+    {
+     "year": 2011,
+     "residents": 1629
+    },
+    {
+     "year": 2021,
+     "residents": 2633
+    }
+   ],
+   "mean_age_first": 41.53,
+   "mean_age_last": 39.54
+  },
+  {
+   "code": "598216",
+   "slug": "myslava",
+   "name": "Myslava",
+   "okres": "Košice II",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 506
+    },
+    {
+     "year": 2001,
+     "flats": 603
+    },
+    {
+     "year": 2011,
+     "flats": 691
+    },
+    {
+     "year": 2021,
+     "flats": 1036
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 1603
+    },
+    {
+     "year": 2001,
+     "residents": 1616
+    },
+    {
+     "year": 2011,
+     "residents": 1997
+    },
+    {
+     "year": 2021,
+     "residents": 2545
+    }
+   ],
+   "mean_age_first": 41.65,
+   "mean_age_last": 42.08
+  },
+  {
+   "code": "598127",
+   "slug": "tahanovce",
+   "name": "Ťahanovce",
+   "okres": "Košice I",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 452
+    },
+    {
+     "year": 2001,
+     "flats": 707
+    },
+    {
+     "year": 2011,
+     "flats": 674
+    },
+    {
+     "year": 2021,
+     "flats": 725
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 1425
+    },
+    {
+     "year": 2001,
+     "residents": 1797
+    },
+    {
+     "year": 2011,
+     "residents": 2406
+    },
+    {
+     "year": 2021,
+     "residents": 2238
+    }
+   ],
+   "mean_age_first": 35.07,
+   "mean_age_last": 39.01
+  },
+  {
+   "code": "598208",
+   "slug": "peres",
+   "name": "Pereš",
+   "okres": "Košice II",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 197
+    },
+    {
+     "year": 2001,
+     "flats": 374
+    },
+    {
+     "year": 2011,
+     "flats": 560
+    },
+    {
+     "year": 2021,
+     "flats": 758
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 616
+    },
+    {
+     "year": 2001,
+     "residents": 990
+    },
+    {
+     "year": 2011,
+     "residents": 1553
+    },
+    {
+     "year": 2021,
+     "residents": 2079
+    }
+   ],
+   "mean_age_first": 37.61,
+   "mean_age_last": 41.64
+  },
+  {
+   "code": "598119",
+   "slug": "kavecany",
+   "name": "Kavečany",
+   "okres": "Košice I",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 264
+    },
+    {
+     "year": 2001,
+     "flats": 339
+    },
+    {
+     "year": 2011,
+     "flats": 360
+    },
+    {
+     "year": 2021,
+     "flats": 420
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 915
+    },
+    {
+     "year": 2001,
+     "residents": 1010
+    },
+    {
+     "year": 2011,
+     "residents": 1180
+    },
+    {
+     "year": 2021,
+     "residents": 1346
+    }
+   ],
+   "mean_age_first": 37.61,
+   "mean_age_last": 41.14
+  },
+  {
+   "code": "599859",
+   "slug": "polov",
+   "name": "Poľov",
+   "okres": "Košice II",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 245
+    },
+    {
+     "year": 2001,
+     "flats": 292
+    },
+    {
+     "year": 2011,
+     "flats": 306
+    },
+    {
+     "year": 2021,
+     "flats": 357
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 1009
+    },
+    {
+     "year": 2001,
+     "residents": 1072
+    },
+    {
+     "year": 2011,
+     "residents": 1107
+    },
+    {
+     "year": 2021,
+     "residents": 1192
+    }
+   ],
+   "mean_age_first": 36.74,
+   "mean_age_last": 40.09
+  },
+  {
+   "code": "598194",
+   "slug": "lorincik",
+   "name": "Lorinčík",
+   "okres": "Košice II",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 93
+    },
+    {
+     "year": 2001,
+     "flats": 114
+    },
+    {
+     "year": 2011,
+     "flats": 135
+    },
+    {
+     "year": 2021,
+     "flats": 325
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 312
+    },
+    {
+     "year": 2001,
+     "residents": 361
+    },
+    {
+     "year": 2011,
+     "residents": 441
+    },
+    {
+     "year": 2021,
+     "residents": 883
+    }
+   ],
+   "mean_age_first": 37.96,
+   "mean_age_last": 35.54
+  },
+  {
+   "code": "599786",
+   "slug": "sebastovce",
+   "name": "Šebastovce",
+   "okres": "Košice IV",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 136
+    },
+    {
+     "year": 2001,
+     "flats": 172
+    },
+    {
+     "year": 2011,
+     "flats": 197
+    },
+    {
+     "year": 2021,
+     "flats": 250
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 527
+    },
+    {
+     "year": 2001,
+     "residents": 584
+    },
+    {
+     "year": 2011,
+     "residents": 663
+    },
+    {
+     "year": 2021,
+     "residents": 770
+    }
+   ],
+   "mean_age_first": 36.82,
+   "mean_age_last": 39.27
+  },
+  {
+   "code": "599891",
+   "slug": "dzungla",
+   "name": "Džungľa",
+   "okres": "Košice I",
+   "flats": [
+    {
+     "year": 1991,
+     "flats": 105
+    },
+    {
+     "year": 2001,
+     "flats": 150
+    },
+    {
+     "year": 2011,
+     "flats": 166
+    },
+    {
+     "year": 2021,
+     "flats": 163
+    }
+   ],
+   "census": [
+    {
+     "year": 1991,
+     "residents": 331
+    },
+    {
+     "year": 2001,
+     "residents": 453
+    },
+    {
+     "year": 2011,
+     "residents": 671
+    },
+    {
+     "year": 2021,
+     "residents": 750
+    }
+   ],
+   "mean_age_first": 32.64,
+   "mean_age_last": 34.25
+  }
+ ],
+ "rows": {
+  "people": 30,
+  "boroughs": 22
+ }
+}

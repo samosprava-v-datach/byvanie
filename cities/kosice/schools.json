@@ -1,0 +1,2261 @@
+{
+ "year": 2026,
+ "series": [
+  {
+   "year": 2018,
+   "capacity": 7468,
+   "children": 7331,
+   "applied": null,
+   "refused": 878
+  },
+  {
+   "year": 2019,
+   "capacity": 7935,
+   "children": 7521,
+   "applied": null,
+   "refused": 911
+  },
+  {
+   "year": 2020,
+   "capacity": 7926,
+   "children": 7458,
+   "applied": null,
+   "refused": 874
+  },
+  {
+   "year": 2021,
+   "capacity": 8146,
+   "children": 7634,
+   "applied": 4251,
+   "refused": 448
+  },
+  {
+   "year": 2022,
+   "capacity": 8369,
+   "children": 7870,
+   "applied": 4343,
+   "refused": 651
+  },
+  {
+   "year": 2023,
+   "capacity": 8601,
+   "children": 7874,
+   "applied": 3959,
+   "refused": 452
+  },
+  {
+   "year": 2024,
+   "capacity": 8833,
+   "children": 7905,
+   "applied": 3693,
+   "refused": 326
+  },
+  {
+   "year": 2025,
+   "capacity": 9086,
+   "children": 7810,
+   "applied": 3375,
+   "refused": 140
+  }
+ ],
+ "series_by_district": {
+  "Kavečany": [
+   {
+    "year": 2018,
+    "capacity": 35,
+    "children": 34,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2019,
+    "capacity": 35,
+    "children": 35,
+    "applied": null,
+    "refused": 3
+   },
+   {
+    "year": 2020,
+    "capacity": 35,
+    "children": 34,
+    "applied": null,
+    "refused": 3
+   },
+   {
+    "year": 2021,
+    "capacity": 35,
+    "children": 35,
+    "applied": 19,
+    "refused": 1
+   },
+   {
+    "year": 2022,
+    "capacity": 35,
+    "children": 36,
+    "applied": 13,
+    "refused": 3
+   },
+   {
+    "year": 2023,
+    "capacity": 35,
+    "children": 35,
+    "applied": 15,
+    "refused": 0
+   },
+   {
+    "year": 2024,
+    "capacity": 35,
+    "children": 38,
+    "applied": 16,
+    "refused": 0
+   },
+   {
+    "year": 2025,
+    "capacity": 35,
+    "children": 39,
+    "applied": 16,
+    "refused": 0
+   }
+  ],
+  "Ťahanovce": [
+   {
+    "year": 2018,
+    "capacity": 65,
+    "children": 67,
+    "applied": null,
+    "refused": 7
+   },
+   {
+    "year": 2019,
+    "capacity": 65,
+    "children": 65,
+    "applied": null,
+    "refused": 8
+   },
+   {
+    "year": 2020,
+    "capacity": 65,
+    "children": 64,
+    "applied": null,
+    "refused": 3
+   },
+   {
+    "year": 2021,
+    "capacity": 70,
+    "children": 68,
+    "applied": 37,
+    "refused": 2
+   },
+   {
+    "year": 2022,
+    "capacity": 65,
+    "children": 66,
+    "applied": 25,
+    "refused": 2
+   },
+   {
+    "year": 2023,
+    "capacity": 65,
+    "children": 68,
+    "applied": 25,
+    "refused": 0
+   },
+   {
+    "year": 2024,
+    "capacity": 65,
+    "children": 60,
+    "applied": 17,
+    "refused": 0
+   },
+   {
+    "year": 2025,
+    "capacity": 65,
+    "children": 65,
+    "applied": 26,
+    "refused": 0
+   }
+  ],
+  "Sever": [
+   {
+    "year": 2018,
+    "capacity": 627,
+    "children": 629,
+    "applied": null,
+    "refused": 113
+   },
+   {
+    "year": 2019,
+    "capacity": 619,
+    "children": 640,
+    "applied": null,
+    "refused": 145
+   },
+   {
+    "year": 2020,
+    "capacity": 665,
+    "children": 635,
+    "applied": null,
+    "refused": 90
+   },
+   {
+    "year": 2021,
+    "capacity": 672,
+    "children": 644,
+    "applied": 441,
+    "refused": 60
+   },
+   {
+    "year": 2022,
+    "capacity": 674,
+    "children": 651,
+    "applied": 383,
+    "refused": 113
+   },
+   {
+    "year": 2023,
+    "capacity": 692,
+    "children": 652,
+    "applied": 374,
+    "refused": 18
+   },
+   {
+    "year": 2024,
+    "capacity": 725,
+    "children": 666,
+    "applied": 312,
+    "refused": 10
+   },
+   {
+    "year": 2025,
+    "capacity": 725,
+    "children": 633,
+    "applied": 293,
+    "refused": 0
+   }
+  ],
+  "Staré Mesto": [
+   {
+    "year": 2018,
+    "capacity": 782,
+    "children": 946,
+    "applied": null,
+    "refused": 72
+   },
+   {
+    "year": 2019,
+    "capacity": 946,
+    "children": 979,
+    "applied": null,
+    "refused": 68
+   },
+   {
+    "year": 2020,
+    "capacity": 985,
+    "children": 979,
+    "applied": null,
+    "refused": 143
+   },
+   {
+    "year": 2021,
+    "capacity": 982,
+    "children": 970,
+    "applied": 592,
+    "refused": 97
+   },
+   {
+    "year": 2022,
+    "capacity": 1016,
+    "children": 1002,
+    "applied": 602,
+    "refused": 133
+   },
+   {
+    "year": 2023,
+    "capacity": 994,
+    "children": 995,
+    "applied": 564,
+    "refused": 120
+   },
+   {
+    "year": 2024,
+    "capacity": 1021,
+    "children": 1000,
+    "applied": 488,
+    "refused": 94
+   },
+   {
+    "year": 2025,
+    "capacity": 1035,
+    "children": 1068,
+    "applied": 457,
+    "refused": 93
+   }
+  ],
+  "Lorinčík": [],
+  "Pereš": [],
+  "Myslava": [
+   {
+    "year": 2018,
+    "capacity": 69,
+    "children": 66,
+    "applied": null,
+    "refused": 27
+   },
+   {
+    "year": 2019,
+    "capacity": 70,
+    "children": 65,
+    "applied": null,
+    "refused": 11
+   },
+   {
+    "year": 2020,
+    "capacity": 63,
+    "children": 60,
+    "applied": null,
+    "refused": 16
+   },
+   {
+    "year": 2021,
+    "capacity": 70,
+    "children": 67,
+    "applied": 52,
+    "refused": 11
+   },
+   {
+    "year": 2022,
+    "capacity": 70,
+    "children": 68,
+    "applied": 59,
+    "refused": 36
+   },
+   {
+    "year": 2023,
+    "capacity": 70,
+    "children": 73,
+    "applied": 59,
+    "refused": 35
+   },
+   {
+    "year": 2024,
+    "capacity": 75,
+    "children": 70,
+    "applied": 31,
+    "refused": 0
+   },
+   {
+    "year": 2025,
+    "capacity": 75,
+    "children": 60,
+    "applied": 28,
+    "refused": 0
+   }
+  ],
+  "Západ": [
+   {
+    "year": 2018,
+    "capacity": 1204,
+    "children": 1190,
+    "applied": null,
+    "refused": 156
+   },
+   {
+    "year": 2019,
+    "capacity": 1270,
+    "children": 1218,
+    "applied": null,
+    "refused": 162
+   },
+   {
+    "year": 2020,
+    "capacity": 1268,
+    "children": 1249,
+    "applied": null,
+    "refused": 160
+   },
+   {
+    "year": 2021,
+    "capacity": 1332,
+    "children": 1313,
+    "applied": 726,
+    "refused": 60
+   },
+   {
+    "year": 2022,
+    "capacity": 1338,
+    "children": 1313,
+    "applied": 769,
+    "refused": 74
+   },
+   {
+    "year": 2023,
+    "capacity": 1405,
+    "children": 1337,
+    "applied": 690,
+    "refused": 24
+   },
+   {
+    "year": 2024,
+    "capacity": 1419,
+    "children": 1322,
+    "applied": 603,
+    "refused": 33
+   },
+   {
+    "year": 2025,
+    "capacity": 1427,
+    "children": 1328,
+    "applied": 621,
+    "refused": 3
+   }
+  ],
+  "Dargovských hrdinov": [
+   {
+    "year": 2018,
+    "capacity": 1063,
+    "children": 922,
+    "applied": null,
+    "refused": 72
+   },
+   {
+    "year": 2019,
+    "capacity": 1059,
+    "children": 927,
+    "applied": null,
+    "refused": 88
+   },
+   {
+    "year": 2020,
+    "capacity": 1060,
+    "children": 889,
+    "applied": null,
+    "refused": 41
+   },
+   {
+    "year": 2021,
+    "capacity": 1071,
+    "children": 908,
+    "applied": 488,
+    "refused": 8
+   },
+   {
+    "year": 2022,
+    "capacity": 1050,
+    "children": 923,
+    "applied": 460,
+    "refused": 27
+   },
+   {
+    "year": 2023,
+    "capacity": 1139,
+    "children": 900,
+    "applied": 399,
+    "refused": 26
+   },
+   {
+    "year": 2024,
+    "capacity": 1137,
+    "children": 936,
+    "applied": 427,
+    "refused": 40
+   },
+   {
+    "year": 2025,
+    "capacity": 1182,
+    "children": 906,
+    "applied": 345,
+    "refused": 14
+   }
+  ],
+  "Košická Nová Ves": [
+   {
+    "year": 2018,
+    "capacity": 63,
+    "children": 53,
+    "applied": null,
+    "refused": 6
+   },
+   {
+    "year": 2019,
+    "capacity": 60,
+    "children": 57,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2020,
+    "capacity": 63,
+    "children": 58,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2021,
+    "capacity": 63,
+    "children": 57,
+    "applied": 34,
+    "refused": 5
+   },
+   {
+    "year": 2022,
+    "capacity": 83,
+    "children": 73,
+    "applied": 45,
+    "refused": 7
+   },
+   {
+    "year": 2023,
+    "capacity": 58,
+    "children": 42,
+    "applied": 29,
+    "refused": 1
+   },
+   {
+    "year": 2024,
+    "capacity": 56,
+    "children": 43,
+    "applied": 25,
+    "refused": 3
+   },
+   {
+    "year": 2025,
+    "capacity": 86,
+    "children": 48,
+    "applied": 38,
+    "refused": 0
+   }
+  ],
+  "Barca": [
+   {
+    "year": 2018,
+    "capacity": 59,
+    "children": 64,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2019,
+    "capacity": 59,
+    "children": 62,
+    "applied": null,
+    "refused": 9
+   },
+   {
+    "year": 2020,
+    "capacity": 59,
+    "children": 64,
+    "applied": null,
+    "refused": 11
+   },
+   {
+    "year": 2021,
+    "capacity": 59,
+    "children": 63,
+    "applied": 25,
+    "refused": 1
+   },
+   {
+    "year": 2022,
+    "capacity": 89,
+    "children": 95,
+    "applied": 58,
+    "refused": 5
+   },
+   {
+    "year": 2023,
+    "capacity": 93,
+    "children": 98,
+    "applied": 61,
+    "refused": 8
+   },
+   {
+    "year": 2024,
+    "capacity": 104,
+    "children": 110,
+    "applied": 59,
+    "refused": 18
+   },
+   {
+    "year": 2025,
+    "capacity": 102,
+    "children": 104,
+    "applied": 48,
+    "refused": 8
+   }
+  ],
+  "Šebastovce": [
+   {
+    "year": 2018,
+    "capacity": 25,
+    "children": 23,
+    "applied": null,
+    "refused": 13
+   },
+   {
+    "year": 2019,
+    "capacity": 25,
+    "children": 23,
+    "applied": null,
+    "refused": 8
+   },
+   {
+    "year": 2020,
+    "capacity": 25,
+    "children": 24,
+    "applied": null,
+    "refused": 8
+   },
+   {
+    "year": 2021,
+    "capacity": 25,
+    "children": 22,
+    "applied": 16,
+    "refused": 1
+   },
+   {
+    "year": 2022,
+    "capacity": 25,
+    "children": 24,
+    "applied": 27,
+    "refused": 1
+   },
+   {
+    "year": 2023,
+    "capacity": 25,
+    "children": 23,
+    "applied": 17,
+    "refused": 8
+   },
+   {
+    "year": 2024,
+    "capacity": 24,
+    "children": 24,
+    "applied": 11,
+    "refused": 2
+   },
+   {
+    "year": 2025,
+    "capacity": 24,
+    "children": 21,
+    "applied": 9,
+    "refused": 1
+   }
+  ],
+  "Krásna": [
+   {
+    "year": 2018,
+    "capacity": 112,
+    "children": 124,
+    "applied": null,
+    "refused": 45
+   },
+   {
+    "year": 2019,
+    "capacity": 113,
+    "children": 127,
+    "applied": null,
+    "refused": 68
+   },
+   {
+    "year": 2020,
+    "capacity": 115,
+    "children": 124,
+    "applied": null,
+    "refused": 55
+   },
+   {
+    "year": 2021,
+    "capacity": 116,
+    "children": 123,
+    "applied": 96,
+    "refused": 60
+   },
+   {
+    "year": 2022,
+    "capacity": 118,
+    "children": 121,
+    "applied": 103,
+    "refused": 45
+   },
+   {
+    "year": 2023,
+    "capacity": 118,
+    "children": 121,
+    "applied": 71,
+    "refused": 16
+   },
+   {
+    "year": 2024,
+    "capacity": 111,
+    "children": 124,
+    "applied": 74,
+    "refused": 17
+   },
+   {
+    "year": 2025,
+    "capacity": 118,
+    "children": 117,
+    "applied": 66,
+    "refused": 0
+   }
+  ],
+  "Nad jazerom": [
+   {
+    "year": 2018,
+    "capacity": 746,
+    "children": 742,
+    "applied": null,
+    "refused": 84
+   },
+   {
+    "year": 2019,
+    "capacity": 748,
+    "children": 716,
+    "applied": null,
+    "refused": 76
+   },
+   {
+    "year": 2020,
+    "capacity": 753,
+    "children": 719,
+    "applied": null,
+    "refused": 72
+   },
+   {
+    "year": 2021,
+    "capacity": 731,
+    "children": 714,
+    "applied": 454,
+    "refused": 45
+   },
+   {
+    "year": 2022,
+    "capacity": 851,
+    "children": 749,
+    "applied": 439,
+    "refused": 41
+   },
+   {
+    "year": 2023,
+    "capacity": 873,
+    "children": 740,
+    "applied": 327,
+    "refused": 30
+   },
+   {
+    "year": 2024,
+    "capacity": 897,
+    "children": 725,
+    "applied": 416,
+    "refused": 0
+   },
+   {
+    "year": 2025,
+    "capacity": 914,
+    "children": 733,
+    "applied": 255,
+    "refused": 0
+   }
+  ],
+  "Juh": [
+   {
+    "year": 2018,
+    "capacity": 713,
+    "children": 699,
+    "applied": null,
+    "refused": 121
+   },
+   {
+    "year": 2019,
+    "capacity": 864,
+    "children": 809,
+    "applied": null,
+    "refused": 89
+   },
+   {
+    "year": 2020,
+    "capacity": 789,
+    "children": 783,
+    "applied": null,
+    "refused": 118
+   },
+   {
+    "year": 2021,
+    "capacity": 881,
+    "children": 835,
+    "applied": 437,
+    "refused": 28
+   },
+   {
+    "year": 2022,
+    "capacity": 878,
+    "children": 844,
+    "applied": 392,
+    "refused": 24
+   },
+   {
+    "year": 2023,
+    "capacity": 1003,
+    "children": 884,
+    "applied": 393,
+    "refused": 18
+   },
+   {
+    "year": 2024,
+    "capacity": 1000,
+    "children": 926,
+    "applied": 356,
+    "refused": 5
+   },
+   {
+    "year": 2025,
+    "capacity": 1081,
+    "children": 934,
+    "applied": 444,
+    "refused": 15
+   }
+  ],
+  "Šaca": [
+   {
+    "year": 2018,
+    "capacity": 140,
+    "children": 137,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2019,
+    "capacity": 150,
+    "children": 119,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2020,
+    "capacity": 150,
+    "children": 119,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2021,
+    "capacity": 150,
+    "children": 130,
+    "applied": 50,
+    "refused": 0
+   },
+   {
+    "year": 2022,
+    "capacity": 150,
+    "children": 126,
+    "applied": 45,
+    "refused": 0
+   },
+   {
+    "year": 2023,
+    "capacity": 150,
+    "children": 130,
+    "applied": 55,
+    "refused": 0
+   },
+   {
+    "year": 2024,
+    "capacity": 150,
+    "children": 135,
+    "applied": 69,
+    "refused": 0
+   },
+   {
+    "year": 2025,
+    "capacity": 150,
+    "children": 143,
+    "applied": 58,
+    "refused": 0
+   }
+  ],
+  "Poľov": [
+   {
+    "year": 2018,
+    "capacity": 40,
+    "children": 39,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2019,
+    "capacity": 40,
+    "children": 36,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2020,
+    "capacity": 40,
+    "children": 37,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2021,
+    "capacity": 40,
+    "children": 37,
+    "applied": 15,
+    "refused": 0
+   },
+   {
+    "year": 2022,
+    "capacity": 40,
+    "children": 34,
+    "applied": 14,
+    "refused": 0
+   },
+   {
+    "year": 2023,
+    "capacity": 40,
+    "children": 37,
+    "applied": 15,
+    "refused": 0
+   },
+   {
+    "year": 2024,
+    "capacity": 40,
+    "children": 30,
+    "applied": 7,
+    "refused": 0
+   },
+   {
+    "year": 2025,
+    "capacity": 40,
+    "children": 28,
+    "applied": 9,
+    "refused": 0
+   }
+  ],
+  "Sídlisko Ťahanovce": [
+   {
+    "year": 2018,
+    "capacity": 800,
+    "children": 676,
+    "applied": null,
+    "refused": 1
+   },
+   {
+    "year": 2019,
+    "capacity": 865,
+    "children": 698,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2020,
+    "capacity": 865,
+    "children": 708,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2021,
+    "capacity": 865,
+    "children": 709,
+    "applied": 240,
+    "refused": 0
+   },
+   {
+    "year": 2022,
+    "capacity": 865,
+    "children": 721,
+    "applied": 284,
+    "refused": 1
+   },
+   {
+    "year": 2023,
+    "capacity": 778,
+    "children": 703,
+    "applied": 245,
+    "refused": 0
+   },
+   {
+    "year": 2024,
+    "capacity": 860,
+    "children": 668,
+    "applied": 262,
+    "refused": 0
+   },
+   {
+    "year": 2025,
+    "capacity": 900,
+    "children": 598,
+    "applied": 212,
+    "refused": 0
+   }
+  ],
+  "Sídlisko KVP": [
+   {
+    "year": 2018,
+    "capacity": 769,
+    "children": 767,
+    "applied": null,
+    "refused": 161
+   },
+   {
+    "year": 2019,
+    "capacity": 791,
+    "children": 776,
+    "applied": null,
+    "refused": 176
+   },
+   {
+    "year": 2020,
+    "capacity": 790,
+    "children": 776,
+    "applied": null,
+    "refused": 154
+   },
+   {
+    "year": 2021,
+    "capacity": 830,
+    "children": 806,
+    "applied": 443,
+    "refused": 69
+   },
+   {
+    "year": 2022,
+    "capacity": 858,
+    "children": 844,
+    "applied": 529,
+    "refused": 139
+   },
+   {
+    "year": 2023,
+    "capacity": 867,
+    "children": 856,
+    "applied": 499,
+    "refused": 148
+   },
+   {
+    "year": 2024,
+    "capacity": 920,
+    "children": 854,
+    "applied": 398,
+    "refused": 104
+   },
+   {
+    "year": 2025,
+    "capacity": 931,
+    "children": 825,
+    "applied": 339,
+    "refused": 6
+   }
+  ],
+  "Džungľa": [
+   {
+    "year": 2018,
+    "capacity": 20,
+    "children": 18,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2019,
+    "capacity": 20,
+    "children": 15,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2021,
+    "capacity": 28,
+    "children": 9,
+    "applied": 13,
+    "refused": 0
+   },
+   {
+    "year": 2022,
+    "capacity": 28,
+    "children": 17,
+    "applied": 13,
+    "refused": 0
+   },
+   {
+    "year": 2023,
+    "capacity": 28,
+    "children": 23,
+    "applied": 17,
+    "refused": 0
+   },
+   {
+    "year": 2024,
+    "capacity": 26,
+    "children": 19,
+    "applied": 5,
+    "refused": 0
+   },
+   {
+    "year": 2025,
+    "capacity": 28,
+    "children": 18,
+    "applied": 9,
+    "refused": 0
+   }
+  ],
+  "Vyšné Opátske": [],
+  "Luník IX": [
+   {
+    "year": 2018,
+    "capacity": 136,
+    "children": 135,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2019,
+    "capacity": 136,
+    "children": 154,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2020,
+    "capacity": 136,
+    "children": 136,
+    "applied": null,
+    "refused": 0
+   },
+   {
+    "year": 2021,
+    "capacity": 126,
+    "children": 124,
+    "applied": 73,
+    "refused": 0
+   },
+   {
+    "year": 2022,
+    "capacity": 136,
+    "children": 163,
+    "applied": 83,
+    "refused": 0
+   },
+   {
+    "year": 2023,
+    "capacity": 168,
+    "children": 157,
+    "applied": 104,
+    "refused": 0
+   },
+   {
+    "year": 2024,
+    "capacity": 168,
+    "children": 155,
+    "applied": 117,
+    "refused": 0
+   },
+   {
+    "year": 2025,
+    "capacity": 168,
+    "children": 142,
+    "applied": 102,
+    "refused": 0
+   }
+  ]
+ },
+ "kindergartens": [
+  {
+   "district": "Nad jazerom",
+   "address": "Dneperská 8",
+   "founder": "mestská",
+   "children": 158
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Húskova 45",
+   "founder": "mestská",
+   "children": 154
+  },
+  {
+   "district": "Západ",
+   "address": "Šafárikova trieda 4",
+   "founder": "mestská",
+   "children": 154
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Galaktická 11",
+   "founder": "mestská",
+   "children": 151
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Kalinovská 9",
+   "founder": "mestská",
+   "children": 148
+  },
+  {
+   "district": "Sídlisko Ťahanovce",
+   "address": "Budapeštianska 1",
+   "founder": "mestská",
+   "children": 147
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Jenisejská 24",
+   "founder": "mestská",
+   "children": 146
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Zádielska 4",
+   "founder": "mestská",
+   "children": 144
+  },
+  {
+   "district": "Juh",
+   "address": "Alejová 2",
+   "founder": "súkromná",
+   "children": 142
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Tatranská 23",
+   "founder": "mestská",
+   "children": 139
+  },
+  {
+   "district": "Juh",
+   "address": "Palárikova 22",
+   "founder": "mestská",
+   "children": 130
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Družicová 5",
+   "founder": "mestská",
+   "children": 130
+  },
+  {
+   "district": "Západ",
+   "address": "Trebišovská 11",
+   "founder": "mestská",
+   "children": 129
+  },
+  {
+   "district": "Šaca",
+   "address": "Mládežnícka 504/2",
+   "founder": "mestská",
+   "children": 129
+  },
+  {
+   "district": "Juh",
+   "address": "Turgenevova 7",
+   "founder": "mestská",
+   "children": 127
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Zupkova 37",
+   "founder": "mestská",
+   "children": 126
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Dénešova 53",
+   "founder": "mestská",
+   "children": 126
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Cottbuská 34",
+   "founder": "mestská",
+   "children": 124
+  },
+  {
+   "district": "Západ",
+   "address": "Nešporova 28",
+   "founder": "mestská",
+   "children": 121
+  },
+  {
+   "district": "Luník IX",
+   "address": "Hrebendova 5",
+   "founder": "mestská",
+   "children": 119
+  },
+  {
+   "district": "Sídlisko Ťahanovce",
+   "address": "Juhoslovanská 4",
+   "founder": "mestská",
+   "children": 117
+  },
+  {
+   "district": "Juh",
+   "address": "Smetanova 11",
+   "founder": "mestská",
+   "children": 112
+  },
+  {
+   "district": "Sídlisko Ťahanovce",
+   "address": "Havanská 26",
+   "founder": "mestská",
+   "children": 112
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Jaltská 33",
+   "founder": "mestská",
+   "children": 111
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Ovručská 14",
+   "founder": "mestská",
+   "children": 106
+  },
+  {
+   "district": "Západ",
+   "address": "Zuzkin park 2",
+   "founder": "mestská",
+   "children": 106
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Park Angelinum 7",
+   "founder": "mestská",
+   "children": 104
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Povst. českého ľudu 11",
+   "founder": "mestská",
+   "children": 103
+  },
+  {
+   "district": "Juh",
+   "address": "Oštepová 1",
+   "founder": "mestská",
+   "children": 103
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Moyzesova 8",
+   "founder": "cirkevná",
+   "children": 99
+  },
+  {
+   "district": "Západ",
+   "address": "Muškátová 7",
+   "founder": "mestská",
+   "children": 98
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Čordákova 50",
+   "founder": "cirkevná",
+   "children": 97
+  },
+  {
+   "district": "Sídlisko Ťahanovce",
+   "address": "Budapeštianska 3",
+   "founder": "mestská",
+   "children": 97
+  },
+  {
+   "district": "Západ",
+   "address": "Hronská 7",
+   "founder": "mestská",
+   "children": 92
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Čordákova 17",
+   "founder": "mestská",
+   "children": 91
+  },
+  {
+   "district": "Juh",
+   "address": "Miškovecká 20",
+   "founder": "mestská",
+   "children": 90
+  },
+  {
+   "district": "Západ",
+   "address": "Moldavská cesta 23",
+   "founder": "mestská",
+   "children": 89
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Azovská 1",
+   "founder": "mestská",
+   "children": 88
+  },
+  {
+   "district": "Západ",
+   "address": "Ipeľská 10",
+   "founder": "mestská",
+   "children": 88
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Krosnianska 6",
+   "founder": "cirkevná",
+   "children": 85
+  },
+  {
+   "district": "Západ",
+   "address": "Bernolákova 14",
+   "founder": "mestská",
+   "children": 85
+  },
+  {
+   "district": "Sever",
+   "address": "Němcovej 4",
+   "founder": "mestská",
+   "children": 83
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Hemerkova 26",
+   "founder": "mestská",
+   "children": 83
+  },
+  {
+   "district": "Západ",
+   "address": "Humenská 51",
+   "founder": "mestská",
+   "children": 83
+  },
+  {
+   "district": "Sever",
+   "address": "Polianska 4",
+   "founder": "mestská",
+   "children": 82
+  },
+  {
+   "district": "Západ",
+   "address": "Kežmarská 46",
+   "founder": "mestská",
+   "children": 82
+  },
+  {
+   "district": "Sever",
+   "address": "Obrancov mieru 16",
+   "founder": "mestská",
+   "children": 79
+  },
+  {
+   "district": "Sever",
+   "address": "Obrancov mieru 20",
+   "founder": "mestská",
+   "children": 76
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Lidické nám. 18",
+   "founder": "mestská",
+   "children": 73
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Jarná 4",
+   "founder": "mestská",
+   "children": 73
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Starozagorská 8",
+   "founder": "súkromná",
+   "children": 73
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Hrnčiarska 1",
+   "founder": "mestská",
+   "children": 70
+  },
+  {
+   "district": "Juh",
+   "address": "Žižkova 4",
+   "founder": "mestská",
+   "children": 67
+  },
+  {
+   "district": "Sever",
+   "address": "Park mládeže 4",
+   "founder": "mestská",
+   "children": 67
+  },
+  {
+   "district": "Myslava",
+   "address": "Za priekopou 57",
+   "founder": "mestská",
+   "children": 66
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Rumanova 4",
+   "founder": "mestská",
+   "children": 65
+  },
+  {
+   "district": "Západ",
+   "address": "Muškátová 7",
+   "founder": "cirkevná",
+   "children": 64
+  },
+  {
+   "district": "Barca",
+   "address": "Hečkova 13",
+   "founder": "mestská",
+   "children": 63
+  },
+  {
+   "district": "Krásna",
+   "address": "Rehoľná 2",
+   "founder": "cirkevná",
+   "children": 63
+  },
+  {
+   "district": "Sever",
+   "address": "Vencová 4",
+   "founder": "súkromná",
+   "children": 63
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Tatranská 10",
+   "founder": "súkromná",
+   "children": 61
+  },
+  {
+   "district": "Sídlisko Ťahanovce",
+   "address": "Belehradská 6",
+   "founder": "mestská",
+   "children": 60
+  },
+  {
+   "district": "Ťahanovce",
+   "address": "Želiarska 4",
+   "founder": "mestská",
+   "children": 60
+  },
+  {
+   "district": "Krásna",
+   "address": "Žiacka 18",
+   "founder": "mestská",
+   "children": 57
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Jiskrova 3",
+   "founder": "súkromná",
+   "children": 50
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Krosnianska 6",
+   "founder": "súkromná",
+   "children": 47
+  },
+  {
+   "district": "Sever",
+   "address": "Ťahanovské riadky 23",
+   "founder": "súkromná",
+   "children": 44
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Moyzesova 1039/22",
+   "founder": "súkromná",
+   "children": 44
+  },
+  {
+   "district": "Juh",
+   "address": "Alejová 1",
+   "founder": "súkromná",
+   "children": 40
+  },
+  {
+   "district": "Juh",
+   "address": "Štúrova 44",
+   "founder": "súkromná",
+   "children": 40
+  },
+  {
+   "district": "Kavečany",
+   "address": "Budanova 6",
+   "founder": "mestská",
+   "children": 40
+  },
+  {
+   "district": "Juh",
+   "address": "Turgenevova 38",
+   "founder": "mestská",
+   "children": 39
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Stará baštová 11",
+   "founder": "súkromná",
+   "children": 38
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Masarykova 19/A",
+   "founder": "mestská",
+   "children": 36
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Tajovského 10",
+   "founder": "cirkevná",
+   "children": 36
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Bielocerkevská 29",
+   "founder": "mestská",
+   "children": 35
+  },
+  {
+   "district": "Luník IX",
+   "address": "Podjavorinskej 1",
+   "founder": "súkromná",
+   "children": 35
+  },
+  {
+   "district": "Západ",
+   "address": "Zuzkin park 6",
+   "founder": "súkromná",
+   "children": 33
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Exnárova 10",
+   "founder": "cirkevná",
+   "children": 30
+  },
+  {
+   "district": "Barca",
+   "address": "Abovská 67/1",
+   "founder": "súkromná",
+   "children": 29
+  },
+  {
+   "district": "Košická Nová Ves",
+   "address": "Poľná 1",
+   "founder": "mestská",
+   "children": 29
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Starozagorská 8",
+   "founder": "súkromná",
+   "children": 29
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Kmeťova 23",
+   "founder": "súkromná",
+   "children": 28
+  },
+  {
+   "district": "Sídlisko Ťahanovce",
+   "address": "Juhoslovanská 2",
+   "founder": "cirkevná",
+   "children": 25
+  },
+  {
+   "district": "Sever",
+   "address": "Němcovej 1",
+   "founder": "súkromná",
+   "children": 24
+  },
+  {
+   "district": "Juh",
+   "address": "Dunajská 3",
+   "founder": "súkromná",
+   "children": 23
+  },
+  {
+   "district": "Poľov",
+   "address": "Kovaľská 12/A",
+   "founder": "mestská",
+   "children": 23
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Jelšová 12",
+   "founder": "súkromná",
+   "children": 21
+  },
+  {
+   "district": "Košická Nová Ves",
+   "address": "Poľná 1",
+   "founder": "súkromná",
+   "children": 21
+  },
+  {
+   "district": "Sever",
+   "address": "Komenského 73",
+   "founder": "súkromná",
+   "children": 21
+  },
+  {
+   "district": "Sídlisko Ťahanovce",
+   "address": "Čínska 24",
+   "founder": "mestská",
+   "children": 20
+  },
+  {
+   "district": "Západ",
+   "address": "Michalovská 43",
+   "founder": "súkromná",
+   "children": 20
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Komenského 3",
+   "founder": "súkromná",
+   "children": 19
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Moyzesova 9",
+   "founder": "súkromná",
+   "children": 19
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Jegorovovo námestie 5",
+   "founder": "súkromná",
+   "children": 18
+  },
+  {
+   "district": "Šebastovce",
+   "address": "Repíková 58",
+   "founder": "mestská",
+   "children": 18
+  },
+  {
+   "district": "Sever",
+   "address": "Alešovo nábrežie 6",
+   "founder": "súkromná",
+   "children": 17
+  },
+  {
+   "district": "Džungľa",
+   "address": "Severné nábrežie 20",
+   "founder": "súkromná",
+   "children": 16
+  },
+  {
+   "district": "Sever",
+   "address": "Mánesova 23",
+   "founder": "súkromná",
+   "children": 16
+  },
+  {
+   "district": "Sever",
+   "address": "Watsonova 2",
+   "founder": "mestská",
+   "children": 16
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Napájadlá 2768/18",
+   "founder": "súkromná",
+   "children": 14
+  },
+  {
+   "district": "Juh",
+   "address": "Srbská 6",
+   "founder": "súkromná",
+   "children": 9
+  }
+ ],
+ "primary": [
+  {
+   "district": "Nad jazerom",
+   "address": "Galaktická 9",
+   "founder": "súkromná",
+   "children": 913
+  },
+  {
+   "district": "Juh",
+   "address": "Staničná 13",
+   "founder": "mestská",
+   "children": 786
+  },
+  {
+   "district": "Sever",
+   "address": "Hroncova 23",
+   "founder": "mestská",
+   "children": 772
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Nám. L. Novomeského 2",
+   "founder": "mestská",
+   "children": 769
+  },
+  {
+   "district": "Sídlisko Ťahanovce",
+   "address": "Belehradská 21",
+   "founder": "mestská",
+   "children": 732
+  },
+  {
+   "district": "Západ",
+   "address": "Bernolákova 18",
+   "founder": "cirkevná",
+   "children": 712
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Park Angelinum 8",
+   "founder": "mestská",
+   "children": 697
+  },
+  {
+   "district": "Luník IX",
+   "address": "Ľ. Podjavorinskej 1",
+   "founder": "mestská",
+   "children": 686
+  },
+  {
+   "district": "Západ",
+   "address": "Bernolákova 16",
+   "founder": "mestská",
+   "children": 672
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Janigova 2",
+   "founder": "mestská",
+   "children": 624
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Maurerova 21",
+   "founder": "mestská",
+   "children": 622
+  },
+  {
+   "district": "Západ",
+   "address": "Kežmarská 28",
+   "founder": "mestská",
+   "children": 621
+  },
+  {
+   "district": "Juh",
+   "address": "Požiarnická 3",
+   "founder": "mestská",
+   "children": 604
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Družicová 4",
+   "founder": "mestská",
+   "children": 589
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Drábova 3",
+   "founder": "mestská",
+   "children": 589
+  },
+  {
+   "district": "Západ",
+   "address": "Kežmarská 30",
+   "founder": "mestská",
+   "children": 586
+  },
+  {
+   "district": "Západ",
+   "address": "Trebišovská 10",
+   "founder": "mestská",
+   "children": 570
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Lechkého 4",
+   "founder": "mestská",
+   "children": 558
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Krosnianska 2",
+   "founder": "mestská",
+   "children": 555
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Fábryho 44",
+   "founder": "mestská",
+   "children": 522
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Dneperská 1",
+   "founder": "súkromná",
+   "children": 487
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Masarykova 19/A",
+   "founder": "mestská",
+   "children": 442
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Krosnianska 4",
+   "founder": "mestská",
+   "children": 430
+  },
+  {
+   "district": "Západ",
+   "address": "Považská 12",
+   "founder": "mestská",
+   "children": 430
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Jenisejská 22",
+   "founder": "mestská",
+   "children": 414
+  },
+  {
+   "district": "Sever",
+   "address": "Polianska 1",
+   "founder": "mestská",
+   "children": 407
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Čordákova 50",
+   "founder": "cirkevná",
+   "children": 397
+  },
+  {
+   "district": "Sídlisko Ťahanovce",
+   "address": "Bruselská 18",
+   "founder": "mestská",
+   "children": 387
+  },
+  {
+   "district": "Sever",
+   "address": "Tomášikova 31",
+   "founder": "mestská",
+   "children": 385
+  },
+  {
+   "district": "Juh",
+   "address": "Gemerská 2",
+   "founder": "mestská",
+   "children": 376
+  },
+  {
+   "district": "Juh",
+   "address": "Užhorodská 39",
+   "founder": "mestská",
+   "children": 364
+  },
+  {
+   "district": "Šaca",
+   "address": "Mládežnícka 3",
+   "founder": "mestská",
+   "children": 354
+  },
+  {
+   "district": "Krásna",
+   "address": "Rehoľná 2",
+   "founder": "cirkevná",
+   "children": 308
+  },
+  {
+   "district": "Barca",
+   "address": "Abovská 36",
+   "founder": "mestská",
+   "children": 302
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Bukovecká 17",
+   "founder": "mestská",
+   "children": 289
+  },
+  {
+   "district": "Západ",
+   "address": "Petzvalova 4",
+   "founder": "súkromná",
+   "children": 283
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Kuzmányho 6",
+   "founder": "mestská",
+   "children": 248
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Galaktická 9",
+   "founder": "súkromná",
+   "children": 228
+  },
+  {
+   "district": "Sídlisko Ťahanovce",
+   "address": "Juhoslovanská 2",
+   "founder": "cirkevná",
+   "children": 219
+  },
+  {
+   "district": "Ťahanovce",
+   "address": "Želiarska 4",
+   "founder": "mestská",
+   "children": 213
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Starozagorská 8",
+   "founder": "mestská",
+   "children": 192
+  },
+  {
+   "district": "Dargovských hrdinov",
+   "address": "Postupimská 37",
+   "founder": "mestská",
+   "children": 185
+  },
+  {
+   "district": "Západ",
+   "address": "Trieda SNP 104",
+   "founder": "súkromná",
+   "children": 179
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Palackého 14",
+   "founder": "súkromná",
+   "children": 175
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Štúrova 1391/21",
+   "founder": "súkromná",
+   "children": 149
+  },
+  {
+   "district": "Západ",
+   "address": "Ulica slobody 1",
+   "founder": "mestská",
+   "children": 149
+  },
+  {
+   "district": "Západ",
+   "address": "Slobody 1",
+   "founder": "súkromná",
+   "children": 132
+  },
+  {
+   "district": "Nad jazerom",
+   "address": "Polárna 1",
+   "founder": "súkromná",
+   "children": 128
+  },
+  {
+   "district": "Staré Mesto",
+   "address": "Masarykova 1667/2",
+   "founder": "súkromná",
+   "children": 91
+  },
+  {
+   "district": "Sídlisko KVP",
+   "address": "Starozagorská 8",
+   "founder": "súkromná",
+   "children": 69
+  },
+  {
+   "district": "Košická Nová Ves",
+   "address": "Poľná 1",
+   "founder": "súkromná",
+   "children": 63
+  }
+ ],
+ "by_district": {
+  "Kavečany": {
+   "kindergartens": 1,
+   "kg_children": 40,
+   "kg_capacity": 35,
+   "kg_refused": 0,
+   "primary": 0,
+   "primary_children": 0
+  },
+  "Ťahanovce": {
+   "kindergartens": 1,
+   "kg_children": 60,
+   "kg_capacity": 65,
+   "kg_refused": 0,
+   "primary": 1,
+   "primary_children": 213
+  },
+  "Sever": {
+   "kindergartens": 12,
+   "kg_children": 588,
+   "kg_capacity": 725,
+   "kg_refused": 0,
+   "primary": 3,
+   "primary_children": 1564
+  },
+  "Staré Mesto": {
+   "kindergartens": 16,
+   "kg_children": 1025,
+   "kg_capacity": 1035,
+   "kg_refused": 93,
+   "primary": 7,
+   "primary_children": 2571
+  },
+  "Lorinčík": {
+   "kindergartens": 0,
+   "kg_children": 0,
+   "kg_capacity": 0,
+   "kg_refused": 0,
+   "primary": 0,
+   "primary_children": 0
+  },
+  "Pereš": {
+   "kindergartens": 0,
+   "kg_children": 0,
+   "kg_capacity": 0,
+   "kg_refused": 0,
+   "primary": 0,
+   "primary_children": 0
+  },
+  "Myslava": {
+   "kindergartens": 1,
+   "kg_children": 66,
+   "kg_capacity": 75,
+   "kg_refused": 0,
+   "primary": 0,
+   "primary_children": 0
+  },
+  "Západ": {
+   "kindergartens": 14,
+   "kg_children": 1244,
+   "kg_capacity": 1427,
+   "kg_refused": 3,
+   "primary": 10,
+   "primary_children": 4334
+  },
+  "Dargovských hrdinov": {
+   "kindergartens": 12,
+   "kg_children": 903,
+   "kg_capacity": 1182,
+   "kg_refused": 14,
+   "primary": 5,
+   "primary_children": 2314
+  },
+  "Košická Nová Ves": {
+   "kindergartens": 2,
+   "kg_children": 50,
+   "kg_capacity": 86,
+   "kg_refused": 0,
+   "primary": 1,
+   "primary_children": 63
+  },
+  "Barca": {
+   "kindergartens": 2,
+   "kg_children": 92,
+   "kg_capacity": 102,
+   "kg_refused": 8,
+   "primary": 1,
+   "primary_children": 302
+  },
+  "Šebastovce": {
+   "kindergartens": 1,
+   "kg_children": 18,
+   "kg_capacity": 24,
+   "kg_refused": 1,
+   "primary": 0,
+   "primary_children": 0
+  },
+  "Krásna": {
+   "kindergartens": 2,
+   "kg_children": 120,
+   "kg_capacity": 118,
+   "kg_refused": 0,
+   "primary": 1,
+   "primary_children": 308
+  },
+  "Nad jazerom": {
+   "kindergartens": 6,
+   "kg_children": 687,
+   "kg_capacity": 914,
+   "kg_refused": 0,
+   "primary": 7,
+   "primary_children": 3048
+  },
+  "Juh": {
+   "kindergartens": 12,
+   "kg_children": 922,
+   "kg_capacity": 1081,
+   "kg_refused": 15,
+   "primary": 4,
+   "primary_children": 2130
+  },
+  "Šaca": {
+   "kindergartens": 1,
+   "kg_children": 129,
+   "kg_capacity": 150,
+   "kg_refused": 0,
+   "primary": 1,
+   "primary_children": 354
+  },
+  "Poľov": {
+   "kindergartens": 1,
+   "kg_children": 23,
+   "kg_capacity": 40,
+   "kg_refused": 0,
+   "primary": 0,
+   "primary_children": 0
+  },
+  "Sídlisko Ťahanovce": {
+   "kindergartens": 7,
+   "kg_children": 578,
+   "kg_capacity": 900,
+   "kg_refused": 0,
+   "primary": 3,
+   "primary_children": 1338
+  },
+  "Sídlisko KVP": {
+   "kindergartens": 8,
+   "kg_children": 777,
+   "kg_capacity": 931,
+   "kg_refused": 6,
+   "primary": 6,
+   "primary_children": 2429
+  },
+  "Džungľa": {
+   "kindergartens": 1,
+   "kg_children": 16,
+   "kg_capacity": 28,
+   "kg_refused": 0,
+   "primary": 0,
+   "primary_children": 0
+  },
+  "Vyšné Opátske": {
+   "kindergartens": 0,
+   "kg_children": 0,
+   "kg_capacity": 0,
+   "kg_refused": 0,
+   "primary": 0,
+   "primary_children": 0
+  },
+  "Luník IX": {
+   "kindergartens": 2,
+   "kg_children": 154,
+   "kg_capacity": 168,
+   "kg_refused": 0,
+   "primary": 1,
+   "primary_children": 686
+  }
+ }
+}

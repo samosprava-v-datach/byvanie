@@ -1,0 +1,37 @@
+/* The map of the 22 boroughs and their pages. Blue: stronger colour = higher value. Orange: a fall. */
+:root {
+  --c0: color-mix(in srgb, var(--brand) 22%, var(--bg)); --c1: color-mix(in srgb, var(--brand) 44%, var(--bg)); --c2: color-mix(in srgb, var(--brand) 68%, var(--bg)); --c3: var(--brand); --c4: color-mix(in srgb, var(--brand) 48%, var(--ink));
+  --fall: light-dark(#c2701f, #dd9a55); --d1: color-mix(in srgb, var(--fall) 45%, var(--bg)); --d2: var(--fall);
+  --ground: light-dark(#fafbfc, #171d24); --water: light-dark(#4aa3d8, #3f86b5); --border: light-dark(#ffffff, #171d24);
+}
+.d1 { --fill: var(--d1); } .d2 { --fill: var(--d2); }
+/* The city is tall, so the box is narrower than the page. */
+.map { position: relative; max-width: 600px; border: 1px solid var(--line); overflow: hidden; background: var(--ground); }
+.map svg { display: block; width: 100%; user-select: none; --zoom: 1; }
+.map .river { fill: none; stroke: var(--water); stroke-width: 3px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.district { stroke: var(--border); stroke-width: 2px; vector-effect: non-scaling-stroke; cursor: pointer; transition: opacity .15s; }
+.district:hover { opacity: .88; }
+.district.chosen { stroke: var(--ink); stroke-width: 4px; }
+[data-mode=flats] .district { fill: var(--flats); } [data-mode=pop] .district { fill: var(--pop); } [data-mode=age] .district { fill: var(--age); } [data-mode=schools] .district { fill: var(--schools); }
+/* --from is the zoom at which the name has enough room. The sizes are in page.py too (LABEL_SIZES). */
+.map text { --at: var(--from); font-size: calc(24px / var(--zoom)); font-weight: 600; fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--ground); stroke-width: calc(5px / var(--zoom)); pointer-events: none; opacity: calc(var(--zoom) - var(--at) + 1); }
+.districts td:first-child { min-width: 104px; }
+.meta { display: block; color: var(--muted); font-size: 14px; }
+.ages { margin-top: 18px; } .ages li { display: grid; grid-template-columns: 84px 1fr 64px; gap: 12px; align-items: center; padding: 3px 0; } .ages b { text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; }
+.bars { margin-top: 18px; } .bars li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 138px; gap: 12px; align-items: center; padding: 5px 0; } .bars b { text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.crumb { font-size: 16px; color: var(--muted); margin-bottom: 10px; }
+.locator-grid { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 28px 36px; align-items: start; }
+.locator svg { display: block; width: 100%; height: auto; }
+.loc-other { fill: var(--t7); stroke: var(--bg); stroke-width: 2px; vector-effect: non-scaling-stroke; transition: fill .15s; }
+.loc-other:hover { fill: var(--t4); }
+.loc-active { fill: var(--brand); stroke: var(--ink); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.district-links { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.district-links a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; font-size: 15px; }
+.district-links a:hover { border-color: var(--brand); background: var(--t7); }
+.district-links a[aria-current="page"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-weight: 700; }
+@media (max-width: 760px) {
+  .locator-grid { grid-template-columns: 1fr; }
+  .map text { --at: var(--from-phone); font-size: calc(36px / var(--zoom)); stroke-width: calc(8px / var(--zoom)); }
+  .bars li { grid-template-columns: minmax(0, 1fr) 138px; gap: 2px 12px; } .bars .track { grid-row: 2; grid-column: 1 / -1; }
+  th, td { padding-left: 10px; font-size: 15px; }
+}

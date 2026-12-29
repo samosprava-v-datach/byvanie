@@ -268,7 +268,7 @@ def render(data: dict, rentals: dict, schools: dict, places: dict) -> str:
 <p id="pocet" aria-live="polite">{plural(len(streets["listed"]), "ulica", "ulice", "ulíc")}</p>
 <table class="streets"><thead><tr><th>Ulica</th><th>Obyvatelia</th><th>Deti</th><th>Seniori</th></tr></thead><tbody id="zoznam">{street_rows}</tbody></table>
 <p class="more"><button type="button" id="viac" hidden>Zobraziť všetky ulice</button></p>
-<p class="note">Za deti považujeme obyvateľov v predproduktívnom veku, za seniorov obyvateľov v poproduktívnom veku. Presné vekové hranice mesto pri týchto údajoch neuvádza. Do zoznamu sme nezaradili {plural(streets["small"].get("streets", 0), "ulicu", "ulice", "ulíc")} s menej ako 50 obyvateľmi, aby sa nedali spoznať jednotlivé domácnosti. Ďalších {num(streets["without_address"])} ľudí má trvalý pobyt v Trnave bez uvedenej ulice.</p>
+<p class="note">Za deti považujeme obyvateľov v predproduktívnom veku, za seniorov obyvateľov v poproduktívnom veku. Presné vekové hranice mesto pri týchto údajoch neuvádza. V stĺpci Obyvatelia sú len ľudia s trvalým pobytom, podiely zahŕňajú aj prechodný pobyt. Do zoznamu sme nezaradili {plural(streets["small"].get("streets", 0), "ulicu", "ulice", "ulíc")} s menej ako 50 obyvateľmi, aby sa nedali spoznať jednotlivé domácnosti. Ďalších {num(streets["without_address"])} ľudí má trvalý pobyt v Trnave bez uvedenej ulice.</p>
 </section>
 
 <section id="metodika" class="text">

@@ -288,7 +288,7 @@ def render(data: dict, schools: dict, places: dict) -> str:
 
 <section>
 <h2>Koľko bytov vlastní mesto</h2>
-<p>K {day(date.fromisoformat(owned["date"]))} spravoval Bytový podnik mesta Košice <strong>{num(owned["total"])} obecných bytov</strong>. Sociálnych bytov bolo {num(owned["social"])}, takzvaných hybridných {num(owned["mixed"])} a ostatných {num(owned["other"])}. Hybridné byty sú v domoch, kde časť bytov patrí mestu a časť súkromným vlastníkom.</p>
+<p>K {day(date.fromisoformat(owned["date"]))} spravoval Bytový podnik mesta Košice <strong>{num(owned["total"])} obecných bytov</strong>. Sociálnych bytov bolo {num(owned["social"])}, takzvaných hybridných {num(owned["mixed"])} a ostatných {num(owned["other"])}.</p>
 <p>V roku 2018 mesto <a href="{SOCIAL_FLATS}">previedlo 110 sociálnych bytov</a> do vlastníctva mestskej časti Luník IX.</p>
 <p class="note">Zdroj: <a href="{owned["source"]}">výročná správa Bytového podniku mesta Košice za rok {owned["date"][:4]}</a>, strana 4.</p>
 </section>
@@ -298,7 +298,7 @@ def render(data: dict, schools: dict, places: dict) -> str:
 <p>V rokoch {decade[0]["year"]} až {last["year"]} {"zomrelo" if natural < 0 else "sa narodilo"} o <strong>{num(abs(natural))} ľudí</strong> viac, ako {"sa narodilo" if natural < 0 else "zomrelo"}. {"Odsťahovalo" if moved < 0 else "Prisťahovalo"} sa o <strong>{num(abs(moved))} ľudí</strong> viac, ako sa {"prisťahovalo" if moved < 0 else "odsťahovalo"}.{f" Medzi sčítaniami v rokoch {FIRST} a {LAST} obyvateľov ubudlo v {len(shrinking)} z {len(districts)} mestských častí, najviac v mestskej časti {escape(shrinking[0]['name'])} ({signed(difference(residents(shrinking[0])))})." if shrinking else ""}</p>
 <p class="key"><span class="b">narodení mínus zomrelí</span><span class="a">prisťahovaní mínus odsťahovaní</span></p>
 {movement_chart(people)}
-<p class="note">Stĺpec pod čiarou znamená úbytok obyvateľov. V rokoch 2011 a 2021 sa počet obyvateľov zmenil aj preto, že ho štatistici spresnili podľa sčítania. Zdroj: {STATISTICS}, roky {people[0]["year"]} až {last["year"]}.</p>
+<p class="note">Stĺpec pod čiarou znamená úbytok obyvateľov. V rokoch 2001, 2011 a 2021 sa počet obyvateľov zmenil aj preto, že ho štatistici spresnili podľa sčítania. Zdroj: {STATISTICS}, roky {people[0]["year"]} až {last["year"]}.</p>
 {people_table}
 </section>
 
@@ -453,7 +453,7 @@ def render_district(d: dict, data: dict, schools: dict, places: dict) -> str:
 
 def summary(folder: Path) -> tuple[str, int]:
     """The figure on the overview of cities."""
-    return f"nové byty v rokoch {FIRST} až {LAST}", difference(flats(json.loads((folder / "housing.json").read_text("utf-8"))))
+    return f"nárast počtu bytov medzi sčítaniami v rokoch {FIRST} a {LAST}", difference(flats(json.loads((folder / "housing.json").read_text("utf-8"))))
 
 
 def pages(folder: Path) -> dict[str, Page]:

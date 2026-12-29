@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common import statdata, town  # noqa: E402
+from common.charts import dec, pct_growth, share  # noqa: E402
 from common.checks import Rejected  # noqa: E402
 from common.city import City  # noqa: E402
 
@@ -56,8 +57,11 @@ class Page(unittest.TestCase):
         self.assertIn("Obyvateľov s trvalým pobytom za ten čas ubudlo <strong>500</strong> (−17\u00a0%)", html)
         self.assertIn("zomrelo o 100 obyvateľov viac", html)
         self.assertNotIn("Ulica <", html)
-        self.assertIn('<td>109</td><td data-l="Deti">4\u00a0%</td><td data-l="Seniori">9\u00a0%</td>', html)  # of 200 people in the age groups
+        self.assertIn('<td>109</td><td data-l="Deti">5\u00a0%</td><td data-l="Seniori">9\u00a0%</td>', html)  # of 200 people in the age groups
         self.assertNotIn("Časť <", html)
+
+    def test_halves_are_rounded_up(self):
+        self.assertEqual((share(25, 200), share(1, 3), pct_growth(200, 225), pct_growth(200, 175), dec(34.25)), (13, 33, 13, -13, "34,3"))
 
     def test_classes_of_the_map_never_overlap(self):
         for values in ([12] * 10, [0, 0, 0, 1], list(range(50))):

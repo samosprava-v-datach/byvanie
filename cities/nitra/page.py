@@ -19,6 +19,7 @@ TOWN = Town(
     streets_source=f'<a href="{LEXICON}">Štatistický lexikón obcí SR 2021</a>. Novšie údaje za časti mesta sme nenašli. '
                    f'Hranice častí na mape sú z roku 2010 z <a href="{BORDERS}">Registra základných sídelných jednotiek</a>',
     place=("časť mesta", "časť mesta", "časti mesta", "častí mesta"), places_heading="Vaša časť mesta",
+    age_limits="Za deti považujeme obyvateľov vo veku 0 až 14 rokov, za seniorov obyvateľov vo veku 65 a viac rokov.",
 )
 REPORT = "https://www.stitare.sk/modules/file_storage/download.php?file=93232b72%7C658&amp;inline=1"
 BORDER_CHANGE = f"""<section>

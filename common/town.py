@@ -35,6 +35,11 @@ class Town:
     streets_source: str  # HTML, where the residents by place are from
     place: tuple[str, str, str, str] = ("ulica", "ulicu", "ulice", "ulíc")  # 1 is, 1 (whom), 2 are, 5 are
     places_heading: str = "Vaša ulica"
+    age_limits: str = (
+        "Za deti považujeme obyvateľov v predproduktívnom veku, za seniorov obyvateľov v poproduktívnom veku. Presné vekové hranice mesto neuvádza, "
+        "preto podiel seniorov neporovnávajte s podielom ľudí vo veku 65 a viac rokov za celé mesto. "
+        "V stĺpci Obyvatelia sú len ľudia s trvalým pobytom, podiely zahŕňajú aj prechodný pobyt."
+    )
 
 
 # Data
@@ -200,6 +205,7 @@ def places_section(town: Town, data: dict) -> str:
     rows = "".join(
         f'<tr><td>{escape(n)}</td><td>{num(r)}</td><td data-l="Deti">{share(k, c)}\u00a0%</td><td data-l="Seniori">{share(s, c)}\u00a0%</td></tr>'
         for n, r, k, s, c in streets["listed"])
+    kids, seniors, everyone = (sum(row[i] for row in streets["listed"]) for i in (2, 3, 4))
     small = streets["small"].get("streets", 0)
     left_out = (f" Do zoznamu sme nezaradili {plural(small, whom, few, many)} s menej ako 50 obyvateľmi, aby sa nedali spoznať jednotlivé domácnosti."
                 if small else "")
@@ -214,7 +220,7 @@ def places_section(town: Town, data: dict) -> str:
 <p id="pocet" aria-live="polite">{plural(len(streets["listed"]), one, few, many)}</p>
 <table class="streets"><thead><tr><th>{capital(one)}</th><th>Obyvatelia</th><th>Deti</th><th>Seniori</th></tr></thead><tbody id="zoznam">{rows}</tbody></table>
 <p class="more"><button type="button" id="viac" hidden>Zobraziť všetky</button></p>
-<p class="note">Stav k {day(date.fromisoformat(streets.get("date", data["updated"])))}. Zdroj: {town.streets_source}. Za deti považujeme obyvateľov v predproduktívnom veku, za seniorov obyvateľov v poproduktívnom veku.{left_out}{nowhere}</p>
+<p class="note">Stav k {day(date.fromisoformat(streets.get("date", data["updated"])))}. Zdroj: {town.streets_source}. {town.age_limits} V celom zozname tvoria deti {share(kids, everyone)}\u00a0% a seniori {share(seniors, everyone)}\u00a0%.{left_out}{nowhere}</p>
 </section>"""
 
 
@@ -244,7 +250,7 @@ def render(town: Town, data: dict, schools: dict, places: dict, extra: str = "")
   <div><dt>obyvateľov s trvalým pobytom na konci roka {last["year"]}</dt><dd>{num(last["residents"])}</dd></div>
   <div><dt>narodených detí v roku {last["year"]}</dt><dd>{num(last["born"])}</dd></div>
 </dl>
-<p class="note">Príčiny z týchto údajov nevyčítate. Nový byt môže byť prázdny alebo prenajatý a ľudia, ktorí {town.inside} bývajú bez trvalého pobytu, v počte obyvateľov chýbajú.</p>
+<p class="note">Príčiny z týchto údajov nevyčítate. Rozdiel medzi sčítaniami nie je počet dokončených bytov. Byt môže byť prázdny alebo prenajatý a ľudia, ktorí {town.inside} bývajú bez trvalého pobytu, v počte obyvateľov chýbajú.</p>
 </div>
 
 <section>
@@ -281,7 +287,7 @@ def render(town: Town, data: dict, schools: dict, places: dict, extra: str = "")
 <section id="metodika" class="text">
 <h2>Ako údaje čítať</h2>
 <ul>
-  <li><strong>Počet bytov.</strong> Údaje sú zo sčítaní a zahŕňajú všetky byty, obývané aj prázdne. Rozdiel medzi sčítaniami nie je počet dokončených bytov, lebo niektoré byty medzitým zanikli alebo sa začali používať inak. Staršie sčítania platia pre hranice, ktoré malo mesto v tom čase.</li>
+  <li><strong>Počet bytov.</strong> Údaje sú zo sčítaní a zahŕňajú všetky byty, obývané aj prázdne. Rozdiel medzi sčítaniami nie je počet dokončených bytov, lebo niektoré byty medzitým zanikli alebo sa začali používať inak a mohol sa zmeniť aj spôsob, akým sa byty sčítavali. Staršie sčítania platia pre hranice, ktoré malo mesto v tom čase.</li>
   <li><strong>Obyvatelia.</strong> Počítame ľudí s trvalým pobytom {town.inside}. Počty za celé mesto sú zo Štatistického úradu SR a môžu sa líšiť od evidencie mesta.</li>
   {PRIVACY}
 </ul>
@@ -291,7 +297,7 @@ def render(town: Town, data: dict, schools: dict, places: dict, extra: str = "")
 def summary(folder: Path) -> tuple[str, int]:
     """The figure on the overview of cities."""
     flats = {r["year"]: r["flats"] for r in json.loads((folder / "housing.json").read_text("utf-8"))["flats"]}
-    return f"nové byty v rokoch {FIRST} až {LAST}", flats[LAST] - flats[FIRST]
+    return f"nárast počtu bytov medzi sčítaniami v rokoch {FIRST} a {LAST}", flats[LAST] - flats[FIRST]
 
 
 def pages(town: Town, folder: Path, extra: str = "") -> dict[str, Page]:

@@ -1752,7 +1752,7 @@
   {
    "district": "Nové Mesto",
    "address": "Námestie generála Viesta",
-   "founder": "mestská",
+   "founder": "štátna",
    "children": 59
   },
   {
@@ -2666,7 +2666,7 @@
   {
    "district": "Petržalka",
    "address": "Pankúchova 6",
-   "founder": "mestská",
+   "founder": "krajská",
    "children": 330
   },
   {
@@ -2690,7 +2690,7 @@
   {
    "district": "Staré Mesto",
    "address": "Dunajská 13",
-   "founder": "mestská",
+   "founder": "krajská",
    "children": 257
   },
   {
@@ -2708,7 +2708,7 @@
   {
    "district": "Ružinov",
    "address": "Košická",
-   "founder": "mestská",
+   "founder": "štátna",
    "children": 220
   },
   {
@@ -2762,7 +2762,7 @@
   {
    "district": "Ružinov",
    "address": "Ostredková 10",
-   "founder": "mestská",
+   "founder": "krajská",
    "children": 140
   },
   {
@@ -2792,7 +2792,7 @@
   {
    "district": "Ružinov",
    "address": "Novohradská 3",
-   "founder": "mestská",
+   "founder": "štátna",
    "children": 111
   },
   {

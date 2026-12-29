@@ -1,4 +1,1 @@
 @import "../streets.css";
-
-/* In the usual corner the buttons cover Opatová on a phone. Here is only countryside. */
-.zoom { inset: auto auto 10px 10px; }

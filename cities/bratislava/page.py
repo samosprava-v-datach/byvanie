@@ -5,6 +5,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+from common import statdata
 from common.charts import ages_chart, bars, columns, day, dec, num, pct_growth, places_chart, plural, share, signed, table, young_chart
 from common.city import City, Page
 from common.texts import PRIVACY
@@ -12,7 +13,7 @@ from common.texts import PRIVACY
 CATALOGUE = "https://data.bratislava.sk/"
 CITY = City(
     slug="bratislava", name="Bratislava", genitive="Bratislavy",
-    sources=f'<a href="{CATALOGUE}">Open Data Bratislava</a> (CC BY 4.0), <a href="https://skoly-obce.cvtisr.sk/">CVTI SR</a> a '
+    sources=f'<a href="{CATALOGUE}">Open Data Bratislava</a> (CC BY 4.0), <a href="{statdata.SOURCE}">Štatistický úrad SR</a> (CC BY 4.0), <a href="https://skoly-obce.cvtisr.sk/">CVTI SR</a> a '
             '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL)',
 )
 # Choropleth class cutoffs (5 buckets: 0..4) tailored to the 17 Bratislava districts
@@ -257,6 +258,7 @@ def render(data: dict, schools: dict, places: dict) -> str:
 
     youngest = min(districts, key=lambda d: d["mean_age_2021"])
     oldest = max(districts, key=lambda d: d["mean_age_2021"])
+    most = [d["name"] for d in sorted(districts, key=lambda d: -d["flats_growth"])[:3]]
     fastest_flats = max(districts, key=lambda d: pct_growth(d["flats_2011"], d["flats_2021"]))
 
     return f"""<div class="wrap intro">
@@ -272,12 +274,12 @@ def render(data: dict, schools: dict, places: dict) -> str:
 
 <section>
 <h2>Ako pribúdajú byty</h2>
-<p>V roku 2011 bolo v Bratislave {num(flats_2011)} bytov, o desať rokov neskôr už <strong>{num(flats_2021)}</strong>. Najviac ich pribudlo v Ružinove, Novom Meste a Petržalke. V pomere k pôvodnému počtu bytov najrýchlejšie rástla mestská časť {escape(fastest_flats["name"])} (+{pct_growth(fastest_flats["flats_2011"], fastest_flats["flats_2021"])}\u00a0%).</p>
+<p>V roku 2011 bolo v Bratislave {num(flats_2011)} bytov, o desať rokov neskôr už <strong>{num(flats_2021)}</strong>. Najviac ich pribudlo v mestských častiach {escape(most[0])}, {escape(most[1])} a {escape(most[2])}. V pomere k pôvodnému počtu bytov najrýchlejšie rástla mestská časť {escape(fastest_flats["name"])} (+{pct_growth(fastest_flats["flats_2011"], fastest_flats["flats_2021"])}\u00a0%).</p>
 {stock_chart(stock)}
 {stock_table}
 <h3>Koľko bytov pribudlo v mestských častiach (2011 až 2021)</h3>
 {bars(growth_bars)}
-<p class="note">Zdroj: Open Data Bratislava, súbor Vývoj bytového fondu v obciach BSK, sčítania z rokov 1980 až 2021.</p>
+<p class="note">Počítame všetky byty, aj neobývané. Zdroj: <a href="{statdata.SOURCE}">Štatistický úrad SR, STATdata</a>, sčítania z rokov 1980 až 2021.</p>
 </section>
 
 <section>
@@ -334,7 +336,7 @@ def render(data: dict, schools: dict, places: dict) -> str:
 <h2>Ako údaje čítať</h2>
 <ul>
   <li><strong>Mestské časti namiesto ulíc.</strong> Počty obyvateľov podľa ulíc Bratislava pre ochranu osobných údajov nezverejňuje. Povolenia a kolaudácie vydáva 17 mestských častí a spoločný otvorený zoznam nemajú.</li>
-  <li><strong>Počet bytov.</strong> Údaje sú zo sčítaní obyvateľov, domov a bytov v rokoch 1980 až 2021, ako ich zverejňuje portál Open Data Bratislava. Portál má aj odhady na roky 2031 až 2051, tie sme do grafov nezaradili.</li>
+  <li><strong>Počet bytov.</strong> Údaje sú zo sčítaní obyvateľov, domov a bytov v rokoch 1980 až 2021 a zahŕňajú všetky byty, obývané aj prázdne. Za mestské časti sú dostupné od roku 1991. Mesto na portáli Open Data Bratislava uvádza do roku 2011 len obývané byty, ale za rok 2021 všetky, preto sme použili údaje Štatistického úradu SR.</li>
   <li><strong>Obyvatelia.</strong> Počítame ľudí s trvalým pobytom v Bratislave. V skutočnosti v meste žije viac ľudí, lebo niektorí tu trvalý pobyt prihlásený nemajú.</li>
   <li><strong>Škôlky a školy.</strong> Počty miest a zamietnutých žiadostí sme sčítali za všetkých 17 mestských častí z portálu Školy-obce (CVTI SR).</li>
   {PRIVACY}

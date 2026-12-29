@@ -94,7 +94,7 @@ def overview(cities: list[tuple[City, tuple[str, int], dict]], updated: date) ->
 <h1>Byty a obyvatelia miest</h1>
 <p class="lead">Pozrite si, koľko bytov v meste pribudlo, kto v ňom býva a koľko detí tam chodí do škôlok a škôl. Každé mesto má vlastnú stránku.</p>
 <dl class="figures">{figures}</dl>
-<p class="note">Počty nových bytov v Trnave a Bratislave s inými mestami neporovnávajte. V Trnave ide o byty v bytových domoch, ktoré stavebný úrad povolil užívať, v ostatných mestách o rozdiel medzi dvoma sčítaniami. Bratislava pri roku 2011 uvádza len obývané byty, ostatné mestá všetky.</p>
+<p class="note">Počet nových bytov v Trnave s inými mestami neporovnávajte. V Trnave ide o byty v bytových domoch, ktoré stavebný úrad povolil užívať, v ostatných mestách o rozdiel medzi dvoma sčítaniami.</p>
 </div>
 
 <section>

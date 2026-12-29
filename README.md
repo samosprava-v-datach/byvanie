@@ -98,8 +98,8 @@ residents are not listed.
 - **Bratislava.** The city does not publish residents by street, and its 17 building offices have
   no common export of permits. Flats, residents and mean age are from the censuses.
 - **New flats.** Trnava has approvals for use, the other cities the difference between two censuses.
-  Bratislava counts only occupied flats in 2011 but all flats in 2021, so its increase is too high.
-  The six other cities count all flats in both years and can be compared with each other.
+  These seven count all flats, empty ones too, and can be compared with each other. Do not use the
+  flats from Open Data Bratislava: until 2011 they are only the occupied ones, in 2021 all of them.
   Kindergartens can be compared everywhere, their source is the same.
 - **Košice.** Mean age is compared with 2001, because older values of the boroughs in STATdata do
   not connect with the later ones. Censuses of the boroughs start in 1991.

@@ -44,8 +44,8 @@ def movement_chart(people: list[dict], running: int) -> str:
 def map_section(data: dict, places: dict, schools: dict, first: int) -> str:
     level = lambda kind, value: sum(value >= limit for limit in CLASSES[kind])
     listed = {}
-    for name, residents, kids, seniors in data["streets"]["listed"]:
-        listed[street_key(name)] = (name, residents, share(kids, residents), share(seniors, residents))
+    for name, residents, kids, seniors, counted in data["streets"]["listed"]:
+        listed[street_key(name)] = (name, residents, share(kids, counted), share(seniors, counted))
     drawn = "".join(
         f"<path class=\"street\" d=\"{places['streets'][key]}\" data-text=\"{escape(name)}: {num(residents)} obyvateľov, deti {kids} %, seniori {seniors} %\""
         f" data-k=\"{level('kids', kids)}\" data-s=\"{level('seniors', seniors)}\"/>"
@@ -206,8 +206,8 @@ def render(data: dict, rentals: dict, schools: dict, places: dict) -> str:
         [[str(p["year"])] + [num(p[k]) for k in ("residents", "born", "died", "arrived", "left")] for p in reversed(people)])
     projects = "".join(f"<tr><td>{p['year']}</td><td title=\"{escape(p['name'])}\">{escape(short(p['name']))}</td><td>{num(p['flats'])}</td></tr>" for p in large)
     street_rows = "".join(
-        f"<tr><td>{escape(n)}</td><td>{num(r)}</td><td data-l=\"Deti\">{share(k, r)}\u00a0%</td><td data-l=\"Seniori\">{share(s, r)}\u00a0%</td></tr>"
-        for n, r, k, s in streets["listed"])
+        f"<tr><td>{escape(n)}</td><td>{num(r)}</td><td data-l=\"Deti\">{share(k, c)}\u00a0%</td><td data-l=\"Seniori\">{share(s, c)}\u00a0%</td></tr>"
+        for n, r, k, s, c in streets["listed"])
 
     return f"""<div class="wrap intro">
 <h1>{"V Trnave pribúdajú byty, no ubúda prihlásených obyvateľov" if now < before else "V Trnave pribúdajú byty aj prihlásení obyvatelia"}</h1>

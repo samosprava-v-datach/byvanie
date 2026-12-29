@@ -114,9 +114,9 @@ class Sites(unittest.TestCase):
 
 class Streets(unittest.TestCase):
     def test_small_streets_are_not_listed(self):
-        row = lambda name, n: {"Ulica": name, "Na trvalom pobyte": n, "V predproduktívnom veku": "1", "V poproduktívnom veku": "2"}
-        found = update.streets([row("Malá", "49"), row("Veľká", "1 050"), row("* mesto Trnava", "3 004")], counted=False)
-        self.assertEqual(found, {"listed": [["Veľká", 1050, 1, 2]], "small": {"streets": 1, "residents": 49}, "without_address": 3004})
+        row = lambda name, n: {"Ulica": name, "Na trvalom pobyte": n, "V predproduktívnom veku": "1", "V produktívnom veku": "1 050", "V poproduktívnom veku": "2"}
+        found = update.streets([row("Malá", "49"), row("Veľká", "1 050"), row("* mesto Trnava", "3 004")])
+        self.assertEqual(found, {"listed": [["Veľká", 1050, 1, 2, 1053]], "small": {"streets": 1, "residents": 49}, "without_address": 3004})
 
 
 class BrokenExports(unittest.TestCase):
@@ -141,7 +141,7 @@ class Page(unittest.TestCase):
         data = {"updated": "2026-12-24", "flats": flats, "population": people,
                 "builders": {"total": 100, "large": [{"name": n, "flats": 30, "supplier": s} for n, s in (("A & B", "45715653"), ("C", None), ("D", None))]},
                 "permits": update.permits([Permits.PERMIT, Permits.PART, Permits.LONGER], Permits().review()), "ages": [1] * 90,
-                "streets": {"listed": [["Hlavná", 100, 10, 25]], "small": {"streets": 2}, "without_address": 5}}
+                "streets": {"listed": [["Hlavná", 100, 10, 25, 100]], "small": {"streets": 2}, "without_address": 5}}
         rentals = {"date": "2026-12-01", "source": "https://example.sk", "total": 30, "total_free": 1,
                    "groups": [{"name": "Prvé", "rows": [["Ulica 1", 10, 1]]}, {"name": "Druhé", "rows": [["Ulica 2", 20, None]]}]}
         data["sites"] = [{"name": "Miesto <i>", "finished": 100, "left": 70}]

@@ -34,10 +34,10 @@ def street_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", re.sub(r"\b(?:ulica|ul|namestie|nam)\b\.?", "", fold(name)))
 
 
-def streets(source: list[dict], counted: bool = True) -> dict:
+def streets(source: list[dict]) -> dict:
     """[name, residents, children, seniors, people in the three age groups] of each street.
 
-    The age groups count temporary residents too, so shares must be of the last number. counted=False leaves it out.
+    The age groups count temporary residents too, so shares must be of the last number.
     """
     listed, small, none = [], Counter(), 0
     for r in source:
@@ -48,5 +48,5 @@ def streets(source: list[dict], counted: bool = True) -> dict:
             small.update(streets=1, residents=residents)
         else:
             kids, seniors = number(r["V predproduktívnom veku"]), number(r["V poproduktívnom veku"])
-            listed.append([r["Ulica"], residents, kids, seniors, *([kids + number(r["V produktívnom veku"]) + seniors] if counted else [])])
+            listed.append([r["Ulica"], residents, kids, seniors, kids + number(r["V produktívnom veku"]) + seniors])
     return {"listed": sorted(listed, key=lambda r: (-r[1], r[0])), "small": dict(small), "without_address": none}

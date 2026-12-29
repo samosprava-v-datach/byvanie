@@ -44,7 +44,7 @@ class Page(unittest.TestCase):
         "updated": "2026-12-29", "flats": [{"year": 2011, "flats": 1100}, {"year": 2021, "flats": 1000}],
         "census": [{"year": 2011, "residents": 3000}, {"year": 2021, "residents": 2500}],
         "people": [{"year": y, "residents": 2500, "born": 10, "died": 20, "arrived": 30, "left": 5} for y in range(2014, 2026)],
-        "ages": [25] * 100, "streets": {"listed": [[f"Ulica <{i}>", 100 + i, i, 2 * i] for i in range(10)], "small": {"streets": 1, "residents": 9}, "without_address": 7},
+        "ages": [25] * 100, "streets": {"listed": [[f"Ulica <{i}>", 100 + i, i, 2 * i, 200] for i in range(10)], "small": {"streets": 1, "residents": 9}, "without_address": 7},
     }
     SCHOOLS = {"year": 2026, "series": [{"year": 2025, "capacity": 60, "children": 50, "applied": None, "refused": None}],
                "kindergartens": [{"address": "A 1", "founder": "mestská", "children": 50}], "primary": [{"address": "A 1", "founder": "cirkevná", "children": 300}]}
@@ -56,6 +56,7 @@ class Page(unittest.TestCase):
         self.assertIn("Obyvateľov s trvalým pobytom za ten čas ubudlo <strong>500</strong> (−17\u00a0%)", html)
         self.assertIn("zomrelo o 100 obyvateľov viac", html)
         self.assertNotIn("Ulica <", html)
+        self.assertIn('<td>109</td><td data-l="Deti">4\u00a0%</td><td data-l="Seniori">9\u00a0%</td>', html)  # of 200 people in the age groups
         self.assertNotIn("Časť <", html)
 
     def test_classes_of_the_map_never_overlap(self):

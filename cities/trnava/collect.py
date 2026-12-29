@@ -193,7 +193,7 @@ def summarise(source: dict[str, list[dict]], today: date, review: dict, places: 
     return {
         "updated": today.isoformat(), "flats": flats(source["buildings"], today),
         "builders": built, "permits": unfinished, "sites": sites(source["buildings"], places, unfinished), "population": population(source["population"]),
-        "ages": [ages[a] for a in range(max(ages) + 1)], "streets": streets(source["streets"]),
+        "ages": [ages[a] for a in range(max(ages) + 1)], "streets": streets(source["streets"], counted=False),
         "rows": {name: len(found) for name, found in source.items()},
     }
 

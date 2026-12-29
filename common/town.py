@@ -117,7 +117,7 @@ def movement_chart(people: list[dict]) -> str:
 
 
 def map_section(town: Town, data: dict, places: dict, schools: dict) -> str:
-    streets = [(name, residents, share(kids, residents), share(old, residents)) for name, residents, kids, old in data["streets"]["listed"]]
+    streets = [(name, residents, share(kids, counted), share(old, counted)) for name, residents, kids, old, counted in data["streets"]["listed"]]
     limits = {"kids": cutoffs([s[2] for s in streets]), "seniors": cutoffs([s[3] for s in streets])}
     level = lambda kind, value: sum(value >= limit for limit in limits[kind])
     listed = {street_key(s[0]): s for s in streets}
@@ -198,8 +198,8 @@ def places_section(town: Town, data: dict) -> str:
     one, whom, few, many = town.place
     streets = data["streets"]
     rows = "".join(
-        f'<tr><td>{escape(n)}</td><td>{num(r)}</td><td data-l="Deti">{share(k, r)}\u00a0%</td><td data-l="Seniori">{share(s, r)}\u00a0%</td></tr>'
-        for n, r, k, s in streets["listed"])
+        f'<tr><td>{escape(n)}</td><td>{num(r)}</td><td data-l="Deti">{share(k, c)}\u00a0%</td><td data-l="Seniori">{share(s, c)}\u00a0%</td></tr>'
+        for n, r, k, s, c in streets["listed"])
     small = streets["small"].get("streets", 0)
     left_out = (f" Do zoznamu sme nezaradili {plural(small, whom, few, many)} s menej ako 50 obyvateľmi, aby sa nedali spoznať jednotlivé domácnosti."
                 if small else "")

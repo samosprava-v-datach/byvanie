@@ -1,8 +1,9 @@
 # byvanie
 
 Pages about flats, residents, kindergartens and schools of Slovak cities, one for every city, and
-an overview. All of them from open data. So far Trnava and Bratislava, which also has a page for
-each of its 17 boroughs. Published at <https://samosprava-v-datach.github.io/byvanie/>.
+an overview. All of them from open data. The eight regional capitals: Bratislava, Trnava, Trenčín,
+Nitra, Žilina, Banská Bystrica, Prešov and Košice. Bratislava has a page for each of its 17
+boroughs, Košice for each of its 22. Published at <https://samosprava-v-datach.github.io/byvanie/>.
 
 You need Python 3.11 or newer. The scripts for schools and maps also need
 [uv](https://docs.astral.sh/uv/).
@@ -23,7 +24,7 @@ About once a year:
 ```bash
 uv run schools.py 2026             # December: new files of the state education centre (CVTI), all cities
 uv run cities/trnava/map.py        # new streets or schools
-uv run cities/bratislava/map.py    # new borders of boroughs
+uv run cities/bratislava/map.py    # new borders of boroughs, the same for the other cities
 ```
 
 A push to `main` runs the tests, builds the pages and publishes `site/`.
@@ -38,6 +39,10 @@ A push to `main` runs the tests, builds the pages and publishes `site/`.
 | `site/<city>/style.css` | colours and marks of the map, and what only this page has |
 | `schools.py` | kindergartens and schools, the same source for every city |
 | `common/` | charts, tables, checks and shared texts |
+| `common/statdata.py` | flats, residents and ages of any municipality from the Statistical Office |
+| `common/town.py` | collector and page of a city without boroughs: Trenčín, Nitra, Žilina, Banská Bystrica, Prešov |
+| `common/streetmap.py`, `site/streets.css` | map of these cities from OpenStreetMap |
+| `common/egov.py` | exports of the CG eGOV portal, which several cities use |
 | `site/map.js`, `site/table.js` | controls of the map and search in the table, for every city |
 | `build.py` | the frame of the pages, the links between them and the overview |
 
@@ -45,6 +50,11 @@ Cities publish different data, so every city writes its own sections. Only the p
 the same are shared.
 
 ## Add a city
+
+A city without boroughs needs only its names and sources, see `cities/zilina/`. Its `places.json`
+has positions of schools that OpenStreetMap does not have, and names on the map. Compare every
+school with OpenStreetMap: a house number can match a wrong building without a warning. For a city
+with other data:
 
 1. Create `cities/<city>/` with an empty `__init__.py`. Use `_` instead of `-` in the name.
 2. Write `collect.py`. It writes `housing.json` and has `SCHOOLS`, which says where to find the
@@ -66,6 +76,13 @@ the same are shared.
 - A permit of 2017 for 114 flats (Trnavské automobilové závody, Zelenečská) is older than the list
   and could not be matched with certainty.
 
+## Data of other cities kept by hand
+
+- `places.json` of Trenčín, Žilina, Banská Bystrica, Prešov and Nitra has positions of schools set
+  by hand.
+- `CITY_FLATS` in `cities/kosice/collect.py` is copied from the annual report of Bytový podnik mesta
+  Košice. Update it once a year.
+
 ## Privacy
 
 The building office export of Trnava contains names of investors. The raw files stay in
@@ -80,8 +97,20 @@ residents are not listed.
   because large buildings in Zavar were finished then.
 - **Bratislava.** The city does not publish residents by street, and its 17 building offices have
   no common export of permits. Flats, residents and mean age are from the censuses.
-- New flats of the two cities cannot be compared: Trnava has approvals for use, Bratislava the
-  difference between two censuses. Kindergartens can, their source is the same.
+- **New flats.** Trnava has approvals for use, the other cities the difference between two censuses.
+  Bratislava counts only occupied flats in 2011 but all flats in 2021, so its increase is too high.
+  The six other cities count all flats in both years and can be compared with each other.
+  Kindergartens can be compared everywhere, their source is the same.
+- **Košice.** Mean age is compared with 2001, because older values of the boroughs in STATdata do
+  not connect with the later ones. Censuses of the boroughs start in 1991.
+- **Nitra.** The city publishes no residents by street, so the page has its 13 parts from the census
+  of 1 January 2021. Their borders are from the 2010 register of basic settlement units.
+- **Trenčín.** The source has 2 258 kindergarten places for 2019, far more than in the years around
+  it, although the number of kindergartens did not change. We show it as published.
+- **Prešov.** The primary school at Solivarská 45B is not in OpenStreetMap yet, its mark stands on
+  the neighbouring house.
+- Residents by street are from the city registers, totals from the Statistical Office. They do not
+  add up. People registered without a street are missing in the table and on the map.
 - Refused kindergarten applications are not children: one child can have several.
 - Residents are people with a permanent address in the city, not everyone who lives there.
 
@@ -89,6 +118,8 @@ residents are not listed.
 
 [Open data of Trnava](https://egov.trnava.sk/default.aspx?NavigationState=1100:0:) (CC BY),
 [Open Data Bratislava](https://data.bratislava.sk/) (CC BY 4.0),
+[Open Data Košice](https://opendata.kosice.sk/) (CC BY 4.0), open data of Trenčín, Žilina, Banská
+Bystrica and Prešov, [STATdata of the Statistical Office](https://statdata.statistics.sk/) (CC BY 4.0),
 [CVTI SR](https://skoly-obce.cvtisr.sk/) and OpenStreetMap (ODbL).
 
 `site/samosprava.css`, `site/theme.js`, `site/report.js`, `site/logo/` and `site/fonts/` are

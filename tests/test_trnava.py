@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from cities.trnava import collect as update  # noqa: E402
 from cities.trnava import page  # noqa: E402
+from common.egov import street_key  # noqa: E402
 
 TODAY = date(2026, 12, 24)
 
@@ -107,8 +108,8 @@ class Sites(unittest.TestCase):
 
     def test_street_names_of_both_sources_match(self):
         for city, osm in (("Ulica Vladimíra Clementisa", "Vladimíra Clementisa"), ("Dobšinského ulica", "Dobšinského"), ("Ulica gen.Goliána", "Gen. Goliána")):
-            self.assertEqual(update.street_key(city), update.street_key(osm))
-        self.assertNotEqual(update.street_key("Zelenečská ulica"), update.street_key("Zelená ulica"))
+            self.assertEqual(street_key(city), street_key(osm))
+        self.assertNotEqual(street_key("Zelenečská ulica"), street_key("Zelená ulica"))
 
 
 class Streets(unittest.TestCase):
@@ -122,7 +123,7 @@ class BrokenExports(unittest.TestCase):
     def test_error_page_and_missing_column_are_rejected(self):
         for body in (b"<html><p>chyba", b"<ds><column name='Vek' /><row col_0='1' /></ds>"):
             with self.assertRaises(update.Rejected):
-                update.rows("ages", body)
+                update.rows("ages", body, update.SOURCES["ages"][1])
 
     def test_totals_that_do_not_fit_are_rejected(self):
         person = {"year": 2026, "residents": 10, "born": 0, "died": 0, "arrived": 0, "left": 0}

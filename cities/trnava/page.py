@@ -6,9 +6,9 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-from cities.trnava.collect import street_key
 from common.charts import ages_chart, bars, columns, day, num, places_chart, plural, share, short, signed, table, young_chart
 from common.city import City, Page
+from common.egov import street_key
 from common.texts import PRIVACY
 
 CATALOGUE = "https://egov.trnava.sk/default.aspx?NavigationState=1100:0:"

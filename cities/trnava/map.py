@@ -19,7 +19,7 @@ import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from cities.trnava.collect import street_key  # noqa: E402
+from common.egov import street_key  # noqa: E402
 from common.geo import simplify, simplify_ring  # noqa: E402
 
 DATA = Path(__file__).resolve().parent

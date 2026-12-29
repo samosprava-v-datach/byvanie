@@ -1,0 +1,280 @@
+{
+ "updated": "2026-12-29",
+ "finished": [
+  {
+   "year": 2001,
+   "flats": 410
+  },
+  {
+   "year": 2002,
+   "flats": 230
+  },
+  {
+   "year": 2003,
+   "flats": 431
+  },
+  {
+   "year": 2004,
+   "flats": 344
+  },
+  {
+   "year": 2005,
+   "flats": 399
+  },
+  {
+   "year": 2006,
+   "flats": 301
+  },
+  {
+   "year": 2007,
+   "flats": 487
+  },
+  {
+   "year": 2008,
+   "flats": 244
+  },
+  {
+   "year": 2009,
+   "flats": 289
+  },
+  {
+   "year": 2010,
+   "flats": 412
+  },
+  {
+   "year": 2011,
+   "flats": 466
+  },
+  {
+   "year": 2012,
+   "flats": 383
+  },
+  {
+   "year": 2013,
+   "flats": 503
+  },
+  {
+   "year": 2014,
+   "flats": 473
+  },
+  {
+   "year": 2015,
+   "flats": 541
+  },
+  {
+   "year": 2016,
+   "flats": 565
+  },
+  {
+   "year": 2017,
+   "flats": 567
+  },
+  {
+   "year": 2018,
+   "flats": 675
+  },
+  {
+   "year": 2019,
+   "flats": 607
+  },
+  {
+   "year": 2020,
+   "flats": 784
+  },
+  {
+   "year": 2021,
+   "flats": 866
+  },
+  {
+   "year": 2022,
+   "flats": 916
+  },
+  {
+   "year": 2023,
+   "flats": 557
+  },
+  {
+   "year": 2024,
+   "flats": 580
+  },
+  {
+   "year": 2025,
+   "flats": 464
+  }
+ ],
+ "around": [
+  {
+   "year": 1996,
+   "residents": 158629
+  },
+  {
+   "year": 1997,
+   "residents": 159579
+  },
+  {
+   "year": 1998,
+   "residents": 160473
+  },
+  {
+   "year": 1999,
+   "residents": 161269
+  },
+  {
+   "year": 2000,
+   "residents": 162032
+  },
+  {
+   "year": 2001,
+   "residents": 162173
+  },
+  {
+   "year": 2002,
+   "residents": 162658
+  },
+  {
+   "year": 2003,
+   "residents": 163102
+  },
+  {
+   "year": 2004,
+   "residents": 163743
+  },
+  {
+   "year": 2005,
+   "residents": 164331
+  },
+  {
+   "year": 2006,
+   "residents": 165059
+  },
+  {
+   "year": 2007,
+   "residents": 165613
+  },
+  {
+   "year": 2008,
+   "residents": 166223
+  },
+  {
+   "year": 2009,
+   "residents": 166905
+  },
+  {
+   "year": 2010,
+   "residents": 167616
+  },
+  {
+   "year": 2011,
+   "residents": 169828
+  },
+  {
+   "year": 2012,
+   "residents": 170532
+  },
+  {
+   "year": 2013,
+   "residents": 171202
+  },
+  {
+   "year": 2014,
+   "residents": 171778
+  },
+  {
+   "year": 2015,
+   "residents": 172536
+  },
+  {
+   "year": 2016,
+   "residents": 173457
+  },
+  {
+   "year": 2017,
+   "residents": 174286
+  },
+  {
+   "year": 2018,
+   "residents": 175038
+  },
+  {
+   "year": 2019,
+   "residents": 176181
+  },
+  {
+   "year": 2020,
+   "residents": 176781
+  },
+  {
+   "year": 2021,
+   "residents": 173187
+  },
+  {
+   "year": 2022,
+   "residents": 173911
+  },
+  {
+   "year": 2023,
+   "residents": 174741
+  },
+  {
+   "year": 2024,
+   "residents": 175447
+  },
+  {
+   "year": 2025,
+   "residents": 176096
+  }
+ ],
+ "flats": {
+  "2011": 31245,
+  "2021": 33396
+ },
+ "census": {
+  "2011": 91782,
+  "2021": 84824
+ },
+ "residents": {
+  "year": 2025,
+  "count": 81223
+ },
+ "mean_age": {
+  "year": 2025,
+  "age": 44.6
+ },
+ "city": {
+  "buildings": {
+   "family": 6554,
+   "apartment": 25836,
+   "other": 1006
+  },
+  "rooms": {
+   "1": 3087,
+   "2": 9194,
+   "3": 13257,
+   "4": 4552,
+   "5": 3044,
+   "unknown": 262
+  },
+  "area": {
+   "0": 1436,
+   "40": 9323,
+   "60": 13122,
+   "80": 4726,
+   "100": 4389,
+   "unknown": 400
+  },
+  "owners": {
+   "flat": 24853,
+   "house": 6473,
+   "city": 488,
+   "cooperative": 656,
+   "rented": 48,
+   "other": 658,
+   "unknown": 220
+  },
+  "registered": {
+   "yes": 28377,
+   "no": 5019
+  }
+ },
+ "boroughs": {}
+}

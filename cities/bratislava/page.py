@@ -5,7 +5,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-from common import statdata
+from common import homes, statdata
 from common.charts import ages_chart, bars, columns, day, dec, num, pct_growth, places_chart, plural, share, signed, table, young_chart
 from common.city import City, Page
 from common.texts import PRIVACY
@@ -184,7 +184,8 @@ def children_section(ages: list[int], schools: dict, slug_by_name: dict[str, str
 </section>"""
 
 
-def render(data: dict, schools: dict, places: dict) -> str:
+def render(data: dict, schools: dict, places: dict, extra: str = "") -> str:
+    """extra are the sections about finished flats and what the flats are like."""
     stock = data["housing_stock"]
     flats_2011 = next(s["flats"] for s in stock if s["year"] == 2011)
     flats_2021 = next(s["flats"] for s in stock if s["year"] == 2021)
@@ -282,6 +283,8 @@ def render(data: dict, schools: dict, places: dict) -> str:
 <p class="note">Počítame všetky byty, aj neobývané. Zdroj: <a href="{statdata.SOURCE}">Štatistický úrad SR, STATdata</a>, sčítania z rokov 1980 až 2021.</p>
 </section>
 
+{extra}
+
 <section>
 <h2>Koľko bytov vlastní hlavné mesto</h2>
 <p>K {day(date.fromisoformat(city_flats["date"]))} spravovalo hlavné mesto <strong>{num(city_flats["total"])} bytov</strong> v {city_flats["buildings"]} objektoch. V roku 2025 mesto dokončilo na Muchovom námestí <a href="https://bratislava.sk/spravy/bratislava-dokoncila-stavbu-mestskej-najomnej-bytovky-so-103-najomnymi-bytmi">bytový dom so 103 bytmi</a>. Ďalších <a href="https://bratislava.sk/spravy/dalsi-krok-k-zvyseniu-dostupnosti-byvania-v-hlavnom-meste">vyše 1 000 bytov</a> majú v správe mestské časti.</p>
@@ -348,7 +351,7 @@ def in_schools(n: int, one: str, many: str) -> str:
     return f"jednej {one}" if n == 1 else f"{n} {many}"
 
 
-def render_district(d: dict, data: dict, schools: dict, places: dict) -> str:
+def render_district(d: dict, data: dict, schools: dict, places: dict, extra: str = "") -> str:
     districts = data["districts"]
     city_pop_2021 = sum(x["residents_2021"] for x in districts)
     city_pop_2011 = sum(x["residents_2011"] for x in districts)
@@ -474,6 +477,8 @@ def render_district(d: dict, data: dict, schools: dict, places: dict) -> str:
 <p class="note">Rozdiel medzi sčítaniami nie je počet dokončených bytov. <a href="../../#metodika">Ako údaje čítať</a></p>
 </section>
 
+{extra}
+
 <section>
 <h2>Obyvatelia a vek</h2>
 <p>Medzi sčítaniami v rokoch 2011 a 2021 tu pribudlo <strong>{num(d["residents_growth"])} obyvateľov</strong> ({signed(p_pct)}\u00a0%, v celej Bratislave +{city_p_pct}\u00a0%). Priemerný vek bol v roku 2021 <strong>{dec(d["mean_age_2021"])} roka</strong>, o {dec(abs(age_delta))} roka {"vyšší" if age_delta > 0 else "nižší"} ako v roku 2000. V poradí od najmladšej mestskej časti po najstaršiu je na {age_rank}. mieste.</p>
@@ -513,10 +518,13 @@ def pages(folder: Path) -> dict[str, Page]:
     load = lambda name: json.loads((folder / f"{name}.json").read_text("utf-8"))
     data, schools, places = load("housing"), load("schools"), load("map")
     updated = date.fromisoformat(data["updated"])
+    flats = load("homes")
+    links = {d["name"]: f"mc/{d['slug']}/" for d in data["districts"]}
+    extra = homes.city_sections(flats, "v Bratislave", "Údaj je súčtom okresov Bratislava I až V, teda za celé mesto.", links)
     found = {"": Page(
         title="Byty a obyvatelia Bratislavy",
         description="Koľko bytov a obyvateľov pribudlo v 17 mestských častiach Bratislavy a ako sa mesto mení.",
-        body=render(data, schools, places),
+        body=render(data, schools, places, extra),
         updated=updated,
         scripts=("table.js", "map.js"),
     )}
@@ -524,7 +532,7 @@ def pages(folder: Path) -> dict[str, Page]:
         found[f"mc/{d['slug']}/"] = Page(
             title=f"{d['name']}: byty a obyvatelia",
             description=f"Byty, obyvatelia, priemerný vek a školy v bratislavskej mestskej časti {d['name']}.",
-            body=render_district(d, data, schools, places),
+            body=render_district(d, data, schools, places, homes.borough_section(flats, d["name"])),
             updated=updated,
         )
     return found

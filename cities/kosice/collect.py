@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from common import statdata  # noqa: E402
 from common.checks import Rejected, check_rows, fold  # noqa: E402
-from common.city import SchoolArea  # noqa: E402
+from common.city import HomeArea, SchoolArea  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parent
 RAW = FOLDER.parents[1] / "data" / "raw" / FOLDER.name
@@ -34,6 +34,7 @@ CITY_FLATS = {
     "date": "2025-12-31", "total": 1242, "social": 956, "mixed": 220, "other": 66,
     "source": "https://bpmk.sk/uploads/global/uploads/documents/2026/08/" + urllib.parse.quote("BPMK_Výročná správa za rok 2025.pdf"),
 }
+HOMES = HomeArea(code="SK0422_0425", districts=("SK0422", "SK0423", "SK0424", "SK0425"))
 SCHOOLS = SchoolArea(
     search="Košice",
     codes={

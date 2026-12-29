@@ -9,9 +9,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from cities.trencin.page import TOWN  # noqa: E402
 from common import egov, town  # noqa: E402
 from common.checks import Rejected  # noqa: E402
-from common.city import SchoolArea  # noqa: E402
+from common.city import HomeArea, SchoolArea  # noqa: E402
 
 PORTAL = "https://egov.trencin.sk/"
+HOMES = HomeArea(code="SK0229505820", districts=("SK0229",))
 SCHOOLS = SchoolArea(search="Trenčín", codes={505820: "Trenčín"}, counties=frozenset({"309"}), minimum=8, town="Trenčín")
 FULL_NAMES = {"I. Krasku": "Ivana Krasku"}  # the map has only the full name
 

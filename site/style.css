@@ -35,6 +35,9 @@ details { margin-top: 14px; } summary { cursor: pointer; color: var(--brand); } 
 .meta { display: block; color: var(--muted); font-size: 15px; }
 .ages { margin-top: 18px; } .ages li { display: grid; grid-template-columns: 84px 1fr 56px; gap: 12px; align-items: center; padding: 3px 0; } .ages b { text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; }
 .bars { margin-top: 18px; } .bars li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 56px; gap: 12px; align-items: center; padding: 5px 0; } .bars b { text-align: right; font-variant-numeric: tabular-nums; }
+.homes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; } .homes.one { grid-template-columns: 1fr; }
+.homes .bars { margin-top: 10px; } .homes .bars li { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 126px; } .homes .bars b { font-weight: 400; white-space: nowrap; }
+.crumb { font-size: 16px; color: var(--muted); margin-bottom: 10px; }
 .track { height: 18px; background: var(--t7); } .track i { display: block; height: 100%; background: var(--brand); }
 form { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-bottom: 14px; } form label { font-size: 15px; flex: 1 1 200px; } form label:first-child { flex-grow: 3; }
 input, select, button { font: inherit; min-height: 48px; padding: 0 14px; border: 1px solid var(--muted); border-radius: 4px; background: var(--bg); color: var(--ink); } form :is(input, select) { display: block; width: 100%; margin-top: 3px; }
@@ -45,6 +48,7 @@ button { background: var(--brand); border-color: var(--brand); color: var(--on-b
 @media (max-width: 760px) {
   main > section { padding-block: 22px 40px; } .intro { padding-block: 14px 32px; } .lead { font-size: 18px; } .figures { grid-template-columns: 1fr; gap: 14px; }
   .chart { --plot: 180px; } .chart ol { gap: 2px; } .year { font-size: 12px; } .year span { display: none; } .chart li:nth-last-child(even) .year { visibility: hidden; }
+  .homes { grid-template-columns: 1fr; } .homes .bars li { grid-template-columns: minmax(0, 1fr) 126px; } .homes .bars .track { grid-column: 1 / -1; }
   .bars li { grid-template-columns: minmax(0, 1fr) 56px; gap: 2px 12px; } .bars .track { grid-row: 2; }
   .modes label { padding: 8px 10px; font-size: 16px; }
   th, td { padding-left: 10px; font-size: 16px; }

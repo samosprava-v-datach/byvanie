@@ -18,7 +18,7 @@ CITIES = [m.CITY for m in MODULES.values()]
 class Pages(unittest.TestCase):
     def test_links_between_the_pages_lead_to_written_files(self):
         written = {f"{m.CITY.slug}/{path}": html for folder, m in MODULES.items() for path, html in build.render_city(m.CITY, m.pages(folder), CITIES).items()}
-        known = {(build.SITE / path).resolve() for path in written} | {build.SITE.resolve()}
+        known = {(build.SITE / path).resolve() for path in written} | {build.SITE.resolve(), (build.SITE / build.COMPARISON).resolve()}
         for path, html in written.items():
             for link in set(re.findall(r'(?:href|src|data-href)="([^"#:]+)"', html)):
                 target = (build.SITE / path / link).resolve()

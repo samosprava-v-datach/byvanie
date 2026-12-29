@@ -12,7 +12,7 @@ from html import escape
 from pathlib import Path
 from statistics import quantiles
 
-from common import statdata
+from common import homes, statdata
 from common.charts import ages_chart, columns, day, dec, num, pct_growth, places_chart, plural, share, signed, table, young_chart
 from common.checks import Rejected, check_rows
 from common.city import City, Page
@@ -268,7 +268,7 @@ def render(town: Town, data: dict, schools: dict, places: dict, extra: str = "")
 <p>V rokoch {decade[0]["year"]} až {last["year"]} {"zomrelo" if natural < 0 else "sa narodilo"} o {num(abs(natural))} obyvateľov viac, ako {"sa narodilo" if natural < 0 else "zomrelo"}. {"Odsťahovalo" if moved < 0 else "Prisťahovalo"} sa o {num(abs(moved))} ľudí viac, ako sa {"prisťahovalo" if moved < 0 else "odsťahovalo"}.</p>
 <p class="key"><span class="b">narodení mínus zomrelí</span><span class="a">prisťahovaní mínus odsťahovaní</span></p>
 {movement_chart(people)}
-<p class="note">Stĺpec pod čiarou znamená úbytok obyvateľov. V rokoch 2001, 2011 a 2021 sa počet obyvateľov zmenil aj preto, že ho štatistici spresnili podľa sčítania. Zdroj: Štatistický úrad SR, STATdata.</p>
+<p class="note">Stĺpec pod čiarou znamená úbytok obyvateľov. V rokoch 2001, 2011 a 2021 sa počet obyvateľov zmenil aj preto, že ho štatistici spresnili podľa sčítania. Medzi narodenými sú do roku 2011 aj deti, ktoré sa v zahraničí narodili matkám s trvalým pobytom na Slovensku, od roku 2012 už nie. Zdroj: Štatistický úrad SR, STATdata.</p>
 {people_table}
 </section>
 
@@ -303,6 +303,8 @@ def summary(folder: Path) -> tuple[str, int]:
 def pages(town: Town, folder: Path, extra: str = "") -> dict[str, Page]:
     load = lambda name: json.loads((folder / f"{name}.json").read_text("utf-8"))
     data = load("housing")
+    around = f"Údaj je za celý okres {town.city.name}, teda aj za okolité obce."
+    extra = homes.city_sections(load("homes"), town.inside, around) + extra
     return {"": Page(
         title=f"Byty a obyvatelia {town.city.genitive}",
         description=f"Koľko bytov {town.inside} pribudlo, koľko ľudí tam býva a koľko detí chodí do škôlok a škôl.",

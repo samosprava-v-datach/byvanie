@@ -33,7 +33,6 @@ class Town:
     people: str  # Nitrania
     schools: str  # nitrianske škôlky: only the adjective
     streets_source: str  # HTML, where the residents by place are from
-    streets_date: str = "updated"  # key of housing.json with the date of the residents by place
     place: tuple[str, str, str, str] = ("ulica", "ulicu", "ulice", "ulíc")  # 1 is, 1 (whom), 2 are, 5 are
     places_heading: str = "Vaša ulica"
 
@@ -42,7 +41,10 @@ class Town:
 
 
 def collect(description: str, folder: Path, town: Town, places: Callable[[statdata.Get], dict]) -> None:
-    """Write housing.json. places returns residents by street or part of the city, in the form of egov.streets()."""
+    """Write housing.json. places returns residents by street or part of the city, in the form of egov.streets().
+
+    When they are not from the day of the download, places has their `date` too.
+    """
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--stored", action="store_true", help="use the files in data/raw/ instead of a download")
     args = parser.parse_args()
@@ -212,7 +214,7 @@ def places_section(town: Town, data: dict) -> str:
 <p id="pocet" aria-live="polite">{plural(len(streets["listed"]), one, few, many)}</p>
 <table class="streets"><thead><tr><th>{capital(one)}</th><th>Obyvatelia</th><th>Deti</th><th>Seniori</th></tr></thead><tbody id="zoznam">{rows}</tbody></table>
 <p class="more"><button type="button" id="viac" hidden>Zobraziť všetky</button></p>
-<p class="note">Stav k {day(date.fromisoformat(data[town.streets_date]))}. Zdroj: {town.streets_source}. Za deti považujeme obyvateľov v predproduktívnom veku, za seniorov obyvateľov v poproduktívnom veku.{left_out}{nowhere}</p>
+<p class="note">Stav k {day(date.fromisoformat(streets.get("date", data["updated"])))}. Zdroj: {town.streets_source}. Za deti považujeme obyvateľov v predproduktívnom veku, za seniorov obyvateľov v poproduktívnom veku.{left_out}{nowhere}</p>
 </section>"""
 
 

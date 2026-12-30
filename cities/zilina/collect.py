@@ -15,7 +15,8 @@ SCHOOLS = SchoolArea(search="Žilina", codes={517402: "Žilina"}, counties=froze
 
 
 def streets(get) -> dict:
-    return egov.streets(egov.rows("streets", get("streets", PORTAL + egov.STREETS), egov.STREET_COLUMNS))
+    day, rows = egov.street_export(get, PORTAL)
+    return egov.streets(rows) | {"date": day}
 
 
 if __name__ == "__main__":

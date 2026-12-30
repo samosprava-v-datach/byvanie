@@ -17,8 +17,8 @@ NAMES = {"Kuzmányho": "Karola Kuzmányho", "M.Rázusa": "Martina Rázusa", "Ore
 
 
 def streets(get) -> dict:
-    rows = egov.rows("streets", get("streets", PORTAL + egov.STREETS), egov.STREET_COLUMNS)
-    return egov.streets([row | {"Ulica": NAMES.get(row["Ulica"], row["Ulica"])} for row in rows])
+    day, rows = egov.street_export(get, PORTAL)
+    return egov.streets([row | {"Ulica": NAMES.get(row["Ulica"], row["Ulica"])} for row in rows]) | {"date": day}
 
 
 if __name__ == "__main__":

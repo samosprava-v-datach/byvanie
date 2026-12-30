@@ -153,7 +153,7 @@ class Page(unittest.TestCase):
     def test_headline_uses_ten_finished_years_and_escapes_names(self):
         people = [{"year": y, "residents": 1000 - y + 2015, "born": 1, "died": 2, "arrived": 3, "left": 3} for y in range(2015, 2027)]
         flats = update.flats([building("100", name="Dom <b>"), building("50", day="01.02.2026"), building("70", day="01.02.2015")], TODAY)
-        data = {"updated": "2026-12-24", "flats": flats, "counted": [{"name": "Dom", "year": 2025, "flats": 61, "permits": [67, -6]}], "population": people,
+        data = {"updated": "2027-01-01", "date": "2026-12-24", "flats": flats, "counted": [{"name": "Dom", "year": 2025, "flats": 61, "permits": [67, -6]}], "population": people,
                 "builders": {"total": 100, "large": [{"name": n, "flats": 30, "supplier": s} for n, s in (("A & B", "45715653"), ("C", None), ("D", None))]},
                 "permits": update.permits([Permits.PERMIT, Permits.PART, Permits.LONGER], Permits().review()), "ages": [1] * 90,
                 "streets": {"listed": [["Hlavná", 100, 10, 25, 100]], "small": {"streets": 2}, "without_address": 5}}
@@ -167,6 +167,8 @@ class Page(unittest.TestCase):
         text = page.render(data, rentals, schools, places)
         self.assertIn('data-text="Hlavná: 100 obyvateľov, deti 10 %, seniori 25 %" data-k="0" data-s="2"', text)
         self.assertIn("Miesto &lt;i&gt;: od roku 2016 dokončených 100 bytov, povolených a nedokončených 70", text)
+        self.assertIn("prihlásených obyvateľov k 24. 12. 2026", text.replace("\u00a0", " "))
+        self.assertIn("Údaje máme do 24. 12. 2026", text.replace("\u00a0", " "))
         self.assertIn("zamietli 40 žiadostí", text)
         self.assertIn("Započítali sme 61 bytov podľa stavebného povolenia (67) a jeho neskoršej zmeny (−6).", text)
         self.assertIn("v rokoch 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 a 2026 (po 1)", text)

@@ -4,10 +4,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from common import statdata, town  # noqa: E402
+from common import egov, statdata, town  # noqa: E402
 from common.charts import dec, pct_growth, share  # noqa: E402
 from common.checks import Rejected  # noqa: E402
 from common.city import City  # noqa: E402
+from cities.banska_bystrica import collect as banska_bystrica  # noqa: E402
+from cities.presov import collect as presov  # noqa: E402
+from cities.trencin import collect as trencin  # noqa: E402
+from cities.zilina import collect as zilina  # noqa: E402
 
 PLACE = town.Town(city=City("mesto", "Mesto", "Mesta", ""), code="SK1", inside="v Meste", into="do Mesta", people="Mešťania", schools="mestské", streets_source="mesto")
 
@@ -40,12 +44,33 @@ class Statdata(unittest.TestCase):
             statdata.people(lambda *_: csv(head, *rows[:-1]), ("SK1",))
 
 
+class Portal(unittest.TestCase):
+    PAGE = '<span class="RefreshLabel">Aktualizácia údajov: </span><span class="RefreshText">29.12.2026 05:05</span>'
+
+    def test_the_date_of_the_data_is_from_the_portal(self):
+        self.assertEqual(egov.data_date("streets", self.PAGE.encode()), "2026-12-29")
+
+    def test_a_page_without_one_clear_date_is_rejected(self):
+        for body in ("<html></html>", self.PAGE.replace("29.12.2026 05:05", ""), self.PAGE.replace("29.12", "31.02"), self.PAGE + self.PAGE.replace("29.12", "28.12")):
+            with self.subTest(body), self.assertRaises(Rejected):
+                egov.data_date("streets", body.encode())
+
+    def test_every_city_with_the_portal_keeps_its_date(self):
+        names = ("Ulica", "Na trvalom pobyte", "V predproduktívnom veku", "V produktívnom veku", "V poproduktívnom veku", "Časť obce")
+        columns = "".join(f'<column name="{n}"/>' for n in names)
+        export = f'<x>{columns}<row col_0="Hlavná" col_1="100" col_2="10" col_3="70" col_4="20" col_5="Stred"/></x>'
+        for city in (banska_bystrica, presov, trencin, zilina):
+            with self.subTest(city.__name__):
+                found = city.streets(lambda name, address: (export if address.endswith(egov.STREETS) else self.PAGE).encode())
+                self.assertEqual((found["date"], found["listed"]), ("2026-12-29", [["Hlavná", 100, 10, 20, 100]]))
+
+
 class Page(unittest.TestCase):
     DATA = {
         "updated": "2026-12-29", "flats": [{"year": 2011, "flats": 1100}, {"year": 2021, "flats": 1000}],
         "census": [{"year": 2011, "residents": 3000}, {"year": 2021, "residents": 2500}],
         "people": [{"year": y, "residents": 2500, "born": 10, "died": 20, "arrived": 30, "left": 5} for y in range(2014, 2026)],
-        "ages": [25] * 100, "streets": {"listed": [[f"Ulica <{i}>", 100 + i, i, 2 * i, 200] for i in range(10)], "small": {"streets": 1, "residents": 9}, "without_address": 7},
+        "ages": [25] * 100, "streets": {"listed": [[f"Ulica <{i}>", 100 + i, i, 2 * i, 200] for i in range(10)], "small": {"streets": 1, "residents": 9}, "without_address": 7, "date": "2026-12-28"},
     }
     SCHOOLS = {"year": 2026, "series": [{"year": 2025, "capacity": 60, "children": 50, "applied": None, "refused": None}],
                "kindergartens": [{"address": "A 1", "founder": "mestská", "children": 50}], "primary": [{"address": "A 1", "founder": "cirkevná", "children": 300}]}
@@ -59,6 +84,9 @@ class Page(unittest.TestCase):
         self.assertNotIn("Ulica <", html)
         self.assertIn('<td>109</td><td data-l="Deti">5\u00a0%</td><td data-l="Seniori">9\u00a0%</td>', html)  # of 200 people in the age groups
         self.assertNotIn("Časť <", html)
+
+    def test_residents_by_street_have_the_date_of_the_portal(self):
+        self.assertIn("Stav k 28. 12. 2026", town.render(PLACE, self.DATA, self.SCHOOLS, self.MAP).replace("\u00a0", " "))
 
     def test_halves_are_rounded_up(self):
         self.assertEqual((share(25, 200), share(1, 3), pct_growth(200, 225), pct_growth(200, 175), dec(34.25)), (13, 33, 13, -13, "34,3"))

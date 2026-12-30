@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from common.checks import Rejected, check_rows, fold  # noqa: E402
 from common.city import HomeArea, SchoolArea  # noqa: E402
-from common.egov import STREET_COLUMNS, number, rows, streets  # noqa: E402
+from common.egov import STREET_COLUMNS, data_date, number, page_of, rows, streets  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parent
 RAW = FOLDER.parents[1] / "data" / "raw" / "trnava"
@@ -198,17 +198,18 @@ def population(source: list[dict]) -> list[dict]:
     return sorted(found, key=lambda r: r["year"])
 
 
-def summarise(source: dict[str, list[dict]], today: date, review: dict, places: dict, suppliers: set[str]) -> dict:
+def summarise(source: dict[str, list[dict]], today: date, day: date, review: dict, places: dict, suppliers: set[str]) -> dict:
+    """day is the date of the data on the portal, which can be older than the download today."""
     ages = Counter()
     for r in source["ages"]:
         ages[number(r["Vek"])] += number(r["Počet občanov v danom veku"])
     buildings, counted = with_counts(source["buildings"], review)
-    built = builders(buildings, today)
+    built = builders(buildings, day)
     for group in built["large"]:  # link one company to its page about city money
         group["supplier"] = group["icos"][0] if len(group["icos"]) == 1 and group["icos"][0] in suppliers else None
     unfinished = permits(buildings, review)
     return {
-        "updated": today.isoformat(), "flats": flats(buildings, today), "counted": counted,
+        "updated": today.isoformat(), "date": day.isoformat(), "flats": flats(buildings, day), "counted": counted,
         "builders": built, "permits": unfinished, "sites": sites(buildings, places, unfinished), "population": population(source["population"]),
         "ages": [ages[a] for a in range(max(ages) + 1)], "streets": streets(source["streets"]),
         "rows": {name: len(found) for name, found in source.items()},
@@ -232,13 +233,16 @@ def main() -> None:
     args = parser.parse_args()
     RAW.mkdir(parents=True, exist_ok=True)
     old = json.loads(OUT.read_text("utf-8")) if OUT.exists() else None
-    bodies = {}
+    bodies, portal = {}, {}
     for name, (url, _) in SOURCES.items():
-        if args.stored:
-            bodies[name] = (RAW / f"{name}.xml").read_bytes()
-        else:
-            with urllib.request.urlopen(url, timeout=180) as response:
-                bodies[name] = response.read()
+        # The page with the date is read first, so the date is never newer than the rows
+        for found, end, address in ((portal, "html", page_of(url)), (bodies, "xml", url)):
+            if args.stored:
+                found[name] = (RAW / f"{name}.{end}").read_bytes()
+            else:
+                with urllib.request.urlopen(address, timeout=180) as response:
+                    found[name] = response.read()
+    day = date.fromisoformat(min(data_date(name, page) for name, page in portal.items()))
     stored = RAW / "suppliers.json"
     if args.stored:
         body = stored.read_bytes()
@@ -248,11 +252,12 @@ def main() -> None:
     suppliers = {row[0] for row in json.loads(body)}
     review = json.loads(PERMITS.read_text("utf-8"))
     today = date.fromisoformat(old["updated"]) if args.stored and old else date.today()
-    new = summarise({name: rows(name, body, SOURCES[name][1]) for name, body in bodies.items()}, today, review, json.loads(PLACES.read_text("utf-8")), suppliers)
+    new = summarise({name: rows(name, body, SOURCES[name][1]) for name, body in bodies.items()}, today, day, review, json.loads(PLACES.read_text("utf-8")), suppliers)
     check(new, old)
     stored.write_bytes(body)
     for name, body in bodies.items():
         (RAW / f"{name}.xml").write_bytes(body)
+        (RAW / f"{name}.html").write_bytes(portal[name])
     OUT.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(", ".join(f"{name}: {count}" for name, count in new["rows"].items()))
 

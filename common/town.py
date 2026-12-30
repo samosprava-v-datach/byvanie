@@ -48,7 +48,7 @@ class Town:
 def collect(description: str, folder: Path, town: Town, places: Callable[[statdata.Get], dict]) -> None:
     """Write housing.json. places returns residents by street or part of the city, in the form of egov.streets().
 
-    When they are not from the day of the download, places has their `date` too.
+    places has the `date` of its data too, which can be older than the download.
     """
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--stored", action="store_true", help="use the files in data/raw/ instead of a download")
@@ -220,7 +220,7 @@ def places_section(town: Town, data: dict) -> str:
 <p id="pocet" aria-live="polite">{plural(len(streets["listed"]), one, few, many)}</p>
 <table class="streets"><thead><tr><th>{capital(one)}</th><th>Obyvatelia</th><th>Deti</th><th>Seniori</th></tr></thead><tbody id="zoznam">{rows}</tbody></table>
 <p class="more"><button type="button" id="viac" hidden>Zobraziť všetky</button></p>
-<p class="note">Stav k {day(date.fromisoformat(streets.get("date", data["updated"])))}. Zdroj: {town.streets_source}. {town.age_limits} V celom zozname tvoria deti {share(kids, everyone)}\u00a0% a seniori {share(seniors, everyone)}\u00a0%.{left_out}{nowhere}</p>
+<p class="note">Stav k {day(date.fromisoformat(streets["date"]))}. Zdroj: {town.streets_source}. {town.age_limits} V celom zozname tvoria deti {share(kids, everyone)}\u00a0% a seniori {share(seniors, everyone)}\u00a0%.{left_out}{nowhere}</p>
 </section>"""
 
 

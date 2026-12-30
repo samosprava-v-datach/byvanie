@@ -148,7 +148,7 @@ def builders_section(built: dict, first: int, last: int) -> str:
 </section>"""
 
 
-def permits_section(rows: list[dict], updated: date) -> str:
+def permits_section(rows: list[dict], until: date) -> str:
     left = sum(p["flats"] - p["finished"] for p in rows)
 
     def state(p: dict) -> str:
@@ -164,7 +164,7 @@ def permits_section(rows: list[dict], updated: date) -> str:
         f"<span class=\"meta\">{state(p)}</span></td><td>{num(p['flats'] - p['finished'])}</td></tr>" for p in rows)
     return f"""<section>
 <h2>Ktoré povolené domy ešte nie sú dokončené</h2>
-<p>Od roku 2018 úrad povolil alebo schválil vo väčších bytových domoch <strong>{num(left)} bytov</strong>, ku ktorým sme do {day(updated)} nenašli rozhodnutie o užívaní.</p>
+<p>Od roku 2018 úrad povolil alebo schválil vo väčších bytových domoch <strong>{num(left)} bytov</strong>, ku ktorým sme do {day(until)} nenašli rozhodnutie o užívaní.</p>
 <table class="projects"><thead><tr><th>Rok</th><th>Stavba</th><th>Zostáva dokončiť</th></tr></thead><tbody>{cells}</tbody></table>
 <p class="note">Z údajov nezistíte, či sa už stavia alebo či je stavba prerušená. Povolenia sme k dokončeným domom priradili ručne a zahrnuli sme len stavby s aspoň 20 bytmi. Schválený stavebný zámer ešte nemusí na začatie stavby stačiť.</p>
 </section>"""
@@ -186,8 +186,8 @@ def rentals_section(rentals: dict) -> str:
 
 def render(data: dict, rentals: dict, schools: dict, places: dict, extra: str = "") -> str:
     """extra are the sections about what the flats are like."""
-    updated = date.fromisoformat(data["updated"])
-    running = updated.year
+    until = date.fromisoformat(data["date"])
+    running = until.year
     years, people = data["flats"]["years"], data["population"]
     by_year = {p["year"]: p for p in people}
     # The ten newest finished years.
@@ -209,7 +209,7 @@ def render(data: dict, rentals: dict, schools: dict, places: dict, extra: str = 
         f"Pri stavbe {escape(c['name'])} z roku {c['year']} úrad počet bytov neuviedol. Započítali sme {num(c['flats'])} bytov podľa stavebného povolenia ({num(c['permits'][0])})"
         f" a jeho neskoršej zmeny ({', '.join(signed(n) for n in c['permits'][1:])})."
         for c in data["counted"])
-    note = f"Šrafovaný rok {running} ešte nie je úplný. Údaje máme do {day(updated)}."
+    note = f"Šrafovaný rok {running} ešte nie je úplný. Údaje máme do {day(until)}."
 
     flats_table = table(
         ["Rok", "V bytových domoch", "V rodinných domoch", "Spolu", "V stavebných povoleniach"],
@@ -227,7 +227,7 @@ def render(data: dict, rentals: dict, schools: dict, places: dict, extra: str = 
 <p class="lead">V rokoch {first} až {last} stavebný úrad povolil užívať <strong>{num(finished)} nových bytov</strong> v bytových domoch. Počet obyvateľov s trvalým pobytom sa za ten čas {"znížil" if now < before else "zvýšil"} o <strong>{num(abs(before - now))}</strong>.</p>
 <dl class="figures">
   <div><dt>nových bytov v bytových domoch v rokoch {first} až {last}</dt><dd>{num(finished)}</dd></div>
-  <div><dt>prihlásených obyvateľov k {day(updated)}</dt><dd>{num(people[-1]["residents"])}</dd></div>
+  <div><dt>prihlásených obyvateľov k {day(until)}</dt><dd>{num(people[-1]["residents"])}</dd></div>
   <div><dt>narodených detí v roku {last}, najviac ich bolo v {"rokoch" if len(peaks) > 1 else "roku"} {joined(peaks)} ({"po " if len(peaks) > 1 else ""}{num(most)})</dt><dd>{num(by_year[last]["born"])}</dd></div>
 </dl>
 <p class="note">Príčiny z týchto údajov nevyčítate. Nový byt môže byť prázdny alebo prenajatý a ľudia, ktorí v Trnave bývajú bez trvalého pobytu, v počte obyvateľov chýbajú.</p>
@@ -249,7 +249,7 @@ def render(data: dict, rentals: dict, schools: dict, places: dict, extra: str = 
 
 {builders_section(data["builders"], first, last)}
 
-{permits_section(data["permits"], updated)}
+{permits_section(data["permits"], until)}
 
 {extra}
 
@@ -303,7 +303,7 @@ def render(data: dict, rentals: dict, schools: dict, places: dict, extra: str = 
 def summary(folder: Path) -> tuple[str, int]:
     """The figure on the overview of cities."""
     data = json.loads((folder / "housing.json").read_text("utf-8"))
-    running = date.fromisoformat(data["updated"]).year
+    running = date.fromisoformat(data["date"]).year
     flats = sum(y["bd"] for y in data["flats"]["years"] if running - 10 <= y["year"] < running)
     return f"nové byty v bytových domoch v rokoch {running - 10} až {running - 1}", flats
 

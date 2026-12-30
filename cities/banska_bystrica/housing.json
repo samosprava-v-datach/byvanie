@@ -1722,7 +1722,8 @@
    "streets": 110,
    "residents": 2645
   },
-  "without_address": 1880
+  "without_address": 1880,
+  "date": "2026-12-30"
  },
  "rows": {
   "people": 30,

@@ -18,8 +18,8 @@ SHORTENED = {"Arm. gen. Svobodu": "Armádneho generála Svobodu"}  # the map has
 
 
 def streets(get) -> dict:
-    rows = egov.rows("streets", get("streets", PORTAL + egov.STREETS), egov.STREET_COLUMNS)
-    return egov.streets([{**row, "Ulica": SHORTENED.get(row["Ulica"], row["Ulica"])} for row in rows])
+    day, rows = egov.street_export(get, PORTAL)
+    return egov.streets([{**row, "Ulica": SHORTENED.get(row["Ulica"], row["Ulica"])} for row in rows]) | {"date": day}
 
 
 if __name__ == "__main__":

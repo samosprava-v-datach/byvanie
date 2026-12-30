@@ -3,10 +3,13 @@
 import re
 import xml.etree.ElementTree as ET
 from collections import Counter
+from collections.abc import Callable
+from datetime import datetime
 
 from common.checks import Rejected, fold
 
 STREETS = "Default.aspx?NavigationState=900:0::plac520:_144017_5_1"  # the same on the portal of every city
+_DATE = re.compile(r"Aktualizácia údajov:\s*</span>\s*<span[^>]*>\s*(\d{1,2}\.\d{1,2}\.\d{4})\b")
 STREET_COLUMNS = {"Ulica", "Na trvalom pobyte", "V predproduktívnom veku", "V produktívnom veku", "V poproduktívnom veku"}
 SMALL_STREET = 50  # streets with fewer residents are not listed, so that no household can be recognised
 
@@ -23,6 +26,28 @@ def rows(name: str, body: bytes, needed: set[str]) -> list[dict[str, str]]:
     if not found:
         raise Rejected(f"{name}: no rows")
     return found
+
+
+def page_of(export: str) -> str:
+    """Address of the page that shows the date of an export."""
+    return export.split("::")[0] + ":"
+
+
+def data_date(name: str, page: bytes) -> str:
+    """The day when the city updated the data. It can be older than the download."""
+    found = set(_DATE.findall(page.decode("utf-8", "replace")))
+    if len(found) != 1:
+        raise Rejected(f"{name}: the portal does not show one date of the data: {', '.join(sorted(found)) or 'none'}")
+    try:
+        return datetime.strptime(found.pop(), "%d.%m.%Y").date().isoformat()
+    except ValueError as error:
+        raise Rejected(f"{name}: wrong date of the data: {error}") from error
+
+
+def street_export(get: Callable[[str, str], bytes], portal: str, needed: set[str] = STREET_COLUMNS) -> tuple[str, list[dict[str, str]]]:
+    """Date and rows of the residents by street. The date is read first, so it is never newer than the rows."""
+    day = data_date("streets", get("streets.html", page_of(portal + STREETS)))
+    return day, rows("streets", get("streets", portal + STREETS), needed)
 
 
 def number(text: str) -> int:

@@ -18,7 +18,8 @@ FULL_NAMES = {"I. Krasku": "Ivana Krasku"}  # the map has only the full name
 
 
 def streets(get) -> dict:
-    return named(egov.rows("streets", get("streets", PORTAL + egov.STREETS), egov.STREET_COLUMNS | {"Časť obce"}))
+    day, rows = egov.street_export(get, PORTAL, egov.STREET_COLUMNS | {"Časť obce"})
+    return named(rows) | {"date": day}
 
 
 def named(rows: list[dict[str, str]]) -> dict:
